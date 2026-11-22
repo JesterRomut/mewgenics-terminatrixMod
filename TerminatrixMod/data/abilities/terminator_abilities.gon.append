@@ -7,7 +7,13 @@ TX_PlasmaCannon_Charge {
     }
 
     cost {
-        cantrip true
+        cantrip false
+    }
+
+    bonus_passives {
+        AbilityEnabledIfHasStatus TX_CannonDurability
+        AbilityEnabledIfNotHasStatus TX_PlasmaCharged
+        AbilityEnabledIfNotHasStatus TX_CannonBroken
     }
 
     graphics {
@@ -17,9 +23,9 @@ TX_PlasmaCannon_Charge {
     damage_instance {
         damage 0
         effects {
-            DamageUp 1
+            TX_PlasmaCharged 1
         }
-        ai_base_score 4000
+        ai_base_score 7000
     }
 }
 
@@ -33,6 +39,11 @@ TX_PlasmaCannon_Fire {
 
     cost {
         cantrip false
+    }
+
+    bonus_passives {
+        AbilityEnabledIfHasStatus TX_PlasmaCharged
+        AbilityEnabledIfNotHasStatus TX_CannonBroken
     }
 
     graphics {
@@ -56,9 +67,33 @@ TX_PlasmaCannon_Fire {
 
         effects {
             Stun 1
-            RemoveStatus DamageUp
+            RemoveStatus TX_PlasmaCharged
         }
-        ai_base_score 8000
+        ai_base_score 9500
+    }
+}
+
+TX_BreakPlasmaCannon {
+    template self_buff
+
+    cost {
+        cantrip true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            RemoveStatus TX_PlasmaCharged
+            TX_CannonBroken 1
+            ShowText "COMBAT_POPUP_CANNON_BROKEN"
+            ParticleBurst Gibs_terminatorskin
+            DoScreenShake 1
+        }
     }
 }
 

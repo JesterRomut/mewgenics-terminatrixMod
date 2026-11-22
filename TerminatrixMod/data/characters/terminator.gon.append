@@ -50,6 +50,7 @@ Terminatrix {
             TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
+            TX_BreakPlasmaCannon
             TX_NaniteInject
             TX_PheromoneCharm
             TX_CircularSaw
@@ -80,6 +81,22 @@ Terminatrix {
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
+
+        StatusOnSpawnIn {
+            TX_CannonDurability 10
+        }
+
+        UseAbilityWhenOutOfStatus {
+            status TX_CannonDurability
+            ability TX_BreakPlasmaCannon
+        }
+
+        StatusOnTookDamage {
+            RemoveStatusStacks {
+                status TX_CannonDurability
+                stacks 1
+            }
+        }
 
         FormChanger {
             Default {
@@ -139,6 +156,8 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_ShapeshiftToLucy
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *TX_CircularSaw
                             *TX_Flamethrower
                             *attack
@@ -148,6 +167,8 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_ShapeshiftToLucy
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *TX_CircularSaw
                             *TX_Flamethrower
                             *attack
@@ -178,15 +199,15 @@ Terminatrix {
                         mouth 2
                     }
 
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToMorana
+                    }
+
                     StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
-                        }
-                        Conditional_HasStatus {
-                            status Brace
-                        } Else {
-                            ImmediateUseAbility_Instant TX_ShiftToMorana
                         }
                     }
                 }
@@ -239,15 +260,15 @@ Terminatrix {
                         mouth 1030
                     }
 
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToMarshmallow
+                    }
+
                     StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
-                        }
-                        Conditional_HasStatus {
-                            status Brace
-                        } Else {
-                            ImmediateUseAbility_Instant TX_ShiftToMarshmallow
                         }
                     }
                 }
@@ -298,15 +319,15 @@ Terminatrix {
                         mouth 1009
                     }
 
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToAlice
+                    }
+
                     StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
-                        }
-                        Conditional_HasStatus {
-                            status Brace
-                        } Else {
-                            ImmediateUseAbility_Instant TX_ShiftToAlice
                         }
                     }
                 }
@@ -357,15 +378,15 @@ Terminatrix {
                         mouth 98
                     }
 
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToTrueCX
+                    }
+
                     StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
-                        }
-                        Conditional_HasStatus {
-                            status Brace
-                        } Else {
-                            ImmediateUseAbility_Instant TX_ShiftToTrueCX
                         }
                     }
                 }
@@ -453,6 +474,8 @@ Terminatrix {
 
                     pattern {
                         move_then_do_priority [
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *TX_PheromoneCharm
                             *TX_CircularSaw
                             *TX_Flamethrower
@@ -462,6 +485,8 @@ Terminatrix {
 
                     bonusturn_pattern {
                         move_then_do_priority [
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *TX_CircularSaw
                             *TX_Flamethrower
                             *attack
