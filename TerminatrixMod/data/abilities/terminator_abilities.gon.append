@@ -237,7 +237,6 @@ TX_ShiftToMorana {
         effects {
             FormChange Form_Morana
             Brace 25
-            TakeExtraTurn 1
         }
     }
 }
@@ -255,7 +254,6 @@ TX_ShiftToMarshmallow {
         effects {
             FormChange Form_Marshmallow
             Brace 25
-            TakeExtraTurn 1
         }
     }
 }
@@ -273,7 +271,6 @@ TX_ShiftToAlice {
         effects {
             FormChange Form_Alice
             Brace 25
-            TakeExtraTurn 1
         }
     }
 }
@@ -290,8 +287,163 @@ TX_ShiftToTrueCX {
     damage_instance {
         effects {
             FormChange Form_TrueCX
-            Brace 50
-            TakeExtraTurn 1
+        }
+    }
+}
+
+TX_SkinPeel_Stage1 {
+    template self_buff
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                head 1057
+                ear1 1038
+                tail 1058
+            }
+        }
+    }
+}
+
+TX_SkinPeel_Stage2 {
+    template self_buff
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                head 1058
+                ear1 1038
+                tail 1058
+                body 1057
+                leg1 1061
+                arm2 1061
+                eye2 1071
+            }
+        }
+    }
+}
+
+TX_SkinPeel_Stage3 {
+    template self_buff
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                head 1059
+                ear1 1038
+                ear2 1037
+                tail 1059
+                body 1058
+                leg1 1061
+                leg2 1060
+                arm1 1060
+                arm2 1061
+                eye2 1071
+            }
+        }
+    }
+}
+
+TX_SkinPeel_Stage4 {
+    template self_buff
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                head 1061
+                ear1 1038
+                ear2 1037
+                tail 1059
+                body 1058
+                leg1 1061
+                leg2 1062
+                arm1 1061
+                arm2 1062
+                eye1 1071
+                eye2 1071
+                mouth 1072
+            }
+        }
+    }
+}
+
+TX_SkinPeel_Stage5 {
+    template self_buff
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                head 1062
+                tail 1059
+                body 1059
+                leg1 1062
+                leg2 1062
+                arm1 1062
+                arm2 1062
+                eye1 1071
+                eye2 1071
+                mouth 1072
+            }
         }
     }
 }
