@@ -27,3 +27,4 @@ KEYWORD_TX_CANNONDURABILITY_DESC,Can withstand {stacks} more attacks while charg
 KEYWORD_TX_CANNONBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子发射器损毁
 KEYWORD_TX_CANNONBROKEN_DESC,The internal plasma emitter has overheated and permanently broken. Cannot be charged or fired.,,,,,,,,,,内部等离子发射器已永久损毁，无法再次蓄力或发射。
 COMBAT_POPUP_CANNON_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
+TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！

@@ -50,7 +50,6 @@ Terminatrix {
             TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
-            TX_BreakPlasmaCannon
             TX_NaniteInject
             TX_PheromoneCharm
             TX_CircularSaw
@@ -81,15 +80,6 @@ Terminatrix {
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
-
-        StatusOnSpawnIn {
-            TX_CannonDurability 10
-        }
-
-        UseAbilityWhenOutOfStatus {
-            status TX_CannonDurability
-            ability TX_BreakPlasmaCannon
-        }
 
         StatusOnTookDamage {
             RemoveStatusStacks {

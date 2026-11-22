@@ -53,7 +53,26 @@ static StatusFunc7_t Original_StatusFunc7 = nullptr;
 static StatusFunc8_t Original_StatusFunc8 = nullptr;
 static StatusFunc9_t Original_StatusFunc9 = nullptr;
 
-static std::unordered_map<void*, bool> g_chargedCats;
+struct CXState {
+    bool isCharged = false;
+    int hits = 0;
+    bool isBroken = false;
+};
+
+static std::unordered_map<void*, CXState> g_cxStates;
+
+struct GameStr {
+    char buf[16] = {0};
+    size_t size = 0;
+    size_t cap = 15;
+    GameStr(const char* s) {
+        size = strlen(s);
+        if (size <= 15) {
+            memcpy(buf, s, size + 1);
+            cap = 15;
+        }
+    }
+};
 
 static const char* GetStr(void* strObj) {
     if (!strObj) return "";
@@ -172,7 +191,11 @@ void* __fastcall Detour_ApplyStatus(
         const char* sData = GetStr(data);
         if (strcmp(sName, "TX_PlasmaCharged") == 0) {
             if (target) {
-                g_chargedCats[target] = true;
+                auto& state = g_cxStates[target];
+                if (state.isBroken) {
+                    return nullptr;
+                }
+                state.isCharged = true;
             }
             if (fnAddStatus) {
                 int s = stacks;
@@ -181,19 +204,37 @@ void* __fastcall Detour_ApplyStatus(
         } else if (strcmp(sName, "RemoveStatus") == 0) {
             if (strcmp(sData, "TX_PlasmaCharged") == 0) {
                 if (target) {
-                    g_chargedCats[target] = false;
+                    g_cxStates[target].isCharged = false;
                 }
             }
         } else if (strcmp(sName, "RemoveStatusStacks") == 0) {
             if (strcmp(sData, "TX_CannonDurability") == 0) {
-                if (!target || !g_chargedCats[target]) {
-                    return nullptr;
+                if (target) {
+                    auto& state = g_cxStates[target];
+                    if (state.isCharged && !state.isBroken) {
+                        state.hits++;
+                        if (state.hits >= 10) {
+                            state.isBroken = true;
+                            state.isCharged = false;
+                            GameStr sShow("ShowText");
+                            GameStr sText("TX_CAN_BROKEN");
+                            Original_ApplyStatus(&sShow, target, 0, &sText, target, nullptr, false, false);
+                            GameStr sShake("DoScreenShake");
+                            Original_ApplyStatus(&sShake, target, 1, nullptr, target, nullptr, false, false);
+                            GameStr sPart("ParticleBurst");
+                            GameStr sGibs("Gibs_default");
+                            Original_ApplyStatus(&sPart, target, 0, &sGibs, target, nullptr, false, false);
+                            GameStr sRem("RemoveStatus");
+                            GameStr sPls("TX_PlasmaCharged");
+                            Original_ApplyStatus(&sRem, target, 0, &sPls, target, nullptr, false, false);
+                            GameStr sBrk("TX_CannonBroken");
+                            Original_ApplyStatus(&sBrk, target, 1, nullptr, target, nullptr, false, false);
+                        }
+                    }
                 }
+                return nullptr;
             }
         } else if (sName[0] == 'T' && sName[1] == 'X' && sName[2] == '_') {
-            if (strcmp(sName, "TX_CannonDurability") == 0 && target) {
-                g_chargedCats[target] = false;
-            }
             if (fnAddStatus) {
                 int s = stacks;
                 return fnAddStatus(source ? source : target, target, name, &s, data, dmg, p7);
