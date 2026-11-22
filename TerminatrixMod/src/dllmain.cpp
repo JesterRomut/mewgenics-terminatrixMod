@@ -244,6 +244,9 @@ void* __fastcall Detour_ApplyStatus(
     return Original_ApplyStatus(name, target, stacks, data, source, dmg, p7, p8);
 }
 
+extern "C" __declspec(dllexport) void MewtatorPlugin() {
+}
+
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {
     if (ul_reason_for_call == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
