@@ -1,0 +1,202 @@
+// ==========================================
+// C-X (Terminatrix) Abilities & Actions
+// ==========================================
+
+TX_PlasmaCannon_Charge {
+    template self_buff
+
+    meta {
+        name "EABILITY_TX_PLASMACHG_NAME"
+        desc "EABILITY_TX_PLASMACHG_DESC"
+    }
+
+    cost {
+        cantrip true
+    }
+
+    graphics {
+        animation equipWeapon
+    }
+
+    damage_instance {
+        damage 0
+        effects {
+            ApplyToSource {
+                Ammo 1
+                DamageUp 1
+            }
+        }
+        ai_base_score 9000
+    }
+}
+
+TX_PlasmaCannon_Fire {
+    template laser
+
+    meta {
+        name "EABILITY_TX_PLASMAFIRE_NAME"
+        desc "EABILITY_TX_PLASMAFIRE_DESC"
+    }
+
+    cost {
+        prime 1
+        cantrip false
+    }
+
+    graphics {
+        animation shoot
+        beam_clip greenlaser
+        beam_cap greenlasercap
+    }
+
+    target {
+        target_mode direction
+        aoe_mode line
+        min_range 2
+        max_range 7
+        aoe_excludes_self true
+        restrictions must_have_character
+    }
+
+    self_damage {
+        effects {
+            Ammo -1
+        }
+    }
+
+    damage_instance {
+        damage 20
+        piercing true
+
+        effects {
+            Stun 1
+        }
+        ai_base_score 9500
+    }
+}
+
+TX_NaniteInject {
+    template melee_attack
+
+    meta {
+        name "EABILITY_TX_NANITE_NAME"
+        desc "EABILITY_TX_NANITE_DESC"
+    }
+
+    cost {
+        cantrip true
+    }
+
+    graphics {
+        animation bite
+    }
+
+    target {
+        min_range 1
+        max_range 1
+        restrictions must_have_character
+    }
+
+    damage_instance {
+        damage 2
+
+        effects {
+            Conditional_HasTag {
+                tag robot
+                Charmed 9999
+            }
+        }
+        ai_base_score 8000
+    }
+}
+
+TX_PheromoneCharm {
+    template melee_attack
+
+    meta {
+        name "EABILITY_TX_CHARM_NAME"
+        desc "EABILITY_TX_CHARM_DESC"
+    }
+
+    cost {
+        once_per_round true
+    }
+
+    graphics {
+        animation lickAttack
+    }
+
+    target {
+        min_range 1
+        max_range 1
+        restrictions must_have_character
+    }
+
+    damage_instance {
+        damage 0
+
+        effects {
+            Conditional_LivingPlayerCat {
+                Charmed 1
+            }
+        }
+        ai_base_score 8500
+    }
+}
+
+TX_CircularSaw {
+    variant_of BasicMelee
+
+    meta {
+        name "EABILITY_TX_SAW_NAME"
+        desc "EABILITY_TX_SAW_DESC"
+    }
+
+    graphics {
+        animation terminatorPunch
+    }
+
+    target {
+        min_range 1
+        max_range 1
+        multihit 3
+    }
+
+    damage_instance {
+        damage 4+bonus_melee_damage
+        effects {
+            Bleed 2
+        }
+        ai_base_score 7000
+    }
+}
+
+TX_Flamethrower {
+    variant_of MCFlamethrower
+
+    meta {
+        name "EABILITY_TX_FLAME_NAME"
+        desc "EABILITY_TX_FLAME_DESC"
+    }
+
+    graphics {
+        animation shoot
+        particle FireFull
+        delay 10
+    }
+
+    target {
+        target_mode direction
+        aoe_mode cone
+        min_aoe 1
+        max_aoe 3
+    }
+
+    damage_instance {
+        damage 5
+        effects {
+            Burn 3
+        }
+        ai_base_score 7500
+    }
+}

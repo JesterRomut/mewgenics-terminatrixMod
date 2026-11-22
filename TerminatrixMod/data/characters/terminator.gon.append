@@ -1,0 +1,186 @@
+
+// ==========================================
+// C-X (Terminatrix) Boss & Allied Familiars
+// ==========================================
+
+Terminatrix {
+    graphics {
+        movieclip _CAT
+        name "ENEMY_TERMINATRIX_NAME"
+        custom_cat_data TerminatrixCat
+        scale 1.2
+        shadow_size 1.2
+        move_speed_multiplier .75
+
+        uifloaters_offset 1.4
+        tooltip "ENEMY_TERMINATRIX_DESC"
+
+        alt_animations[[idle catbotIdle] [walk stompwalk]]
+    }
+
+    sound {
+        alt_sounds [
+            [SE_Cat_StompWalk SE_Terminator1_WalkStep]
+            [SE_Cat_StompLegMove SE_Terminator1_WalkLeg]
+            [SE_Cat_equipWeapon SE_TerminatorSwapWeapon]
+            [SE_Cat_WeaponRaise SE_Terminator_WeaponRaise]
+            [SE_Cat_WeaponLower SE_Terminator_WeaponLower]
+        ]
+    }
+
+    stats {
+        strength 9
+        dexterity 8
+        constitution 9
+        intelligence 8
+        speed 7
+        charisma 8
+        luck 7
+    }
+
+    properties {
+        tag [cat robot]
+        type boss
+        health 300
+        base_mana_regen 999
+        faction enemies
+
+        initiative 999
+        evenly_dispersed_bonus_turns 2
+        first_turn_is_main_turn true
+    }
+
+    abilities {
+        move DefaultMove
+        attack BasicMelee
+
+        spells [
+            TX_PlasmaCannon_Charge
+            TX_PlasmaCannon_Fire
+            TX_NaniteInject
+            TX_PheromoneCharm
+            TX_CircularSaw
+            TX_Flamethrower
+        ]
+    }
+
+    passives {
+        Robot 1
+        Brace 50
+        Trample 2
+        AggroTargetIsCurrentTurn 1
+        PrioritizePlayerCats 1
+
+        StatusOnTookDamage {
+            RemoveStatusStacks {
+                status Brace
+                stacks 1
+            }
+        }
+
+        TerminatorSkin {
+            status Brace
+
+            groups [
+                {
+                    stacks 48
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        head 1057
+                    }
+                }
+                {
+                    stacks 42
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        ear1 1038
+                        tail 1058
+                    }
+                }
+                {
+                    stacks 34
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        body 1057
+                        leg1 1061
+                    }
+                }
+                {
+                    stacks 26
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        eye2 1071
+                        arm2 1061
+                    }
+                }
+                {
+                    stacks 16
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        head 1059
+                        body 1058
+                        arm1 1061
+                        ear2 1037
+                    }
+                }
+                {
+                    stacks 0
+                    ParticleBurst Gibs_terminatorskin
+                    CatPartsTransform {
+                        head 1062
+                        body 1059
+                        tail 1059
+                        leg1 1062
+                        leg2 1062
+                        arm1 1062
+                        arm2 1062
+                        mouth 1072
+                    }
+                }
+            ]
+        }
+    }
+
+    ai {
+        brain PatternBrain
+
+        virtual_abilities {
+            MoveClose {
+                ability move
+                move_weights stay_close
+            }
+            MoveFar {
+                ability move
+                move_weights stay_far_always_move
+            }
+        }
+
+        pattern {
+            do_priority [
+                *TX_PlasmaCannon_Fire
+                *TX_NaniteInject
+                *TX_PheromoneCharm
+                *TX_CircularSaw
+                *TX_Flamethrower
+                *TX_PlasmaCannon_Charge
+                MoveClose
+                *attack
+            ]
+        }
+
+        bonusturn_pattern {
+            do_priority [
+                *TX_PlasmaCannon_Fire
+                *TX_NaniteInject
+                *TX_PheromoneCharm
+                *TX_CircularSaw
+                *attack
+                MoveClose
+            ]
+        }
+
+        decision_weights terminator
+        move_weights stay_close
+    }
+}
+

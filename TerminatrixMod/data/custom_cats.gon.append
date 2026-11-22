@@ -1,0 +1,25 @@
+
+TerminatrixCat {
+    default_frame 1000
+    texture 1000
+    claws 1
+    palette 27
+
+    body 1048
+    head 1063
+    tail 1043
+    leg1 1063
+    leg2 1064
+    arm1 1065
+    arm2 1066
+    lefteye 1072
+    righteye 1073
+    lefteyebrow 1031
+    righteyebrow 1031
+    leftear 12
+    rightear 12
+    mouth 44
+
+    voice terminator_boss
+    pitch 1.3
+}
