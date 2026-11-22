@@ -66,33 +66,11 @@ TX_PlasmaCannon_Fire {
 
         effects {
             Stun 1
-            RemoveStatus TX_PlasmaCharged
+            ApplyToSource {
+                RemoveStatus TX_PlasmaCharged
+            }
         }
         ai_base_score 9500
-    }
-}
-
-TX_BreakPlasmaCannon {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
-
-    damage_instance {
-        ai_base_score -9999
-        effects {
-            RemoveStatus TX_PlasmaCharged
-            TX_CannonBroken 1
-            ShowText "COMBAT_POPUP_CANNON_BROKEN"
-            ParticleBurst Gibs_terminatorskin
-            DoScreenShake 1
-        }
     }
 }
 
@@ -239,7 +217,10 @@ TX_ShapeshiftToLucy {
 
     cost {
         cantrip true
-        once_per_battle true
+    }
+
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_ShapeshiftDone
     }
 
     graphics {
@@ -253,6 +234,7 @@ TX_ShapeshiftToLucy {
             FormChange Form_Lucy
             Brace 25
             TakeExtraTurn 1
+            TX_ShapeshiftDone 1
         }
         ai_base_score 99999
     }
@@ -260,6 +242,10 @@ TX_ShapeshiftToLucy {
 
 TX_ShiftToMorana {
     template self_buff
+
+    cost {
+        cantrip true
+    }
 
     graphics {
         animation liquidunclone
@@ -278,6 +264,10 @@ TX_ShiftToMorana {
 TX_ShiftToMarshmallow {
     template self_buff
 
+    cost {
+        cantrip true
+    }
+
     graphics {
         animation liquidunclone
         particle none
@@ -294,6 +284,10 @@ TX_ShiftToMarshmallow {
 
 TX_ShiftToAlice {
     template self_buff
+
+    cost {
+        cantrip true
+    }
 
     graphics {
         animation liquidunclone
@@ -312,6 +306,10 @@ TX_ShiftToAlice {
 TX_ShiftToTrueCX {
     template self_buff
 
+    cost {
+        cantrip true
+    }
+
     graphics {
         animation liquidunclone
         particle none
@@ -320,7 +318,7 @@ TX_ShiftToTrueCX {
 
     damage_instance {
         effects {
-            FormChange Form_TrueCX
+            FormChange Default
         }
     }
 }

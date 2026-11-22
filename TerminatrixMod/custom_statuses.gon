@@ -1,0 +1,21 @@
+custom_statuses {
+    TX_PlasmaCharged {
+        donor Ammo
+        display "KEYWORD_TX_PLASMACHARGED_NAME"
+    }
+
+    TX_CannonDurability {
+        donor Ammo
+        display "KEYWORD_TX_CANNONDURABILITY_NAME"
+    }
+
+    TX_CannonBroken {
+        donor Ammo
+        display "KEYWORD_TX_CANNONBROKEN_NAME"
+    }
+
+    TX_ShapeshiftDone {
+        donor Ammo
+        display ""
+    }
+}

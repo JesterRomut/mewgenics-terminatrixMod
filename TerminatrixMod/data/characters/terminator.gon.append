@@ -80,6 +80,7 @@ Terminatrix {
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
+        TX_CannonDurability 10
 
         StatusOnTookDamage {
             RemoveStatusStacks {
@@ -148,6 +149,7 @@ Terminatrix {
                             *TX_ShapeshiftToLucy
                             *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
+                            *TX_PheromoneCharm
                             *TX_CircularSaw
                             *TX_Flamethrower
                             *attack
@@ -199,6 +201,10 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
+                        RemoveStatusStacks {
+                            status TX_CannonDurability
+                            stacks 1
+                        }
                     }
                 }
 
@@ -208,11 +214,11 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *MCBlizzard
                             *MCFlamethrower
                             *MCStorm
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *attack
                         ]
                     }
@@ -220,6 +226,8 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *MCBlizzard
                             *MCFlamethrower
                             *attack
@@ -260,6 +268,10 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
+                        RemoveStatusStacks {
+                            status TX_CannonDurability
+                            stacks 1
+                        }
                     }
                 }
 
@@ -269,10 +281,10 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *NCReanimate
-                            *NCGravecrawl
                             *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
+                            *NCReanimate
+                            *NCGravecrawl
                             *attack
                         ]
                     }
@@ -280,7 +292,9 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *NCGravecrawl
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
+                            *NCReanimate
                             *attack
                         ]
                     }
@@ -293,20 +307,20 @@ Terminatrix {
             Form_Marshmallow {
                 passives {
                     CatPartsTransform {
-                        head 1
-                        body 1
-                        tail 44
-                        leg1 1
-                        leg2 1
-                        arm1 1
-                        arm2 1
-                        eye1 1004
-                        eye2 1004
-                        eyebrow1 36
-                        eyebrow2 36
-                        ear1 48
-                        ear2 48
-                        mouth 1009
+                        head 1021
+                        body 68
+                        tail 1020
+                        leg1 32
+                        leg2 32
+                        arm1 65
+                        arm2 65
+                        eye1 66
+                        eye2 66
+                        eyebrow1 13
+                        eyebrow2 13
+                        ear1 24
+                        ear2 24
+                        mouth 28
                     }
 
                     UseAbilityWhenOutOfStatus {
@@ -319,6 +333,10 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
+                        RemoveStatusStacks {
+                            status TX_CannonDurability
+                            stacks 1
+                        }
                     }
                 }
 
@@ -328,10 +346,10 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *HealBomb
-                            *MassHeal
                             *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
+                            *HealBomb
+                            *MassHeal
                             *attack
                         ]
                     }
@@ -339,6 +357,8 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *HealBomb
                             *attack
                         ]
@@ -352,11 +372,11 @@ Terminatrix {
             Form_Alice {
                 passives {
                     CatPartsTransform {
-                        head 89
-                        body 70
-                        tail 93
-                        leg1 43
-                        leg2 43
+                        head 45
+                        body 68
+                        tail 68
+                        leg1 65
+                        leg2 65
                         arm1 65
                         arm2 65
                         eye1 58
@@ -378,6 +398,10 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
+                        RemoveStatusStacks {
+                            status TX_CannonDurability
+                            stacks 1
+                        }
                     }
                 }
 
@@ -387,10 +411,10 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *PsychicChoke_Enemy
                             *PsychicCatBackflip
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *attack
                         ]
                     }
@@ -398,87 +422,9 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
                             *PsychicChoke_Enemy
-                            *attack
-                        ]
-                    }
-
-                    decision_weights terminator
-                    move_weights stay_close
-                }
-            }
-
-            Form_TrueCX {
-                passives {
-                    CatPartsTransform {
-                        body 1048
-                        head 1063
-                        tail 1043
-                        leg1 1063
-                        leg2 1064
-                        arm1 1065
-                        arm2 1066
-                        eye1 1072
-                        eye2 1073
-                        eyebrow1 1031
-                        eyebrow2 1031
-                        ear1 12
-                        ear2 12
-                        mouth 44
-                    }
-
-                    AbilityHealthThreshold {
-                        threshold "X*.8"
-                        immediate true
-                        even_if_stunned true
-                        ability TX_SkinPeel_Stage1
-                    }
-                    AbilityHealthThreshold {
-                        threshold "X*.6"
-                        immediate true
-                        even_if_stunned true
-                        ability TX_SkinPeel_Stage2
-                    }
-                    AbilityHealthThreshold {
-                        threshold "X*.4"
-                        immediate true
-                        even_if_stunned true
-                        ability TX_SkinPeel_Stage3
-                    }
-                    AbilityHealthThreshold {
-                        threshold "X*.2"
-                        immediate true
-                        even_if_stunned true
-                        ability TX_SkinPeel_Stage4
-                    }
-                    AbilityHealthThreshold {
-                        threshold "X*.1"
-                        immediate true
-                        even_if_stunned true
-                        ability TX_SkinPeel_Stage5
-                    }
-                }
-
-                ai {
-                    brain PatternBrain
-
-                    pattern {
-                        move_then_do_priority [
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
-                            *TX_PheromoneCharm
-                            *TX_CircularSaw
-                            *TX_Flamethrower
-                            *attack
-                        ]
-                    }
-
-                    bonusturn_pattern {
-                        move_then_do_priority [
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
-                            *TX_CircularSaw
-                            *TX_Flamethrower
                             *attack
                         ]
                     }

@@ -20,11 +20,15 @@ ITEM_C1000COLLAR_NAME,C-1000's Collar,,,,,,,,,,C-1000的项圈
 ITEM_C1000COLLAR_DESC,待修改,,,,,,,,,,被重编程的C-1000会协助战斗。
 ITEM_CXCOLLAR_NAME,C-X's Collar,,,,,,,,,,C-X的项圈
 ITEM_CXCOLLAR_DESC,待修改,,,,,,,,,,被重编程的C-X会协助战斗。
-KEYWORD_TX_PLASMACHARGED_NAME,Plasma Charged,,,,,,,,,,等离子充能
-KEYWORD_TX_PLASMACHARGED_DESC,Internal plasma emitter is primed. Next attack will unleash a devastating piercing laser. Takes weapon damage if hit while charged!,,,,,,,,,,等离子发射器已充能蓄力，下次攻击将发射贯穿激光。充能期间受到攻击将磨损等离子炮！
-KEYWORD_TX_CANNONDURABILITY_NAME,Cannon Integrity,,,,,,,,,,等离子炮完整度
-KEYWORD_TX_CANNONDURABILITY_DESC,Can withstand {stacks} more attacks while charged before permanently breaking.,,,,,,,,,,充能状态下还能承受 {stacks} 次攻击，耗尽后等离子炮将过载永久损毁。
-KEYWORD_TX_CANNONBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子发射器损毁
-KEYWORD_TX_CANNONBROKEN_DESC,The internal plasma emitter has overheated and permanently broken. Cannot be charged or fired.,,,,,,,,,,内部等离子发射器已永久损毁，无法再次蓄力或发射。
-COMBAT_POPUP_CANNON_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
+TX_CHARGED,PLASMA CHARGING! [10/10],,,,,,,,,,等离子炮蓄力中！[10/10]
+TX_CHARGE_LOST,CHARGE LOST!,,,,,,,,,,蓄力被打断！
+TX_HIT_9,CANNON DAMAGED! [9/10],,,,,,,,,,等离子炮受损！[9/10]
+TX_HIT_8,CANNON DAMAGED! [8/10],,,,,,,,,,等离子炮受损！[8/10]
+TX_HIT_7,CANNON DAMAGED! [7/10],,,,,,,,,,等离子炮受损！[7/10]
+TX_HIT_6,CANNON DAMAGED! [6/10],,,,,,,,,,等离子炮受损！[6/10]
+TX_HIT_5,CANNON DAMAGED! [5/10],,,,,,,,,,等离子炮受损！[5/10]
+TX_HIT_4,CANNON DAMAGED! [4/10],,,,,,,,,,等离子炮受损！[4/10]
+TX_HIT_3,CANNON DAMAGED! [3/10],,,,,,,,,,等离子炮受损！[3/10]
+TX_HIT_2,CANNON DAMAGED! [2/10],,,,,,,,,,等离子炮受损！[2/10]
+TX_HIT_1,CANNON CRITICAL! [1/10],,,,,,,,,,等离子炮即将损毁！[1/10]
 TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
