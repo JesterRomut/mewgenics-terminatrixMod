@@ -286,7 +286,7 @@ TX_ShiftToTrueCX {
 
     damage_instance {
         effects {
-            FormChange Default
+            FormChange Form_TrueCX
         }
     }
 }
