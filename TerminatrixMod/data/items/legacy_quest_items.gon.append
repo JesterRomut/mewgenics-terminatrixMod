@@ -1,8 +1,3 @@
-// ==========================================
-// C-800, C-1000, C-X Collar Rewards
-// Direct Boss entity summoning as Familiars
-// ==========================================
-
 C800Collar {
     name "ITEM_C800COLLAR_NAME"
     desc "ITEM_C800COLLAR_DESC"

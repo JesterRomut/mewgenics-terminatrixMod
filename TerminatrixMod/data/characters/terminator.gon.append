@@ -1,8 +1,3 @@
-
-// ==========================================
-// C-X (Terminatrix) Boss & Allied Familiars
-// ==========================================
-
 Terminatrix {
     graphics {
         movieclip _CAT
@@ -11,11 +6,8 @@ Terminatrix {
         scale 1.2
         shadow_size 1.2
         move_speed_multiplier .75
-
         uifloaters_offset 1.4
         tooltip "ENEMY_TERMINATRIX_DESC"
-
-        alt_animations[[idle catbotIdle] [walk stompwalk]]
     }
 
     sound {
@@ -41,11 +33,10 @@ Terminatrix {
     properties {
         tag [cat robot]
         type boss
-        health 300
+        health 500
         base_mana_regen 999
         faction enemies
         movement 4
-
         initiative 999
         evenly_dispersed_bonus_turns 2
         first_turn_is_main_turn true
@@ -56,120 +47,429 @@ Terminatrix {
         attack BasicMelee
 
         spells [
+            TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
             TX_NaniteInject
             TX_PheromoneCharm
             TX_CircularSaw
             TX_Flamethrower
+            TX_ShiftToMorana
+            TX_ShiftToMarshmallow
+            TX_ShiftToAlice
+            TX_ShiftToTrueCX
+            MCBlizzard
+            MCFlamethrower
+            MCStorm
+            NCReanimate
+            NCGravecrawl
+            HealBomb
+            MassHeal
+            PsychicChoke_Enemy
+            PsychicCatBackflip
         ]
     }
 
     passives {
         Robot 1
-        Brace 50
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
 
-        StatusOnTookDamage {
-            RemoveStatusStacks {
-                status Brace
-                stacks 1
+        FormChanger {
+            Default {
+                passives {
+                    CatPartsTransform {
+                        body 1048
+                        head 1063
+                        tail 1043
+                        leg1 1063
+                        leg2 1064
+                        arm1 1065
+                        arm2 1066
+                        eye1 1072
+                        eye2 1073
+                        eyebrow1 1031
+                        eyebrow2 1031
+                        ear1 12
+                        ear2 12
+                        mouth 44
+                    }
+                }
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_ShapeshiftToLucy
+                            *TX_NaniteInject
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
+                }
             }
-        }
 
-        TerminatorSkin {
-            status Brace
+            Form_Lucy {
+                passives {
+                    CatPartsTransform {
+                        head 1
+                        body 30
+                        tail 20
+                        leg1 3
+                        leg2 3
+                        arm1 3
+                        arm2 3
+                        eye1 1004
+                        eye2 1004
+                        eyebrow1 1
+                        eyebrow2 1
+                        ear1 12
+                        ear2 12
+                        mouth 2
+                    }
 
-            groups [
-                {
-                    stacks 48
-                    ParticleBurst Gibs_terminatorskin
-                    CatPartsTransform {
-                        head 1057
+                    StatusOnTookDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                        Conditional_HasStatus {
+                            status Brace
+                        } Else {
+                            ImmediateUseAbility_Instant TX_ShiftToMorana
+                        }
                     }
                 }
-                {
-                    stacks 42
-                    ParticleBurst Gibs_terminatorskin
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *MCBlizzard
+                            *MCFlamethrower
+                            *MCStorm
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
+                            *attack
+                        ]
+                    }
+
+                    bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *MCBlizzard
+                            *MCFlamethrower
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
+                }
+            }
+
+            Form_Morana {
+                passives {
                     CatPartsTransform {
-                        ear1 1038
-                        tail 1058
+                        head 74
+                        body 75
+                        tail 24
+                        leg1 44
+                        leg2 44
+                        arm1 89
+                        arm2 89
+                        eye1 100
+                        eye2 100
+                        eyebrow1 79
+                        eyebrow2 79
+                        ear1 96
+                        ear2 96
+                        mouth 1030
+                    }
+
+                    StatusOnTookDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                        Conditional_HasStatus {
+                            status Brace
+                        } Else {
+                            ImmediateUseAbility_Instant TX_ShiftToMarshmallow
+                        }
                     }
                 }
-                {
-                    stacks 34
-                    ParticleBurst Gibs_terminatorskin
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *NCReanimate
+                            *NCGravecrawl
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
+                            *attack
+                        ]
+                    }
+
+                    bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *NCGravecrawl
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
+                }
+            }
+
+            Form_Marshmallow {
+                passives {
                     CatPartsTransform {
-                        body 1057
-                        leg1 1061
+                        head 1
+                        body 1
+                        tail 44
+                        leg1 1
+                        leg2 1
+                        arm1 1
+                        arm2 1
+                        eye1 1004
+                        eye2 1004
+                        eyebrow1 36
+                        eyebrow2 36
+                        ear1 48
+                        ear2 48
+                        mouth 1009
+                    }
+
+                    StatusOnTookDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                        Conditional_HasStatus {
+                            status Brace
+                        } Else {
+                            ImmediateUseAbility_Instant TX_ShiftToAlice
+                        }
                     }
                 }
-                {
-                    stacks 26
-                    ParticleBurst Gibs_terminatorskin
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *HealBomb
+                            *MassHeal
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
+                            *attack
+                        ]
+                    }
+
+                    bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *HealBomb
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
+                }
+            }
+
+            Form_Alice {
+                passives {
                     CatPartsTransform {
-                        eye2 1071
-                        arm2 1061
+                        head 89
+                        body 70
+                        tail 93
+                        leg1 43
+                        leg2 43
+                        arm1 65
+                        arm2 65
+                        eye1 58
+                        eye2 58
+                        eyebrow1 89
+                        eyebrow2 89
+                        ear1 66
+                        ear2 66
+                        mouth 98
+                    }
+
+                    StatusOnTookDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                        Conditional_HasStatus {
+                            status Brace
+                        } Else {
+                            ImmediateUseAbility_Instant TX_ShiftToTrueCX
+                        }
                     }
                 }
-                {
-                    stacks 16
-                    ParticleBurst Gibs_terminatorskin
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *PsychicChoke_Enemy
+                            *PsychicCatBackflip
+                            *TX_PlasmaCannon_Fire
+                            *TX_PlasmaCannon_Charge
+                            *attack
+                        ]
+                    }
+
+                    bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_NaniteInject
+                            *PsychicChoke_Enemy
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
+                }
+            }
+
+            Form_TrueCX {
+                passives {
                     CatPartsTransform {
-                        head 1059
-                        body 1058
-                        arm1 1061
-                        ear2 1037
+                        body 1048
+                        head 1063
+                        tail 1043
+                        leg1 1063
+                        leg2 1064
+                        arm1 1065
+                        arm2 1066
+                        eye1 1072
+                        eye2 1073
+                        eyebrow1 1031
+                        eyebrow2 1031
+                        ear1 12
+                        ear2 12
+                        mouth 44
+                    }
+
+                    TerminatorSkin {
+                        status Brace
+
+                        groups [
+                            {
+                                stacks 48
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    head 1057
+                                }
+                            }
+                            {
+                                stacks 42
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    ear1 1038
+                                    tail 1058
+                                }
+                            }
+                            {
+                                stacks 34
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    body 1057
+                                    leg1 1061
+                                }
+                            }
+                            {
+                                stacks 26
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    eye2 1071
+                                    arm2 1061
+                                }
+                            }
+                            {
+                                stacks 16
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    head 1059
+                                    body 1058
+                                    arm1 1061
+                                    ear2 1037
+                                }
+                            }
+                            {
+                                stacks 0
+                                ParticleBurst Gibs_terminatorskin
+                                CatPartsTransform {
+                                    head 1062
+                                    body 1059
+                                    tail 1059
+                                    leg1 1062
+                                    leg2 1062
+                                    arm1 1062
+                                    arm2 1062
+                                    mouth 1072
+                                }
+                            }
+                        ]
+                    }
+
+                    StatusOnTookDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
                     }
                 }
-                {
-                    stacks 0
-                    ParticleBurst Gibs_terminatorskin
-                    CatPartsTransform {
-                        head 1062
-                        body 1059
-                        tail 1059
-                        leg1 1062
-                        leg2 1062
-                        arm1 1062
-                        arm2 1062
-                        mouth 1072
+
+                ai {
+                    brain PatternBrain
+
+                    pattern {
+                        move_then_do_priority [
+                            *TX_PheromoneCharm
+                            *TX_CircularSaw
+                            *TX_Flamethrower
+                            *attack
+                        ]
                     }
+
+                    bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_CircularSaw
+                            *TX_Flamethrower
+                            *attack
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_close
                 }
-            ]
+            }
         }
     }
 
     ai {
-        brain PatternBrain
-
-        pattern {
-            move_then_do_priority [
-                *TX_NaniteInject
-                *TX_PheromoneCharm
-                *TX_CircularSaw
-                *TX_Flamethrower
-                *TX_PlasmaCannon_Fire
-                *TX_PlasmaCannon_Charge
-                *attack
-            ]
-        }
-
-        bonusturn_pattern {
-            move_then_do_priority [
-                *TX_NaniteInject
-                *TX_PheromoneCharm
-                *TX_CircularSaw
-                *TX_Flamethrower
-                *TX_PlasmaCannon_Fire
-                *attack
-            ]
-        }
-
+        brain NoBrain
         decision_weights terminator
         move_weights stay_close
     }
 }
-

@@ -1,7 +1,3 @@
-// ==========================================
-// C-X (Terminatrix) Abilities & Actions
-// ==========================================
-
 TX_PlasmaCannon_Charge {
     template self_buff
 
@@ -21,9 +17,7 @@ TX_PlasmaCannon_Charge {
     damage_instance {
         damage 0
         effects {
-            ApplyToSource {
-                Charge 1
-            }
+            DamageUp 1
         }
         ai_base_score 4000
     }
@@ -38,7 +32,6 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        charge 1
         cantrip false
     }
 
@@ -63,6 +56,7 @@ TX_PlasmaCannon_Fire {
 
         effects {
             Stun 1
+            RemoveStatus DamageUp
         }
         ai_base_score 8000
     }
@@ -87,7 +81,9 @@ TX_NaniteInject {
     target {
         min_range 1
         max_range 1
-        restrictions must_have_character
+        restrictions [must_have_character must_have_tag]
+        target_requires_tag robot
+        aoe_excludes_self true
     }
 
     damage_instance {
@@ -115,6 +111,10 @@ TX_PheromoneCharm {
         once_per_round true
     }
 
+    bonus_passives {
+        AbilityEnabledOncePerRound 1
+    }
+
     graphics {
         animation lickAttack
     }
@@ -127,6 +127,7 @@ TX_PheromoneCharm {
 
     damage_instance {
         damage 0
+        custom_additional_ai_weight one_charmed_enemy_at_a_time
 
         effects {
             Conditional_LivingPlayerCat {
@@ -191,5 +192,106 @@ TX_Flamethrower {
             Burn 3
         }
         ai_base_score 8200
+    }
+}
+
+TX_ShapeshiftToLucy {
+    template self_buff
+
+    meta {
+        name "EABILITY_TX_SHIFTLUCY_NAME"
+        desc "EABILITY_TX_SHIFTLUCY_DESC"
+    }
+
+    cost {
+        cantrip true
+        once_per_battle true
+    }
+
+    graphics {
+        animation liquidunclone
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        effects {
+            FormChange Form_Lucy
+            Brace 25
+            TakeExtraTurn 1
+        }
+        ai_base_score 99999
+    }
+}
+
+TX_ShiftToMorana {
+    template self_buff
+
+    graphics {
+        animation liquidunclone
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        effects {
+            FormChange Form_Morana
+            Brace 25
+            TakeExtraTurn 1
+        }
+    }
+}
+
+TX_ShiftToMarshmallow {
+    template self_buff
+
+    graphics {
+        animation liquidunclone
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        effects {
+            FormChange Form_Marshmallow
+            Brace 25
+            TakeExtraTurn 1
+        }
+    }
+}
+
+TX_ShiftToAlice {
+    template self_buff
+
+    graphics {
+        animation liquidunclone
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        effects {
+            FormChange Form_Alice
+            Brace 25
+            TakeExtraTurn 1
+        }
+    }
+}
+
+TX_ShiftToTrueCX {
+    template self_buff
+
+    graphics {
+        animation liquidunclone
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        effects {
+            FormChange Form_TrueCX
+            Brace 50
+            TakeExtraTurn 1
+        }
     }
 }

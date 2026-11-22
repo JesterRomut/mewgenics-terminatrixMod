@@ -1,6 +1,5 @@
-
 TerminatrixCat {
-    default_frame 1000
+    default_frame 1
     texture 1000
     claws 1
     palette 27
