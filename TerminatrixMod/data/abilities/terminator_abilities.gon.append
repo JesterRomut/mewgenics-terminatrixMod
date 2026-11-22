@@ -286,7 +286,7 @@ TX_ShiftToTrueCX {
 
     damage_instance {
         effects {
-            FormChange Form_TrueCX
+            FormChange Default
         }
     }
 }
@@ -296,7 +296,6 @@ TX_SkinPeel_Stage1 {
 
     cost {
         cantrip true
-        once_per_battle true
     }
 
     graphics {
@@ -322,7 +321,6 @@ TX_SkinPeel_Stage2 {
 
     cost {
         cantrip true
-        once_per_battle true
     }
 
     graphics {
@@ -352,7 +350,6 @@ TX_SkinPeel_Stage3 {
 
     cost {
         cantrip true
-        once_per_battle true
     }
 
     graphics {
@@ -385,7 +382,6 @@ TX_SkinPeel_Stage4 {
 
     cost {
         cantrip true
-        once_per_battle true
     }
 
     graphics {
@@ -420,7 +416,6 @@ TX_SkinPeel_Stage5 {
 
     cost {
         cantrip true
-        once_per_battle true
     }
 
     graphics {
