@@ -22,11 +22,10 @@ TX_PlasmaCannon_Charge {
         damage 0
         effects {
             ApplyToSource {
-                Ammo 1
-                DamageUp 1
+                Charge 1
             }
         }
-        ai_base_score 9000
+        ai_base_score 4000
     }
 }
 
@@ -39,7 +38,7 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        prime 1
+        charge 1
         cantrip false
     }
 
@@ -58,12 +57,6 @@ TX_PlasmaCannon_Fire {
         restrictions must_have_character
     }
 
-    self_damage {
-        effects {
-            Ammo -1
-        }
-    }
-
     damage_instance {
         damage 20
         piercing true
@@ -71,7 +64,7 @@ TX_PlasmaCannon_Fire {
         effects {
             Stun 1
         }
-        ai_base_score 9500
+        ai_base_score 8000
     }
 }
 
@@ -106,7 +99,7 @@ TX_NaniteInject {
                 Charmed 9999
             }
         }
-        ai_base_score 8000
+        ai_base_score 9500
     }
 }
 
@@ -140,7 +133,7 @@ TX_PheromoneCharm {
                 Charmed 1
             }
         }
-        ai_base_score 8500
+        ai_base_score 9000
     }
 }
 
@@ -167,7 +160,7 @@ TX_CircularSaw {
         effects {
             Bleed 2
         }
-        ai_base_score 7000
+        ai_base_score 8500
     }
 }
 
@@ -197,6 +190,6 @@ TX_Flamethrower {
         effects {
             Burn 3
         }
-        ai_base_score 7500
+        ai_base_score 8200
     }
 }

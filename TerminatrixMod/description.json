@@ -1,6 +1,6 @@
 {
-    "title": "Terminatrix (C-X)",
-    "description": "Adds C-X (Terminatrix) with shape-shifting, plasma cannon, flamethrower, and nanotech as a new robotic boss and summonable ally.",
-    "author": "C-X Dev Team",
-    "version": "1.0.0"
+  "title": "C-X Terminatrix Mod",
+  "description": "Adds C-X as a new house boss and summonable ally.",
+  "author": "Kernschmelze",
+  "version": "1.0.0"
 }

@@ -44,6 +44,7 @@ Terminatrix {
         health 300
         base_mana_regen 999
         faction enemies
+        movement 4
 
         initiative 999
         evenly_dispersed_bonus_turns 2
@@ -144,38 +145,26 @@ Terminatrix {
     ai {
         brain PatternBrain
 
-        virtual_abilities {
-            MoveClose {
-                ability move
-                move_weights stay_close
-            }
-            MoveFar {
-                ability move
-                move_weights stay_far_always_move
-            }
-        }
-
         pattern {
-            do_priority [
-                *TX_PlasmaCannon_Fire
+            move_then_do_priority [
                 *TX_NaniteInject
                 *TX_PheromoneCharm
                 *TX_CircularSaw
                 *TX_Flamethrower
+                *TX_PlasmaCannon_Fire
                 *TX_PlasmaCannon_Charge
-                MoveClose
                 *attack
             ]
         }
 
         bonusturn_pattern {
-            do_priority [
-                *TX_PlasmaCannon_Fire
+            move_then_do_priority [
                 *TX_NaniteInject
                 *TX_PheromoneCharm
                 *TX_CircularSaw
+                *TX_Flamethrower
+                *TX_PlasmaCannon_Fire
                 *attack
-                MoveClose
             ]
         }
 
