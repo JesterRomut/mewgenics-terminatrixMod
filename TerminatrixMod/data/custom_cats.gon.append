@@ -1,23 +1,23 @@
 TerminatrixCat {
-    default_frame 1000
-    texture 1505
+    default_frame 1
+    texture 1000
     claws 1
     palette 89
 
-    body 1201
-    head 1701
-    tail 1561
-    leg1 1506
-    leg2 1506
-    arm1 1507
-    arm2 1508
-    lefteye 1096
-    righteye 2001
-    lefteyebrow 1071
-    righteyebrow 1071
-    leftear 1506
-    rightear 1506
-    mouth 1503
+    body 1048
+    head 1063
+    tail 1043
+    leg1 1063
+    leg2 1064
+    arm1 1065
+    arm2 1066
+    lefteye 1072
+    righteye 1073
+    lefteyebrow 1031
+    righteyebrow 1031
+    leftear 12
+    rightear 12
+    mouth 44
 
     voice terminator_boss
     pitch 1.3

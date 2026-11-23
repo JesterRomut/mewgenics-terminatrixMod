@@ -400,12 +400,9 @@ TX_SkinPeel_Stage1 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1702
-                ear1 1507
-                ear2 1507
-                eye1 1097
-                eye2 2002
-                mouth 1504
+                head 1057
+                ear1 1038
+                tail 1058
             }
         }
     }

@@ -1,5 +1,7 @@
 Mewgenics C-X Terminatrix Mod
 
+内容mod，继原版就有的C-800和C-1000后加入C-X，你知道T-X是谁
+
 @.agents/rules/coding.mdc
 
 沟通:
