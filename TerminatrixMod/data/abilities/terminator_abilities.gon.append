@@ -1,3 +1,53 @@
+TX_CannonMeltdown {
+    template spell
+
+    meta {
+        name "EABILITY_TX_MELTDOWN_NAME"
+        desc "EABILITY_TX_MELTDOWN_DESC"
+    }
+
+    cost {
+        cantrip true
+    }
+
+    graphics {
+        particle Explosion
+        dont_orient true
+    }
+
+    target {
+        target_mode none
+        aoe_mode square
+        min_aoe 1
+        max_aoe 1
+        knockback_mode character_to_tile
+        aoe_excludes_self true
+        prioritize_dont_change_direction true
+    }
+
+    damage_instance {
+        damage 10
+        knockback 1
+        elements [
+            Explosion
+            Fire
+        ]
+    }
+
+    self_damage {
+        damage 10
+        elements [
+            Explosion
+            Fire
+        ]
+        effects {
+            Stun 1
+            TX_CannonBroken 1
+            ShowText "TX_CAN_BROKEN"
+        }
+    }
+}
+
 TX_PlasmaCannon_Charge {
     template self_buff
 
@@ -24,7 +74,6 @@ TX_PlasmaCannon_Charge {
         damage 0
         effects {
             TX_PlasmaCharged 10
-            ShowText "TX_CHARGED"
         }
         ai_base_score 7000
     }

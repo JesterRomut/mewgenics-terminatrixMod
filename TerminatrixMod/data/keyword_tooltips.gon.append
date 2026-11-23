@@ -1,15 +1,13 @@
-custom_keyword_tooltips {
-    TX_PlasmaCharged {
-        name "KEYWORD_TX_PLASMACHG_NAME"
-        tooltip "KEYWORD_TX_PLASMACHG_DESC"
-        tooltip_stacks "KEYWORD_TX_PLASMACHG_STACKS"
-        tooltip_stackless "KEYWORD_TX_PLASMACHG_DESC"
-    }
+TX_PlasmaCharged {
+    name "KEYWORD_TX_PLASMACHG_NAME"
+    tooltip "KEYWORD_TX_PLASMACHG_DESC"
+    tooltip_stacks "KEYWORD_TX_PLASMACHG_STACKS"
+    tooltip_stackless "KEYWORD_TX_PLASMACHG_DESC"
+}
 
-    TX_CannonBroken {
-        name "KEYWORD_TX_CANBROKEN_NAME"
-        tooltip "KEYWORD_TX_CANBROKEN_DESC"
-        tooltip_stacks "KEYWORD_TX_CANBROKEN_DESC"
-        tooltip_stackless "KEYWORD_TX_CANBROKEN_DESC"
-    }
+TX_CannonBroken {
+    name "KEYWORD_TX_CANBROKEN_NAME"
+    tooltip "KEYWORD_TX_CANBROKEN_DESC"
+    tooltip_stacks "KEYWORD_TX_CANBROKEN_DESC"
+    tooltip_stackless "KEYWORD_TX_CANBROKEN_DESC"
 }

@@ -59,16 +59,9 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
     if (!bearer) return;
 
     *pStacks -= 1;
-    int remaining = *pStacks;
-
-    if (remaining > 0) {
-        char key[32];
-        snprintf(key, sizeof(key), "TX_HIT_%d", remaining);
-        ApplyStatusHelper("ShowText", bearer, 0, key);
-    } else {
+    if (*pStacks <= 0) {
         *pStacks = 0;
-        ApplyStatusHelper("TX_CannonBroken", bearer, 1, nullptr);
-        ApplyStatusHelper("ShowText", bearer, 0, "TX_CAN_BROKEN");
+        ApplyStatusHelper("ForceUseAbility", bearer, 1, "TX_CannonMeltdown");
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
         }

@@ -48,6 +48,7 @@ Terminatrix {
         attack BasicMelee
 
         spells [
+            TX_CannonMeltdown
             TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
