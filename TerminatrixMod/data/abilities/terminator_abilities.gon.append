@@ -23,8 +23,7 @@ TX_PlasmaCannon_Charge {
     damage_instance {
         damage 0
         effects {
-            TX_PlasmaCharged 1
-            TX_CannonDurability 10
+            TX_PlasmaCharged 10
             ShowText "TX_CHARGED"
         }
         ai_base_score 7000
@@ -72,7 +71,6 @@ TX_PlasmaCannon_Fire {
             Stun 1
             ApplyToSource {
                 RemoveStatus TX_PlasmaCharged
-                RemoveStatus TX_CannonDurability
             }
         }
         ai_base_score 9500

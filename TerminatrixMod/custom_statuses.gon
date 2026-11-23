@@ -4,18 +4,9 @@ custom_statuses {
         display "等离子充能"
         icon 142
         category buff
-
         slot_overrides {
-            OnInit                  TX_Plasma_OnInit
-            OnReceivedDamageReport  TX_Plasma_OnDamage
+            OnReceivedDamageReport  TX_Cannon_OnDamage
         }
-    }
-
-    TX_CannonDurability {
-        donor Ammo
-        display "等离子炮耐久"
-        icon 13
-        category info
     }
 
     TX_CannonBroken {

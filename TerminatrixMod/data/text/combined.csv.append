@@ -32,9 +32,8 @@ TX_HIT_3,CANNON DAMAGED! [3/10],,,,,,,,,,等离子炮受损！[3/10]
 TX_HIT_2,CANNON DAMAGED! [2/10],,,,,,,,,,等离子炮受损！[2/10]
 TX_HIT_1,CANNON CRITICAL! [1/10],,,,,,,,,,等离子炮即将损毁！[1/10]
 TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
-KEYWORD_TX_PLASMACHARGED_NAME,Plasma Charged,,,,,,,,,,等离子充能
-KEYWORD_TX_PLASMACHARGED_DESC,"Plasma Cannon is charged and will fire next turn. Taking 10 hits during charge permanently destroys the cannon.",,,,,,,,,,等离子炮已充能完毕，下回合将发射穿甲光束。若在蓄力期间累计承受10次打击，等离子炮将过载损毁。
-KEYWORD_TX_CANNONDURABILITY_NAME,Cannon Durability,,,,,,,,,,等离子炮耐久
-KEYWORD_TX_CANNONDURABILITY_DESC,"Structural durability of the plasma cannon during charge. Taking damage reduces 1 stack. Reaching 0 destroys the cannon.",,,,,,,,,,等离子炮在蓄力期间的结构耐久。在此期间每次受到攻击减少1层，归零时等离子炮将彻底熔毁。
-KEYWORD_TX_CANNONBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子炮损毁
-KEYWORD_TX_CANNONBROKEN_DESC,"The internal plasma emitter has melted down. Plasma Cannon attacks are permanently disabled.",,,,,,,,,,机体内部的等离子发射器已过载熔毁，永久无法使用等离子蓄力与发射。
+KEYWORD_TX_PLASMACHG_NAME,Plasma Charged,,,,,,,,,,等离子充能
+KEYWORD_TX_PLASMACHG_DESC,"Plasma Cannon charged! Fires piercing beam at round end. Taking damage reduces 1 stack. Reaching 0 destroys the cannon.",,,,,,,,,,等离子炮已充能完毕，将在轮末开火。蓄力期间每次受到攻击减少1层耐久，归零时等离子炮将过载损毁。
+KEYWORD_TX_PLASMACHG_STACKS,"Plasma Cannon Durability: <stacks> / 10\nTaking damage reduces 1 stack. Reaching 0 destroys the cannon.",,,,,,,,,,等离子炮充能耐久：<stacks> / 10\n受到攻击时减少1层耐久；归零时等离子炮将过载损毁。
+KEYWORD_TX_CANBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子炮损毁
+KEYWORD_TX_CANBROKEN_DESC,"The internal plasma emitter has melted down. Plasma Cannon attacks are permanently disabled.",,,,,,,,,,机体内部的等离子发射器已过载熔毁，永久无法使用等离子蓄力与发射。

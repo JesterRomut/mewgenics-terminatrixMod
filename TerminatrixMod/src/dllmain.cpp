@@ -41,8 +41,11 @@ static void ApplyStatusHelper(const char* statusName, void* target, int stacks, 
 
     fnApplyStatus(nameBuf, target, stacks, pData, target, nullptr, false, false);
 
-    if (dataStr && fnStrDtor) {
-        fnStrDtor(dataBuf);
+    if (fnStrDtor) {
+        fnStrDtor(nameBuf);
+        if (dataStr) {
+            fnStrDtor(dataBuf);
+        }
     }
 }
 
@@ -63,14 +66,12 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
         snprintf(key, sizeof(key), "TX_HIT_%d", remaining);
         ApplyStatusHelper("ShowText", bearer, 0, key);
     } else {
+        *pStacks = 0;
+        ApplyStatusHelper("TX_CannonBroken", bearer, 1, nullptr);
+        ApplyStatusHelper("ShowText", bearer, 0, "TX_CAN_BROKEN");
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
         }
-        ApplyStatusHelper("RemoveStatus", bearer, 0, "TX_PlasmaCharged");
-        ApplyStatusHelper("TX_CannonBroken", bearer, 1, nullptr);
-        ApplyStatusHelper("ShowText", bearer, 0, "TX_CAN_BROKEN");
-        ApplyStatusHelper("DoScreenShake", bearer, 1, nullptr);
-        ApplyStatusHelper("ParticleBurst", bearer, 0, "Gibs_terminatorskin");
     }
 }
 
@@ -95,7 +96,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
             if (g_csf.RegisterBehavior) {
                 g_csf.RegisterBehavior("TX_Cannon_OnDamage", 67, CSF_CHAIN_REPLACE, (void*)TX_Cannon_OnDamage);
             }
-            g_csf.RegisterExtension("TX_CannonDurability", 67, (void*)TX_Cannon_OnDamage);
+            g_csf.RegisterExtension("TX_PlasmaCharged", 67, (void*)TX_Cannon_OnDamage);
         }
     }
     return TRUE;
