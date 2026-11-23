@@ -1,21 +1,34 @@
 custom_statuses {
     TX_PlasmaCharged {
         donor Ammo
-        display "KEYWORD_TX_PLASMACHARGED_NAME"
+        display "等离子充能"
+        icon 142
+        category buff
+
+        slot_overrides {
+            OnInit                  TX_Plasma_OnInit
+            OnReceivedDamageReport  TX_Plasma_OnDamage
+        }
     }
 
     TX_CannonDurability {
         donor Ammo
-        display "KEYWORD_TX_CANNONDURABILITY_NAME"
+        display "等离子炮耐久"
+        icon 13
+        category info
     }
 
     TX_CannonBroken {
         donor Ammo
-        display "KEYWORD_TX_CANNONBROKEN_NAME"
+        display "等离子炮损毁"
+        icon 77
+        category debuff
     }
 
     TX_ShapeshiftDone {
         donor Ammo
         display ""
+        icon 131
+        category info
     }
 }

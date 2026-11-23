@@ -80,14 +80,6 @@ Terminatrix {
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
-        TX_CannonDurability 10
-
-        StatusOnTookDamage {
-            RemoveStatusStacks {
-                status TX_CannonDurability
-                stacks 1
-            }
-        }
 
         FormChanger {
             Default {
@@ -201,10 +193,6 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
-                        RemoveStatusStacks {
-                            status TX_CannonDurability
-                            stacks 1
-                        }
                     }
                 }
 
@@ -268,10 +256,6 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
-                        RemoveStatusStacks {
-                            status TX_CannonDurability
-                            stacks 1
-                        }
                     }
                 }
 
@@ -333,10 +317,6 @@ Terminatrix {
                             status Brace
                             stacks 1
                         }
-                        RemoveStatusStacks {
-                            status TX_CannonDurability
-                            stacks 1
-                        }
                     }
                 }
 
@@ -396,10 +376,6 @@ Terminatrix {
                     StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
-                            stacks 1
-                        }
-                        RemoveStatusStacks {
-                            status TX_CannonDurability
                             stacks 1
                         }
                     }
