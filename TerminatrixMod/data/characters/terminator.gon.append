@@ -83,24 +83,29 @@ Terminatrix {
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
 
+        UseAbilityWhenOutOfStatus {
+            status TX_PlasmaCharged
+            ability TX_CannonMeltdown
+        }
+
         FormChanger {
             Default {
                 passives {
                     CatPartsTransform {
-                        body 1048
-                        head 1063
-                        tail 1043
-                        leg1 1063
-                        leg2 1064
-                        arm1 1065
-                        arm2 1066
-                        eye1 1072
-                        eye2 1073
-                        eyebrow1 1031
-                        eyebrow2 1031
-                        ear1 12
-                        ear2 12
-                        mouth 44
+                        body 1201
+                        head 1701
+                        tail 1561
+                        leg1 1506
+                        leg2 1506
+                        arm1 1507
+                        arm2 1508
+                        eye1 1096
+                        eye2 2001
+                        eyebrow1 1071
+                        eyebrow2 1071
+                        ear1 1506
+                        ear2 1506
+                        mouth 1503
                     }
 
                     AbilityHealthThreshold {

@@ -10,6 +10,10 @@ TX_CannonMeltdown {
         cantrip true
     }
 
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_PlasmaFired
+    }
+
     graphics {
         particle Explosion
         dont_orient true
@@ -74,6 +78,9 @@ TX_PlasmaCannon_Charge {
         damage 0
         effects {
             TX_PlasmaCharged 10
+            ApplyToSource {
+                RemoveStatus TX_PlasmaFired
+            }
         }
         ai_base_score 7000
     }
@@ -119,6 +126,7 @@ TX_PlasmaCannon_Fire {
         effects {
             Stun 1
             ApplyToSource {
+                TX_PlasmaFired 1
                 RemoveStatus TX_PlasmaCharged
             }
         }
@@ -392,9 +400,12 @@ TX_SkinPeel_Stage1 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1057
-                ear1 1038
-                tail 1058
+                head 1702
+                ear1 1507
+                ear2 1507
+                eye1 1097
+                eye2 2002
+                mouth 1504
             }
         }
     }

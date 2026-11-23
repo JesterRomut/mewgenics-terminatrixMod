@@ -1,0 +1,15 @@
+cx_head = head cx_parts 1
+cx_head_peeled = head cx_parts 2
+cx_body = body cx_parts 1
+cx_tail = tail cx_parts 1
+cx_ear = ear cx_parts 1
+cx_ear_peeled = ear cx_parts 2
+cx_leg = leg cx_parts 1
+cx_arm = leg cx_parts 2
+cx_arm1 = leg cx_parts 2
+cx_arm2 = leg cx_parts 3
+cx_eye = eye cx_parts 1
+cx_eye_peeled = eye cx_parts 2
+cx_brow = eyebrow cx_parts 1
+cx_mouth = mouth cx_parts 1
+cx_mouth_peeled = mouth cx_parts 2

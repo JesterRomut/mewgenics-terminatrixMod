@@ -1,3 +1,5 @@
 .reference
 TerminatrixMod/build
 csp/exported
+csp/processed_1x
+__pycache__

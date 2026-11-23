@@ -55,13 +55,9 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
     int32_t* pStacks = (int32_t*)((char*)self + 0x5C);
     if (*pStacks <= 0) return;
 
-    void* bearer = *(void**)((char*)self + 0x38);
-    if (!bearer) return;
-
     *pStacks -= 1;
     if (*pStacks <= 0) {
         *pStacks = 0;
-        ApplyStatusHelper("ForceUseAbility", bearer, 1, "TX_CannonMeltdown");
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
         }

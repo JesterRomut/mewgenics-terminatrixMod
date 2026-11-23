@@ -22,4 +22,11 @@ custom_statuses {
         icon 131
         category info
     }
+
+    TX_PlasmaFired {
+        donor Ammo
+        display ""
+        icon 131
+        category info
+    }
 }
