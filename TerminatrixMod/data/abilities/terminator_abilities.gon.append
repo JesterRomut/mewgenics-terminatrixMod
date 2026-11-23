@@ -13,6 +13,7 @@ TX_PlasmaCannon_Charge {
     bonus_passives {
         AbilityEnabledIfNotHasStatus TX_PlasmaCharged
         AbilityEnabledIfNotHasStatus TX_CannonBroken
+        AbilityEnabledOncePerRound 1
     }
 
     graphics {
@@ -45,6 +46,7 @@ TX_PlasmaCannon_Fire {
     bonus_passives {
         AbilityEnabledIfHasStatus TX_PlasmaCharged
         AbilityEnabledIfNotHasStatus TX_CannonBroken
+        AbilityEnabledOncePerRound 1
     }
 
     graphics {
@@ -56,7 +58,7 @@ TX_PlasmaCannon_Fire {
     target {
         target_mode direction
         aoe_mode line
-        min_range 2
+        min_range 1
         max_range 7
         aoe_excludes_self true
         restrictions must_have_character

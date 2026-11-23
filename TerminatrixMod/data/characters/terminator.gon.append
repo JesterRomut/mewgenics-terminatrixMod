@@ -38,8 +38,9 @@ Terminatrix {
         faction enemies
         movement 4
         initiative 999
-        evenly_dispersed_bonus_turns 2
         first_turn_is_main_turn true
+        dispersed_bonus_turns 1
+        round_end_bonus_turns 1
     }
 
     abilities {
@@ -139,7 +140,6 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_ShapeshiftToLucy
-                            *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
                             *TX_PheromoneCharm
                             *TX_CircularSaw
@@ -151,8 +151,16 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_ShapeshiftToLucy
+                            *TX_PheromoneCharm
+                            *TX_CircularSaw
+                            *TX_Flamethrower
+                            *attack
+                        ]
+                    }
+
+                    round_end_bonusturn_pattern {
+                        move_then_do_priority [
                             *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *TX_CircularSaw
                             *TX_Flamethrower
                             *attack
@@ -202,7 +210,6 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
                             *MCBlizzard
                             *MCFlamethrower
@@ -214,8 +221,16 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
+                            *MCBlizzard
+                            *MCFlamethrower
+                            *MCStorm
+                            *attack
+                        ]
+                    }
+
+                    round_end_bonusturn_pattern {
+                        move_then_do_priority [
                             *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *MCBlizzard
                             *MCFlamethrower
                             *attack
@@ -265,7 +280,6 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
                             *NCReanimate
                             *NCGravecrawl
@@ -276,9 +290,17 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *NCReanimate
+                            *NCGravecrawl
+                            *attack
+                        ]
+                    }
+
+                    round_end_bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_PlasmaCannon_Fire
+                            *NCReanimate
+                            *NCGravecrawl
                             *attack
                         ]
                     }
@@ -326,7 +348,6 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
                             *HealBomb
                             *MassHeal
@@ -337,9 +358,17 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *HealBomb
+                            *MassHeal
+                            *attack
+                        ]
+                    }
+
+                    round_end_bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_PlasmaCannon_Fire
+                            *HealBomb
+                            *MassHeal
                             *attack
                         ]
                     }
@@ -387,7 +416,6 @@ Terminatrix {
                     pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
                             *TX_PlasmaCannon_Charge
                             *PsychicChoke_Enemy
                             *PsychicCatBackflip
@@ -398,9 +426,17 @@ Terminatrix {
                     bonusturn_pattern {
                         move_then_do_priority [
                             *TX_NaniteInject
-                            *TX_PlasmaCannon_Fire
-                            *TX_PlasmaCannon_Charge
                             *PsychicChoke_Enemy
+                            *PsychicCatBackflip
+                            *attack
+                        ]
+                    }
+
+                    round_end_bonusturn_pattern {
+                        move_then_do_priority [
+                            *TX_PlasmaCannon_Fire
+                            *PsychicChoke_Enemy
+                            *PsychicCatBackflip
                             *attack
                         ]
                     }
