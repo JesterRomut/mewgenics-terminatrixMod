@@ -4,13 +4,17 @@ Mewgenics C-X Terminatrix Mod
 
 @.agents/rules/coding.mdc
 
+结构:
+  csp/：美术资产源文件，不要动
+  .reference/：解包原版或其它mod的地方
+  TerminatrixMod/：主要文件夹
+
 技术栈:
   [Custom Status Framework](https://github.com/githubuser508/CustomStatusFramework)：用来追踪C-X的状态；仓库的README.md中有文档
   [MewCatPartFrameWork](https://github.com/Pseudonym-Tim/mew-cat-part-framework)：用来显示C-X的自定义身体部件；仓库的README.md中有文档
 
 沟通:
-  做错了事就承认问题
   多探讨架构 灵感 设计 方案的合理性，因为人也可能犯错
 
 Logging:
-  Steam\Mewgenics\mod_logs可查看Mewjector logs，有助于发现c++问题
+  Steam\Mewgenics\mod_logs可查看Mewjector logs，有助于debug

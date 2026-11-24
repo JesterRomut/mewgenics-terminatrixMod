@@ -21,10 +21,14 @@ typedef void* (__fastcall* ApplyStatus_t)(
     bool p7,
     bool p8
 );
+typedef void* (__fastcall* FindAbility_t)(void* character, void* strBuf, bool include_unusable);
+typedef void* (__fastcall* TriggerAbility_t)(void* character, void* ability, void* eventContext);
 
 static StrCtor_t fnStrCtor = nullptr;
 static StrDtor_t fnStrDtor = nullptr;
 static ApplyStatus_t fnApplyStatus = nullptr;
+static FindAbility_t fnFindAbility = nullptr;
+static TriggerAbility_t fnTriggerAbility = nullptr;
 
 static void ApplyStatus(const char* statusName, void* target, int stacks) {
     if (!fnStrCtor || !fnApplyStatus) return;
@@ -36,6 +40,23 @@ static void ApplyStatus(const char* statusName, void* target, int stacks) {
 
     if (fnStrDtor) {
         fnStrDtor(nameBuf);
+    }
+}
+
+static void TriggerAbility(void* character, const char* abilityName, void* eventContext) {
+    if (!fnStrCtor || !fnFindAbility || !fnTriggerAbility || !character || !abilityName) return;
+
+    char nameBuf[32];
+    fnStrCtor(nameBuf, abilityName);
+
+    void* ability = fnFindAbility(character, nameBuf, true);
+
+    if (fnStrDtor) {
+        fnStrDtor(nameBuf);
+    }
+
+    if (ability) {
+        fnTriggerAbility(character, ability, eventContext);
     }
 }
 
@@ -53,8 +74,7 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
             g_csf.RequestRemoval(self);
         }
         if (bearer) {
-            ApplyStatus("TX_CannonBroken", bearer, 1);
-            ApplyStatus("Stun", bearer, 1);
+            TriggerAbility(bearer, "TX_CannonMeltdown", event_data);
         }
     }
 }
@@ -87,6 +107,16 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
          * RVA 0x483120.
          */
         fnApplyStatus = (ApplyStatus_t)(gameBase + 0x483120);
+        /*
+         * glaiel::Character::FindAbility in Mewgenics v1.1.21239.
+         * RVA 0x118df0.
+         */
+        fnFindAbility = (FindAbility_t)(gameBase + 0x118df0);
+        /*
+         * QueueTriggerAbility in Mewgenics v1.1.21239.
+         * RVA 0x677700.
+         */
+        fnTriggerAbility = (TriggerAbility_t)(gameBase + 0x677700);
 
         InitMCPFTransformPatch(gameBase, &mj);
 

@@ -8,15 +8,20 @@ cx_mouth = mouth terminatrix.parts 1
 cx_mouth_peeled = mouth terminatrix.parts 2
 
 cx_eyebrow = eyebrow terminatrix.parts 1
+cx_eyebrow_peeled = eyebrow terminatrix.parts 2
 
 cx_ear = ear terminatrix.parts 1
 cx_ear_peeled = ear terminatrix.parts 2
 
 cx_body = body terminatrix.parts 1
+cx_body_peeled = body terminatrix.parts 2
 
 cx_leg = leg terminatrix.parts 1
 cx_cannon = leg terminatrix.parts 2
+cx_leg_peeled = leg terminatrix.parts 3
+cx_cannon_peeled = leg terminatrix.parts 4
 
 cx_tail = tail terminatrix.parts 1
+cx_tail_peeled = tail terminatrix.parts 2
 
 cx_texture = texture terminatrix.parts 1
