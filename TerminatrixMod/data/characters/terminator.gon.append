@@ -92,20 +92,20 @@ Terminatrix {
             Default {
                 passives {
                     CatPartsTransform {
-                        body 1048
-                        head 1063
-                        tail 1043
-                        leg1 1063
-                        leg2 1064
-                        arm1 1065
-                        arm2 1066
-                        eye1 1072
-                        eye2 1073
-                        eyebrow1 1031
-                        eyebrow2 1031
-                        ear1 12
-                        ear2 12
-                        mouth 44
+                        body @cx_body
+                        head @cx_head
+                        tail @cx_tail
+                        leg1 @cx_leg
+                        leg2 @cx_leg
+                        arm1 @cx_arm
+                        arm2 @cx_arm_cannon
+                        eye1 @cx_eye
+                        eye2 @cx_eye
+                        eyebrow1 @cx_eyebrow
+                        eyebrow2 @cx_eyebrow
+                        ear1 @cx_ear
+                        ear2 @cx_ear
+                        mouth @cx_mouth
                     }
 
                     AbilityHealthThreshold {
