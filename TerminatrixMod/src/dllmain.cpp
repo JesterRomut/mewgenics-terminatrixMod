@@ -26,26 +26,16 @@ static StrCtor_t fnStrCtor = nullptr;
 static StrDtor_t fnStrDtor = nullptr;
 static ApplyStatus_t fnApplyStatus = nullptr;
 
-static void ApplyStatusHelper(const char* statusName, void* target, int stacks, const char* dataStr = nullptr) {
+static void ApplyStatus(const char* statusName, void* target, int stacks) {
     if (!fnStrCtor || !fnApplyStatus) return;
 
     char nameBuf[32];
     fnStrCtor(nameBuf, statusName);
 
-    char dataBuf[32];
-    void* pData = nullptr;
-    if (dataStr) {
-        fnStrCtor(dataBuf, dataStr);
-        pData = dataBuf;
-    }
-
-    fnApplyStatus(nameBuf, target, stacks, pData, target, nullptr, false, false);
+    fnApplyStatus(nameBuf, target, stacks, nullptr, target, nullptr, false, false);
 
     if (fnStrDtor) {
         fnStrDtor(nameBuf);
-        if (dataStr) {
-            fnStrDtor(dataBuf);
-        }
     }
 }
 
@@ -58,8 +48,13 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
     *pStacks -= 1;
     if (*pStacks <= 0) {
         *pStacks = 0;
+        void* bearer = CSF_BEARER(self);
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
+        }
+        if (bearer) {
+            ApplyStatus("TX_CannonBroken", bearer, 1);
+            ApplyStatus("Stun", bearer, 1);
         }
     }
 }

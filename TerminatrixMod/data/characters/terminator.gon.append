@@ -48,7 +48,6 @@ Terminatrix {
         attack BasicMelee
 
         spells [
-            TX_CannonMeltdown
             TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
@@ -82,11 +81,6 @@ Terminatrix {
         Trample 2
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
-
-        UseAbilityWhenOutOfStatus {
-            status TX_PlasmaCharged
-            ability TX_CannonMeltdown
-        }
 
         FormChanger {
             Default {
