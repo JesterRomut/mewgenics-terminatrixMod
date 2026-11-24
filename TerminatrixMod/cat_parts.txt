@@ -11,3 +11,11 @@ cx_eyebrow = eyebrow terminatrix.parts 1
 
 cx_ear = ear terminatrix.parts 1
 cx_ear_peeled = ear terminatrix.parts 2
+
+cx_body = body terminatrix.parts 1
+
+cx_arm = leg terminatrix.parts 1
+cx_arm_cannon = leg terminatrix.parts 2
+cx_leg = leg terminatrix.parts 3
+
+cx_tail = tail terminatrix.parts 1
