@@ -88,7 +88,7 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        cantrip true
+        cantrip false
     }
 
     bonus_passives {
@@ -106,8 +106,10 @@ TX_PlasmaCannon_Fire {
     target {
         target_mode direction
         aoe_mode line
-        max_aoe 7
+        min_range 1
+        max_range 7
         aoe_excludes_self true
+        restrictions must_have_character
     }
 
     damage_instance {
@@ -118,43 +120,6 @@ TX_PlasmaCannon_Fire {
             Stun 1
             ApplyToSource {
                 RemoveStatus TX_PlasmaCharged
-            }
-        }
-        ai_base_score 9500
-    }
-}
-
-TX_NaniteInject {
-    template melee_attack
-
-    meta {
-        name "EABILITY_TX_NANITE_NAME"
-        desc "EABILITY_TX_NANITE_DESC"
-    }
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        animation bite
-    }
-
-    target {
-        min_range 1
-        max_range 1
-        restrictions [must_have_character must_have_tag]
-        target_requires_tag robot
-        aoe_excludes_self true
-    }
-
-    damage_instance {
-        damage 2
-
-        effects {
-            Conditional_HasTag {
-                tag robot
-                Charmed 9999
             }
         }
         ai_base_score 9500
@@ -283,7 +248,6 @@ TX_ShapeshiftToLucy {
         effects {
             FormChange Form_Lucy
             Brace 25
-            TakeExtraTurn 1
             TX_ShapeshiftDone 1
         }
         ai_base_score 99999
