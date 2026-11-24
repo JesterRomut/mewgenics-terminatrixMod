@@ -3,8 +3,8 @@ Terminatrix {
         movieclip _CAT
         name "ENEMY_TERMINATRIX_NAME"
         custom_cat_data TerminatrixCat
-        scale 1.2
-        shadow_size 1.2
+        scale 1.1
+        shadow_size 1.1
         move_speed_multiplier .75
         uifloaters_offset 1.4
         tooltip "ENEMY_TERMINATRIX_DESC"
@@ -91,8 +91,8 @@ Terminatrix {
                         tail @cx_tail
                         leg1 @cx_leg
                         leg2 @cx_leg
-                        arm1 @cx_arm
-                        arm2 @cx_arm_cannon
+                        arm1 @cx_cannon
+                        arm2 @cx_leg
                         eye1 @cx_eye
                         eye2 @cx_eye
                         eyebrow1 @cx_eyebrow

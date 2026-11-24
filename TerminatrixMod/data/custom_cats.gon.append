@@ -9,8 +9,8 @@ TerminatrixCat {
     tail @cx_tail
     leg1 @cx_leg
     leg2 @cx_leg
-    arm1 @cx_arm
-    arm2 @cx_arm_cannon
+    arm1 @cx_cannon
+    arm2 @cx_leg
     lefteye @cx_eye
     righteye @cx_eye
     lefteyebrow @cx_eyebrow
