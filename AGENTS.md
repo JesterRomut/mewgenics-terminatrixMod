@@ -16,5 +16,7 @@ Mewgenics C-X Terminatrix Mod
 沟通:
   多探讨架构 灵感 设计 方案的合理性，因为人也可能犯错
 
-Logging:
-  Steam\Mewgenics\mod_logs可查看Mewjector logs，有助于debug
+Debug:
+  Steam\Mewgenics\mod_logs可查看Mewjector logs
+
+不准在项目目录里创建临时脚本污染目录

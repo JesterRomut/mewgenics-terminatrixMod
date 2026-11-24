@@ -10,55 +10,10 @@ static MewjectorAPI mj;
 static CSFCoreAPI g_csf;
 
 typedef void (__fastcall* StrCtor_t)(void* strBuf, const char* s);
-typedef void (__fastcall* StrDtor_t)(void* strBuf);
-typedef void* (__fastcall* ApplyStatus_t)(
-    void* name,
-    void* target,
-    int stacks,
-    void* data,
-    void* source,
-    void* dmg,
-    bool p7,
-    bool p8
-);
-typedef void* (__fastcall* FindAbility_t)(void* character, void* strBuf, bool include_unusable);
-typedef void* (__fastcall* TriggerAbility_t)(void* character, void* ability, void* eventContext);
+typedef void (__fastcall* TriggerAbilityFromPassive_t)(void* passive, void* strBufAbilityName, bool arg3, bool immediate);
 
 static StrCtor_t fnStrCtor = nullptr;
-static StrDtor_t fnStrDtor = nullptr;
-static ApplyStatus_t fnApplyStatus = nullptr;
-static FindAbility_t fnFindAbility = nullptr;
-static TriggerAbility_t fnTriggerAbility = nullptr;
-
-static void ApplyStatus(const char* statusName, void* target, int stacks) {
-    if (!fnStrCtor || !fnApplyStatus) return;
-
-    char nameBuf[32];
-    fnStrCtor(nameBuf, statusName);
-
-    fnApplyStatus(nameBuf, target, stacks, nullptr, target, nullptr, false, false);
-
-    if (fnStrDtor) {
-        fnStrDtor(nameBuf);
-    }
-}
-
-static void TriggerAbility(void* character, const char* abilityName, void* eventContext) {
-    if (!fnStrCtor || !fnFindAbility || !fnTriggerAbility || !character || !abilityName) return;
-
-    char nameBuf[32];
-    fnStrCtor(nameBuf, abilityName);
-
-    void* ability = fnFindAbility(character, nameBuf, true);
-
-    if (fnStrDtor) {
-        fnStrDtor(nameBuf);
-    }
-
-    if (ability) {
-        fnTriggerAbility(character, ability, eventContext);
-    }
-}
+static TriggerAbilityFromPassive_t fnTriggerAbilityFromPassive = nullptr;
 
 void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
     if (!self || !event_data) return;
@@ -69,12 +24,15 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* event_data) {
     *pStacks -= 1;
     if (*pStacks <= 0) {
         *pStacks = 0;
-        void* bearer = CSF_BEARER(self);
+        if (fnStrCtor && fnTriggerAbilityFromPassive) {
+            *(uint8_t*)((char*)self + 0x77) = 0;
+            *(uint8_t*)((char*)self + 0x78) = 0;
+            char nameBuf[32];
+            fnStrCtor(nameBuf, "TX_CannonMeltdown");
+            fnTriggerAbilityFromPassive(self, nameBuf, false, false);
+        }
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
-        }
-        if (bearer) {
-            TriggerAbility(bearer, "TX_CannonMeltdown", event_data);
         }
     }
 }
@@ -98,25 +56,12 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
          */
         fnStrCtor = (StrCtor_t)(gameBase + 0x52af0);
         /*
-         * std::string destructor in Mewgenics v1.1.21239.
-         * RVA 0x52780.
+         * Passive::TriggerAbility in Mewgenics v1.1.21239.
+         * RVA 0x76ab80.
+         * Resolves ability by name on bearer character, builds ability action and enqueues into event queue.
+         * Callee destructs std::string passed in rdx.
          */
-        fnStrDtor = (StrDtor_t)(gameBase + 0x52780);
-        /*
-         * StatusManager::ApplyStatus in Mewgenics v1.1.21239.
-         * RVA 0x483120.
-         */
-        fnApplyStatus = (ApplyStatus_t)(gameBase + 0x483120);
-        /*
-         * glaiel::Character::FindAbility in Mewgenics v1.1.21239.
-         * RVA 0x118df0.
-         */
-        fnFindAbility = (FindAbility_t)(gameBase + 0x118df0);
-        /*
-         * QueueTriggerAbility in Mewgenics v1.1.21239.
-         * RVA 0x677700.
-         */
-        fnTriggerAbility = (TriggerAbility_t)(gameBase + 0x677700);
+        fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
 

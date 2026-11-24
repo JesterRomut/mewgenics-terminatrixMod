@@ -15,6 +15,8 @@ cx_ear_peeled = ear terminatrix.parts 2
 
 cx_body = body terminatrix.parts 1
 cx_body_peeled = body terminatrix.parts 2
+cx_body_stage.1 = body terminatrix.parts 3
+cx_body_stage.2 = body terminatrix.parts 4
 
 cx_leg = leg terminatrix.parts 1
 cx_cannon = leg terminatrix.parts 2

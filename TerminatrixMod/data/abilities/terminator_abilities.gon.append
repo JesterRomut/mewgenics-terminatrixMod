@@ -88,7 +88,7 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        cantrip false
+        cantrip true
     }
 
     bonus_passives {
@@ -106,10 +106,8 @@ TX_PlasmaCannon_Fire {
     target {
         target_mode direction
         aoe_mode line
-        min_range 1
-        max_range 7
+        max_aoe 7
         aoe_excludes_self true
-        restrictions must_have_character
     }
 
     damage_instance {

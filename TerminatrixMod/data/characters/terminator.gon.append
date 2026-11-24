@@ -48,6 +48,7 @@ Terminatrix {
         attack BasicMelee
 
         spells [
+            TX_CannonMeltdown
             TX_ShapeshiftToLucy
             TX_PlasmaCannon_Charge
             TX_PlasmaCannon_Fire
@@ -84,6 +85,12 @@ Terminatrix {
 
         FormChanger {
             Default {
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
+                }
+
                 passives {
                     CatPartsTransform {
                         body @cx_body
@@ -159,7 +166,7 @@ Terminatrix {
                     }
 
                     round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_PlasmaCannon_Fire
                             *TX_CircularSaw
                             *TX_Flamethrower
@@ -173,6 +180,12 @@ Terminatrix {
             }
 
             Form_Lucy {
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
+                }
+
                 passives {
                     CatPartsTransform {
                         head 1
@@ -229,7 +242,7 @@ Terminatrix {
                     }
 
                     round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_PlasmaCannon_Fire
                             *MCBlizzard
                             *MCFlamethrower
@@ -243,6 +256,12 @@ Terminatrix {
             }
 
             Form_Morana {
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
+                }
+
                 passives {
                     CatPartsTransform {
                         head 74
@@ -297,7 +316,7 @@ Terminatrix {
                     }
 
                     round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_PlasmaCannon_Fire
                             *NCReanimate
                             *NCGravecrawl
@@ -311,6 +330,12 @@ Terminatrix {
             }
 
             Form_Marshmallow {
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
+                }
+
                 passives {
                     CatPartsTransform {
                         head 1021
@@ -365,7 +390,7 @@ Terminatrix {
                     }
 
                     round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_PlasmaCannon_Fire
                             *HealBomb
                             *MassHeal
@@ -379,6 +404,12 @@ Terminatrix {
             }
 
             Form_Alice {
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
+                }
+
                 passives {
                     CatPartsTransform {
                         head 45
@@ -433,7 +464,7 @@ Terminatrix {
                     }
 
                     round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_PlasmaCannon_Fire
                             *PsychicChoke_Enemy
                             *PsychicCatBackflip
