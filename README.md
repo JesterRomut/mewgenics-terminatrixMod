@@ -4,10 +4,17 @@ LLM只能提醒用户改这个文件，不准擅自改
 
 C-X Mod
 
-需要Mewtator、Mewjector
-需要前置Mod：[MewCatPartFrameWork](https://www.nexusmods.com/mewgenics/mods/489) [GitHub仓库](https://github.com/Pseudonym-Tim/mew-cat-part-framework)
+## 我们的目标
 
-进入Mewgenics Debug页面后进入Combat Debug，然后控制台输入`spawn Terminatrix`可召唤c叉
+让C-X可在游戏中被正常遭遇并战斗（家园boss？事件boss都可以）
+
+## 环境
+
+1. 需要Mewtator、Mewjector
+2. 前置Mod：[MewCatPartFrameWork](https://www.nexusmods.com/mewgenics/mods/489) [GitHub仓库](https://github.com/Pseudonym-Tim/mew-cat-part-framework)
+3. 在mod目录创建`Terminatrix/`目录的Link（方便反映修改和提交Git）
+
+进入战斗（如Mewgenics Debug页面后进入Combat Debug），控制台输入`spawn Terminatrix`召唤c叉
 
 ## 当前进度
 
@@ -15,10 +22,13 @@ C-X Mod
   变成四个小波斯：露西 莫拉那 棉花糖 爱丽丝
   等离子炮:
     充能后挨打十次会炸膛，鼓励玩家揍她
+  `C-X_CONCEPT.md`为早期设计，仅供参考
 身体部件：
   没扒皮全套
   扒皮全套（未实装）
   没做中间的过度
+文本：
+  `text/combined.csv.append`全是人机写的需要修改成更符合哈基因的文本
 
 ## 当前问题
 
