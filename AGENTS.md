@@ -4,6 +4,10 @@ Mewgenics C-X Terminatrix Mod
 
 @.agents/rules/coding.mdc
 
+技术栈:
+  [Custom Status Framework](https://github.com/githubuser508/CustomStatusFramework)：用来追踪C-X的状态
+  [MewCatPartFrameWork](https://github.com/Pseudonym-Tim/mew-cat-part-framework)：用来显示C-X的自定义美术
+
 沟通:
   做错了事就承认问题
   多探讨架构 灵感 设计 方案的合理性，因为人也可能犯错
