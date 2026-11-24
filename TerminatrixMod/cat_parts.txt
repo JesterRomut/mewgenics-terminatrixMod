@@ -1,5 +1,10 @@
 cx_head = head terminatrix.parts 1
 cx_head_peeled = head terminatrix.parts 2
+cx_head_stage.1 = head terminatrix.parts 3
+cx_head_stage.2 = head terminatrix.parts 4
+cx_head_stage.3 = head terminatrix.parts 5
+cx_head_stage.4 = head terminatrix.parts 6
+cx_head_stage.5 = head terminatrix.parts 7
 
 cx_eye = eye terminatrix.parts 1
 cx_eye_peeled = eye terminatrix.parts 2
