@@ -1,8 +1,8 @@
 TerminatrixCat {
     default_frame 1
-    texture 1000
+    texture @cx_texture
     claws 1
-    palette 89
+    palette 173
 
     body @cx_body
     head @cx_head
@@ -21,29 +21,4 @@ TerminatrixCat {
 
     voice female48
     pitch 1.05
-}
-
-TerminatrixCat_Peeled {
-    default_frame 1
-    texture 1000
-    claws 1
-    palette 89
-
-    body 1059
-    head @cx_head_peeled
-    tail 1059
-    leg1 1062
-    leg2 1062
-    arm1 1062
-    arm2 1062
-    lefteye @cx_eye_peeled
-    righteye @cx_eye_peeled
-    lefteyebrow 1000
-    righteyebrow 1000
-    leftear 1037
-    rightear 1038
-    mouth @cx_mouth_peeled
-
-    voice terminator_boss
-    pitch 1.3
 }
