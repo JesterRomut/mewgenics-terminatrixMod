@@ -53,6 +53,11 @@ static bool MapTransformKeyToMCPF(const char* key, const char*& outKind, const c
         outField = "mouth";
         return true;
     }
+    if (strcmp(key, "texture") == 0) {
+        outKind = "texture";
+        outField = "texture";
+        return true;
+    }
     if (strcmp(key, "eye1") == 0) {
         outKind = "eye";
         outField = "lefteye";
@@ -194,11 +199,7 @@ typedef void (__fastcall* CatPartsTransform_Apply_t)(void* p1, void* cat, void* 
 static CatPartsTransform_Apply_t fnCatPartsTransform_Apply_Trampoline = nullptr;
 
 static void __fastcall Hook_CatPartsTransform_Apply(void* p1, void* cat, void* p3, void* p4, void* pGon) {
-    __try {
-        ProcessCatPartsTransformNode(pGon);
-    }
-    __except (EXCEPTION_EXECUTE_HANDLER) {
-    }
+    ProcessCatPartsTransformNode(pGon);
 
     if (fnCatPartsTransform_Apply_Trampoline) {
         fnCatPartsTransform_Apply_Trampoline(p1, cat, p3, p4, pGon);

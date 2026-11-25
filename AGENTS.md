@@ -16,6 +16,16 @@ Mewgenics C-X Terminatrix Mod
 沟通:
   多探讨架构 灵感 设计 方案的合理性，因为人也可能犯错
 
+红线:
+  只留本地：不 commit、不 push、不改远程配置。维护者手动上传 git，AI 只改文件
+  不动美术源文件/导出件：csp/、TerminatrixMod/swfs/、cat_parts_cx.fla（合作者＋Gemini 负责）
+    其它问题能用 GON/DLL 解决就不要动 flash 资产；真需要动 swf/fla/clip 时写进待办交给维护者
+  不改游戏安装目录。同步链：仓库 → 中转副本（AI 同步并校验）→ 游戏目录（维护者自己 cp）
+
+交接:
+  C-X_REQUIREMENTS_REVISED.md 是权威文档，接手先读 §0 摘要与 §7 红线
+  完成一轮改动追加新章节；被证伪的旧结论挂“已证伪”标记，不要静默改写或删除
+
 Debug:
   Steam\Mewgenics\mod_logs可查看Mewjector logs
 

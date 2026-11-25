@@ -21,12 +21,12 @@ Terminatrix {
     }
 
     stats {
-        strength 8
-        dexterity 8
-        constitution 8
-        intelligence 8
+        strength 5
+        dexterity 5
+        constitution 5
+        intelligence 5
         speed 5
-        charisma 8
+        charisma 5
         luck 5
     }
 
@@ -34,13 +34,15 @@ Terminatrix {
         tag [cat robot]
         type boss
         health 500
+        mana 100
+        mana_regen 999
         base_mana_regen 999
         faction enemies
         movement 4
         initiative 999
-        first_turn_is_main_turn true
-        dispersed_bonus_turns 2
-        round_end_bonus_turns 1
+        last_turn_is_main_turn true
+        dispersed_bonus_turns 0
+        round_end_bonus_turns 2
     }
 
     abilities {
@@ -64,13 +66,16 @@ Terminatrix {
             TX_SkinPeel_Stage3
             TX_SkinPeel_Stage4
             TX_SkinPeel_Stage5
+            TX_SkinPeel_Stage6
             MCBlizzard
             MCFlamethrower
             MCStorm
             NCReanimate
             NCGravecrawl
-            HealBomb
-            MassHeal
+            TX_Reanimate
+            TX_Gravecrawl
+            MarshmallowConvert
+            MarshmallowZealot
             PsychicChoke_Enemy
             PsychicCatBackflip
         ]
@@ -83,10 +88,12 @@ Terminatrix {
 
         FormChanger {
             Default {
+                attack BasicMelee
+
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 2
-                    round_end_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    round_end_bonus_turns 2
                 }
 
                 passives {
@@ -137,51 +144,62 @@ Terminatrix {
                         even_if_stunned true
                         ability TX_SkinPeel_Stage5
                     }
+                    AbilityHealthThreshold {
+                        threshold "X*.05"
+                        immediate true
+                        even_if_stunned true
+                        ability TX_SkinPeel_Stage6
+                    }
                 }
 
                 ai {
                     brain PatternBrain
+                    fallback_advances_pattern true
 
                     pattern {
                         move_then_do_priority [
                             *TX_ShapeshiftToLucy
-                            *TX_PlasmaCannon_Charge
+                            *TX_ShiftToMorana
+                            *TX_ShiftToMarshmallow
+                            *TX_ShiftToAlice
                             *TX_PheromoneCharm
                             *TX_CircularSaw
                             *TX_Flamethrower
-                            
+                            attack
                         ]
                     }
 
-                    bonusturn_pattern {
-                        move_then_do_priority [
+                    stacked_bonusturn_pattern {
+                        do_strict [
                             *TX_ShapeshiftToLucy
-                            *TX_PheromoneCharm
-                            *TX_CircularSaw
-                            *TX_Flamethrower
-                            
                         ]
-                    }
-
-                    round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_strict [
+                            *TX_ShiftToMorana
+                        ]
+                        do_strict [
+                            *TX_ShiftToMarshmallow
+                        ]
+                        do_strict [
+                            *TX_ShiftToAlice
+                        ]
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
+                        ]
+                        do_strict [
                             *TX_PlasmaCannon_Fire
-                            *TX_CircularSaw
-                            *TX_Flamethrower
-                            
                         ]
                     }
 
                     decision_weights terminator
-                    move_weights stay_close
+                    move_weights stay_close_always_move
                 }
             }
 
             Form_Lucy {
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
-                    round_end_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    round_end_bonus_turns 2
                 }
 
                 passives {
@@ -193,21 +211,23 @@ Terminatrix {
                         leg2 3
                         arm1 3
                         arm2 3
-                        eye1 1004
-                        eye2 1004
+                        eye1 @cx_eye
+                        eye2 @cx_eye
                         eyebrow1 1
                         eyebrow2 1
-                        ear1 12
-                        ear2 12
+                        ear1 3
+                        ear2 3
                         mouth 2
+                        texture @cx_texture
+                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {
                         status Brace
-                        ability TX_ShiftToMorana
+                        ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTookDamage {
+                    StatusOnTakeHealthOrShieldDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -217,45 +237,42 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    fallback_advances_pattern true
+                    stun_advances_pattern false
 
                     pattern {
                         move_then_do_priority [
-                            
-                            *TX_PlasmaCannon_Charge
                             *MCBlizzard
-                            *MCFlamethrower
-                            *MCStorm
-                            
                         ]
-                    }
-
-                    bonusturn_pattern {
                         move_then_do_priority [
-                            
-                            *MCBlizzard
                             *MCFlamethrower
+                        ]
+                        move_then_do_priority [
                             *MCStorm
-                            
                         ]
                     }
 
-                    round_end_bonusturn_pattern {
-                        do_priority [
+                    stacked_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
+                        ]
+                        do_strict [
                             *TX_PlasmaCannon_Fire
-                            
                         ]
                     }
 
-                    decision_weights terminator
-                    move_weights stay_close
+                    decision_weights always_cast
+                    move_weights keep_close_distance_always_move
                 }
             }
 
             Form_Morana {
+                attack BasicNecroRanged
+
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
-                    round_end_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    round_end_bonus_turns 2
                 }
 
                 passives {
@@ -267,161 +284,15 @@ Terminatrix {
                         leg2 44
                         arm1 89
                         arm2 89
-                        eye1 100
-                        eye2 100
+                        eye1 @cx_eye
+                        eye2 @cx_eye
                         eyebrow1 79
                         eyebrow2 79
                         ear1 96
                         ear2 96
                         mouth 1030
-                    }
-
-                    UseAbilityWhenOutOfStatus {
-                        status Brace
-                        ability TX_ShiftToMarshmallow
-                    }
-
-                    StatusOnTookDamage {
-                        RemoveStatusStacks {
-                            status Brace
-                            stacks 1
-                        }
-                    }
-                }
-
-                ai {
-                    brain PatternBrain
-
-                    pattern {
-                        move_then_do_priority [
-                            
-                            *TX_PlasmaCannon_Charge
-                            *NCReanimate
-                            *NCGravecrawl
-                            
-                        ]
-                    }
-
-                    bonusturn_pattern {
-                        move_then_do_priority [
-                            
-                            *NCReanimate
-                            *NCGravecrawl
-                            
-                        ]
-                    }
-
-                    round_end_bonusturn_pattern {
-                        move_then_do_priority [
-                            *TX_PlasmaCannon_Fire
-                            *NCReanimate
-                            *NCGravecrawl
-                            
-                        ]
-                    }
-
-                    decision_weights terminator
-                    move_weights stay_close
-                }
-            }
-
-            Form_Marshmallow {
-                turns {
-                    takes_main_turn true
-                    dispersed_bonus_turns 1
-                    round_end_bonus_turns 1
-                }
-
-                passives {
-                    CatPartsTransform {
-                        head 1021
-                        body 68
-                        tail 1020
-                        leg1 32
-                        leg2 32
-                        arm1 65
-                        arm2 65
-                        eye1 66
-                        eye2 66
-                        eyebrow1 13
-                        eyebrow2 13
-                        ear1 24
-                        ear2 24
-                        mouth 28
-                    }
-
-                    UseAbilityWhenOutOfStatus {
-                        status Brace
-                        ability TX_ShiftToAlice
-                    }
-
-                    StatusOnTookDamage {
-                        RemoveStatusStacks {
-                            status Brace
-                            stacks 1
-                        }
-                    }
-                }
-
-                ai {
-                    brain PatternBrain
-
-                    pattern {
-                        move_then_do_priority [
-                            
-                            *TX_PlasmaCannon_Charge
-                            *HealBomb
-                            *MassHeal
-                            
-                        ]
-                    }
-
-                    bonusturn_pattern {
-                        move_then_do_priority [
-                            
-                            *HealBomb
-                            *MassHeal
-                            
-                        ]
-                    }
-
-                    round_end_bonusturn_pattern {
-                        move_then_do_priority [
-                            *TX_PlasmaCannon_Fire
-                            *HealBomb
-                            *MassHeal
-                            
-                        ]
-                    }
-
-                    decision_weights terminator
-                    move_weights stay_close
-                }
-            }
-
-            Form_Alice {
-                turns {
-                    takes_main_turn true
-                    dispersed_bonus_turns 1
-                    round_end_bonus_turns 1
-                }
-
-                passives {
-                    CatPartsTransform {
-                        head 45
-                        body 68
-                        tail 68
-                        leg1 65
-                        leg2 65
-                        arm1 65
-                        arm2 65
-                        eye1 58
-                        eye2 58
-                        eyebrow1 89
-                        eyebrow2 89
-                        ear1 66
-                        ear2 66
-                        mouth 98
+                        texture @cx_texture
+                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {
@@ -429,7 +300,7 @@ Terminatrix {
                         ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTookDamage {
+                    StatusOnTakeHealthOrShieldDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -439,37 +310,181 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    fallback_advances_pattern true
+
+                    virtual_abilities {
+                        NCGravecrawlFAR {
+                            ability TX_Gravecrawl
+                            move_weights stay_far
+                        }
+                    }
 
                     pattern {
-                        move_then_do_priority [
-                            
+                        do_priority [
+                            TX_Reanimate
+                            NCGravecrawlFAR
+                            attack
+                        ]
+                    }
+
+                    stacked_bonusturn_pattern {
+                        do_strict [
                             *TX_PlasmaCannon_Charge
-                            *PsychicChoke_Enemy
-                            *PsychicCatBackflip
-                            
                         ]
-                    }
-
-                    bonusturn_pattern {
-                        move_then_do_priority [
-                            
-                            *PsychicChoke_Enemy
-                            *PsychicCatBackflip
-                            
-                        ]
-                    }
-
-                    round_end_bonusturn_pattern {
-                        move_then_do_priority [
+                        do_strict [
                             *TX_PlasmaCannon_Fire
-                            *PsychicChoke_Enemy
-                            *PsychicCatBackflip
-                            
+                        ]
+                    }
+
+                    decision_weights default
+                    move_weights keep_distance
+                }
+            }
+
+            Form_Marshmallow {
+                attack BasicMedicMelee
+
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 0
+                    round_end_bonus_turns 2
+                }
+
+                passives {
+                    CatPartsTransform {
+                        head 1
+                        body 1
+                        tail 44
+                        leg1 1
+                        leg2 1
+                        arm1 1
+                        arm2 1
+                        eye1 @cx_eye
+                        eye2 @cx_eye
+                        eyebrow1 36
+                        eyebrow2 36
+                        ear1 48
+                        ear2 48
+                        mouth 1009
+                        texture @cx_texture
+                        palette 173
+                    }
+
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToTrueCX
+                    }
+
+                    StatusOnTakeHealthOrShieldDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                    }
+                }
+
+                ai {
+                    brain PatternBrain
+                    fallback_advances_pattern true
+
+                    virtual_abilities {
+                        CloseConvert {
+                            ability MarshmallowConvert
+                            move_weights stay_close
+                        }
+                    }
+
+                    pattern {
+                        do_all [
+                            *MarshmallowZealot
+                            CloseConvert
+                            attack
+                        ]
+                    }
+
+                    stacked_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
+                        ]
+                        do_strict [
+                            *TX_PlasmaCannon_Fire
                         ]
                     }
 
                     decision_weights terminator
-                    move_weights stay_close
+                    move_weights keep_close_distance_always_move
+                }
+            }
+
+            Form_Alice {
+                attack BasicPsychicPull
+
+                turns {
+                    takes_main_turn true
+                    dispersed_bonus_turns 0
+                    round_end_bonus_turns 2
+                }
+
+                passives {
+                    CatPartsTransform {
+                        head 89
+                        body 70
+                        tail 93
+                        leg1 43
+                        leg2 43
+                        arm1 65
+                        arm2 65
+                        eye1 @cx_eye
+                        eye2 @cx_eye
+                        eyebrow1 89
+                        eyebrow2 89
+                        ear1 66
+                        ear2 66
+                        mouth 98
+                        texture @cx_texture
+                        palette 173
+                    }
+
+                    UseAbilityWhenOutOfStatus {
+                        status Brace
+                        ability TX_ShiftToTrueCX
+                    }
+
+                    StatusOnTakeHealthOrShieldDamage {
+                        RemoveStatusStacks {
+                            status Brace
+                            stacks 1
+                        }
+                    }
+                }
+
+                ai {
+                    brain PatternBrain
+                    fallback_advances_pattern true
+
+                    pattern {
+                        do_all [
+                            attack
+                            *PsychicChoke_Enemy
+                        ]
+                        do_all [
+                            attack
+                            *PsychicChoke_Enemy
+                            *PsychicCatBackflip
+                        ]
+                    }
+
+                    stacked_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
+                        ]
+                        do_strict [
+                            *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    decision_weights terminator
+                    move_weights keep_distance
                 }
             }
         }

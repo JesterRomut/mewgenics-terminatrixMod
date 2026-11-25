@@ -75,7 +75,7 @@ TX_PlasmaCannon_Charge {
         effects {
             TX_PlasmaCharged 10
         }
-        ai_base_score 7000
+        ai_base_score 12000
     }
 }
 
@@ -88,7 +88,7 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        cantrip false
+        cantrip true
     }
 
     bonus_passives {
@@ -98,18 +98,22 @@ TX_PlasmaCannon_Fire {
     }
 
     graphics {
-        animation shoot
-        beam_clip greenlaser
-        beam_cap greenlasercap
+        animation castspell
+        beam_clip fx_bloatlaser
+        beam_cap fx_bloatlasercap
     }
 
     target {
         target_mode direction
         aoe_mode line
-        min_range 1
-        max_range 7
+        max_aoe 10
         aoe_excludes_self true
-        restrictions must_have_character
+    }
+
+    self_damage {
+        effects {
+            RemoveStatus TX_PlasmaCharged
+        }
     }
 
     damage_instance {
@@ -118,16 +122,13 @@ TX_PlasmaCannon_Fire {
 
         effects {
             Stun 1
-            ApplyToSource {
-                RemoveStatus TX_PlasmaCharged
-            }
         }
         ai_base_score 9500
     }
 }
 
 TX_PheromoneCharm {
-    template melee_attack
+    template spell
 
     meta {
         name "EABILITY_TX_CHARM_NAME"
@@ -135,6 +136,7 @@ TX_PheromoneCharm {
     }
 
     cost {
+        mana 0
         once_per_round true
     }
 
@@ -144,66 +146,75 @@ TX_PheromoneCharm {
 
     graphics {
         animation lickAttack
+        particle none
     }
 
     target {
         min_range 1
         max_range 1
-        restrictions must_have_character
+        max_aoe 0
     }
 
     damage_instance {
         damage 0
+        type spell
+        cant_miss true
         custom_additional_ai_weight one_charmed_enemy_at_a_time
 
         effects {
-            Conditional_LivingPlayerCat {
-                Charmed 1
-            }
+            Charmed 1
         }
         ai_base_score 9000
     }
 }
 
 TX_CircularSaw {
-    variant_of BasicMelee
+    template melee_attack
 
     meta {
         name "EABILITY_TX_SAW_NAME"
         desc "EABILITY_TX_SAW_DESC"
+        is_basic_attack true
     }
 
     graphics {
-        animation terminatorPunch
+        animation doubleswat
     }
 
     target {
         min_range 1
-        max_range 1
-        multihit 3
+        max_aoe 1+bonus_melee_range
+        aoe_restrictions must_have_line_of_sight_unpurgable
+        multihit 2
     }
 
     damage_instance {
-        damage 4+bonus_melee_damage
-        effects {
-            Bleed 2
-        }
+        damage 5
         ai_base_score 8500
     }
 }
 
 TX_Flamethrower {
-    variant_of MCFlamethrower
+    variant_of Roast
 
     meta {
         name "EABILITY_TX_FLAME_NAME"
         desc "EABILITY_TX_FLAME_DESC"
     }
 
+    bonus_passives {
+        AbilityEnabledIfHasStatus TX_CannonBroken
+    }
+
     graphics {
-        animation shoot
-        particle FireFull
+        animation blowFire
+        particle FireBlastMedium
         delay 10
+    }
+
+    cost {
+        infcantrip true
+        mana 6
     }
 
     target {
@@ -211,14 +222,36 @@ TX_Flamethrower {
         aoe_mode cone
         min_aoe 1
         max_aoe 3
+        aoe_considers_character_size true
+        aoe_excludes_self true
     }
 
     damage_instance {
         damage 5
         effects {
-            Burn 3
+            Burn 2
         }
+        elements [
+            Fire
+            Wind
+        ]
         ai_base_score 8200
+    }
+}
+
+TX_Reanimate {
+    variant_of NCReanimate
+
+    bonus_passives {
+        AbilityEnabledIfHasStatus TX_CannonBroken
+    }
+}
+
+TX_Gravecrawl {
+    variant_of NCGravecrawl
+
+    bonus_passives {
+        AbilityEnabledIfHasStatus TX_CannonBroken
     }
 }
 
@@ -235,7 +268,7 @@ TX_ShapeshiftToLucy {
     }
 
     bonus_passives {
-        AbilityEnabledIfNotHasStatus TX_ShapeshiftDone
+        AbilityEnabledIfNotHasStatus TX_FormDone_Lucy
     }
 
     graphics {
@@ -246,9 +279,11 @@ TX_ShapeshiftToLucy {
 
     damage_instance {
         effects {
+            Cleanse 0
+            PurgeAll 1
             FormChange Form_Lucy
             Brace 25
-            TX_ShapeshiftDone 1
+            TX_FormDone_Lucy 1
         }
         ai_base_score 99999
     }
@@ -261,6 +296,10 @@ TX_ShiftToMorana {
         cantrip true
     }
 
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_FormDone_Morana
+    }
+
     graphics {
         animation liquidunclone
         particle none
@@ -269,9 +308,14 @@ TX_ShiftToMorana {
 
     damage_instance {
         effects {
+            Cleanse 0
+            PurgeAll 1
+            TX_FormDone_Lucy 1
             FormChange Form_Morana
             Brace 25
+            TX_FormDone_Morana 1
         }
+        ai_base_score 99999
     }
 }
 
@@ -282,6 +326,10 @@ TX_ShiftToMarshmallow {
         cantrip true
     }
 
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_FormDone_Marshmallow
+    }
+
     graphics {
         animation liquidunclone
         particle none
@@ -290,9 +338,15 @@ TX_ShiftToMarshmallow {
 
     damage_instance {
         effects {
+            Cleanse 0
+            PurgeAll 1
+            TX_FormDone_Lucy 1
+            TX_FormDone_Morana 1
             FormChange Form_Marshmallow
             Brace 25
+            TX_FormDone_Marshmallow 1
         }
+        ai_base_score 99999
     }
 }
 
@@ -303,6 +357,10 @@ TX_ShiftToAlice {
         cantrip true
     }
 
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_FormDone_Alice
+    }
+
     graphics {
         animation liquidunclone
         particle none
@@ -311,9 +369,16 @@ TX_ShiftToAlice {
 
     damage_instance {
         effects {
+            Cleanse 0
+            PurgeAll 1
+            TX_FormDone_Lucy 1
+            TX_FormDone_Morana 1
+            TX_FormDone_Marshmallow 1
             FormChange Form_Alice
             Brace 25
+            TX_FormDone_Alice 1
         }
+        ai_base_score 99999
     }
 }
 
@@ -484,6 +549,43 @@ TX_SkinPeel_Stage5 {
                 eye1 1071
                 eye2 1071
                 mouth 1072
+            }
+        }
+    }
+}
+
+TX_SkinPeel_Stage6 {
+    template self_buff
+
+    cost {
+        cantrip true
+    }
+
+    graphics {
+        particle none
+        dont_visualize_ai true
+    }
+
+    damage_instance {
+        ai_base_score -9999
+        effects {
+            ParticleBurst Gibs_terminatorskin
+            CatPartsTransform {
+                texture @cx_texture
+                head @cx_head_peeled
+                body @cx_body_peeled
+                tail @cx_tail_peeled
+                leg1 @cx_leg_peeled
+                leg2 @cx_leg_peeled
+                arm1 @cx_cannon_peeled
+                arm2 @cx_leg_peeled
+                eye1 @cx_eye_peeled
+                eye2 @cx_eye_peeled
+                eyebrow1 @cx_eyebrow_peeled
+                eyebrow2 @cx_eyebrow_peeled
+                ear1 @cx_ear_peeled
+                ear2 @cx_ear_peeled
+                mouth @cx_mouth_peeled
             }
         }
     }

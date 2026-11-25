@@ -1,25 +1,39 @@
 custom_statuses {
     TX_PlasmaCharged {
         donor Ammo
-        display "等离子充能"
+        display "Plasma Charged"
         icon 142
         category buff
-        slot_overrides {
-            OnReceivedDamageReport  TX_Cannon_OnDamage
-        }
     }
 
     TX_CannonBroken {
         donor Ammo
-        display "等离子炮损毁"
+        display "Cannon Destroyed"
         icon 77
         category debuff
     }
 
-    TX_ShapeshiftDone {
-        donor Ammo
+    TX_FormDone_Lucy {
+        donor T2CopyCatInternal
         display ""
-        icon 131
+        category info
+    }
+
+    TX_FormDone_Morana {
+        donor T2CopyCatInternal
+        display ""
+        category info
+    }
+
+    TX_FormDone_Marshmallow {
+        donor T2CopyCatInternal
+        display ""
+        category info
+    }
+
+    TX_FormDone_Alice {
+        donor T2CopyCatInternal
+        display ""
         category info
     }
 }
