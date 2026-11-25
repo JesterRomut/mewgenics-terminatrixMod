@@ -27,6 +27,7 @@ C-X Mod
 
 机制:
   见`C-X_STATUS.md`
+  
 美术资产：
   扒皮与没扒皮全套及五阶段部件（见`skin_stages_reference`）
   五阶段未实装，游戏内仍然是C-800的扒皮部件
