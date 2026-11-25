@@ -24,9 +24,8 @@ cx_body_stage.1 = body terminatrix.parts 3
 cx_body_stage.2 = body terminatrix.parts 4
 
 cx_leg = leg terminatrix.parts 1
-cx_cannon = leg terminatrix.parts 2
-cx_leg_peeled = leg terminatrix.parts 3
-cx_cannon_peeled = leg terminatrix.parts 4
+cx_leg_peeled = leg terminatrix.parts 2
+cx_cannon_peeled = leg terminatrix.parts 3
 
 cx_tail = tail terminatrix.parts 1
 cx_tail_peeled = tail terminatrix.parts 2
