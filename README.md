@@ -16,6 +16,13 @@ C-X Mod
 
 进入战斗（如Mewgenics Debug页面后进入Combat Debug），控制台输入`spawn Terminatrix`召唤c叉
 
+## C++
+
+本mod包含C++
+
+- `dllmain.cpp`：C-X相关机制如炸膛
+- `mcpf_transform_patch.cpp`：补丁，让`CatPartTransform`可以使用MCPF部件
+
 ## 当前进度
 
 机制:
@@ -23,10 +30,11 @@ C-X Mod
   等离子炮:
     充能后挨打十次会炸膛，鼓励玩家揍她
   `C-X_CONCEPT.md`为早期设计，仅供参考
-身体部件：
-  没扒皮全套
-  扒皮全套（未实装）
-  没做中间的过度
+美术资产：
+  扒皮与没扒皮全套及五阶段部件（见`skin_stages_reference`）
+  五阶段未实装，游戏内仍然是C-800的扒皮部件
+
+  计划制作等离子炮开炮/圆锯的动画
 文本：
   `text/combined.csv.append`全是人机写的需要修改成更符合哈基因的文本
 
