@@ -13,3 +13,12 @@ house_boss_returns_tx_popup {
         prompt CUTSCENE_TERMINATRIX_REMATCH
     }
 }
+
+quest_begin_c800collar {
+    beat_house_boss terminatrix
+    unlock_quest_item C800Collar
+    popup {
+        prompt QUEST_BEGIN_C800COLLAR
+        frame QuestUnlock_KaijuCollar
+    }
+}

@@ -11,45 +11,7 @@ C800Collar {
 
     passives {
         SpawnItemLinkedFamiliar {
-            object Terminator1
-            break_on_pop_only true
-        }
-    }
-}
-
-C1000Collar {
-    name "ITEM_C1000COLLAR_NAME"
-    desc "ITEM_C1000COLLAR_DESC"
-    kind trinket
-    frame 219
-    quest_item true
-    legacy_quest true
-    rarity quest
-    indestructible true
-    set Used
-
-    passives {
-        SpawnItemLinkedFamiliar {
-            object Terminator2
-            break_on_pop_only true
-        }
-    }
-}
-
-CXCollar {
-    name "ITEM_CXCOLLAR_NAME"
-    desc "ITEM_CXCOLLAR_DESC"
-    kind trinket
-    frame 219
-    quest_item true
-    legacy_quest true
-    rarity quest
-    indestructible true
-    set Used
-
-    passives {
-        SpawnItemLinkedFamiliar {
-            object Terminatrix
+            object Terminator1Familiar
             break_on_pop_only true
         }
     }

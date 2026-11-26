@@ -9,12 +9,8 @@ EABILITY_TX_SHIFTLUCY_NAME,ShapeShift: Lucy,,,,,,,,,,变形：露西
 EABILITY_TX_SHIFTMORANA_NAME,ShapeShift: Morana,,,,,,,,,,变形：莫拉那
 EABILITY_TX_SHIFTMARSHMALLOW_NAME,ShapeShift: Marshmallow,,,,,,,,,,变形：棉花糖
 EABILITY_TX_SHIFTALICE_NAME,ShapeShift: Alice,,,,,,,,,,变形：爱丽丝
-ITEM_C800COLLAR_NAME,C-800's Collar,,,,,,,,,,C-800的项圈
+ITEM_C800COLLAR_NAME,Nanomachine Injector,,,,,,,,,,纳米机械注射器
 ITEM_C800COLLAR_DESC,A reprogrammed C-800 arrives to fight alongside you.,,,,,,,,,,被重编程的C-800会协助战斗。
-ITEM_C1000COLLAR_NAME,C-1000's Collar,,,,,,,,,,C-1000的项圈
-ITEM_C1000COLLAR_DESC,A reprogrammed C-1000 arrives to fight alongside you.,,,,,,,,,,被重编程的C-1000会协助战斗。
-ITEM_CXCOLLAR_NAME,C-X's Collar,,,,,,,,,,C-X的项圈
-ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,被重编程的C-X会协助战斗。
 TX_CHARGE_LOST,CHARGE LOST!,,,,,,,,,,蓄力被打断！
 TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
 KEYWORD_TX_PLASMACHG_NAME,Plasma Charged,,,,,,,,,,等离子炮充能
@@ -27,3 +23,4 @@ BOSS_TERMINATRIX_QUOTE_1,I like this cat.,,,,,,,,,,我喜欢这只猫。
 BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。
 CUTSCENE_TERMINATRIX,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
 CUTSCENE_TERMINATRIX_REMATCH,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
+QUEST_BEGIN_C800COLLAR,You found "Nanomachine Injector"!,,,,,,,,,,你获得了“纳米机械注射器”！

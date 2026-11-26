@@ -496,3 +496,13 @@ Terminatrix {
         move_weights stay_close
     }
 }
+
+Terminator1Familiar {
+    variant_of Terminator1
+
+    properties {
+        faction allies
+        inherit_faction true
+        kill_required false
+    }
+}
