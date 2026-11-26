@@ -2,6 +2,7 @@ CX_Wreckage_Stage2 {
     intro {
         title "EVENT_CXWRECKAGE2_NAME"
         cat_choice random
+        choose_cat_with_item C800Collar
         subject_clip EventSubject
         subject_frame unknown
         event_clip NonWheelEvent
@@ -11,28 +12,19 @@ CX_Wreckage_Stage2 {
         prompt "EVENT_CXWRECKAGE2_QUES"
 
         options {
-            blood {
-                label "EVENT_CXWRECKAGE2_BLOOD_ANSW"
-                stat none
-                animation choice_misc
-
-                good {
-                    prompt "EVENT_CXWRECKAGE2_REW_BLOOD"
-                    self_damage 50%
-                    trigger_adventure_unlock quest_begin_cxcollar
-                    get_item CXCollar
-                    increment_legacy_counter WorldEventLegacyCounter_CXFound
-                }
-            }
 
             sacrifice_item {
                 label "EVENT_CXWRECKAGE2_ITEM_ANSW"
-                stat none
+                stat quest
                 animation choice_misc
+
+                requirements {
+                    cat_has_item_equipped C800Collar
+                }
 
                 good {
                     prompt "EVENT_CXWRECKAGE2_REW_ITEM"
-                    lose_item inventory
+                    lose_specific_item C800Collar
                     trigger_adventure_unlock quest_begin_cxcollar
                     get_item CXCollar
                     increment_legacy_counter WorldEventLegacyCounter_CXFound

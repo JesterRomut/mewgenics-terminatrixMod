@@ -2,6 +2,7 @@ CX_Wreckage_Stage1 {
     intro {
         title "EVENT_CXWRECKAGE_NAME"
         cat_choice random
+        choose_cat_with_item C800Collar
         subject_clip EventSubject
         subject_frame unknown
         event_clip NonWheelEvent
@@ -19,19 +20,20 @@ CX_Wreckage_Stage1 {
         options {
             assemble {
                 label "EVENT_CXWRECKAGE_ASSEMBLE_ANSW"
-                stat int
+                stat luck
 
                 good {
                     reward {
                         common {
-                            prompt "EVENT_CXWRECKAGE_REW_INT"
-                            permanent_stats {
-                                int 1
-                            }
+                            prompt "EVENT_CXWRECKAGE_REW_ASSEMBLED"
+                            event_now_same_cat CX_Wreckage_Stage2
                         }
                         rare {
                             prompt "EVENT_CXWRECKAGE_REW_ASSEMBLED"
                             event_now_same_cat CX_Wreckage_Stage2
+                            permanent_stats {
+                                luck 2
+                            }
                         }
                     }
                 }
@@ -48,16 +50,6 @@ CX_Wreckage_Stage1 {
                             }
                         }
                     }
-                }
-            }
-
-            leave {
-                label "EVENT_LEAVE_ANSW"
-                stat none
-                animation choice_misc
-
-                good {
-                    prompt "EVENT_CXWRECKAGE_REW_LEAVE"
                 }
             }
         }
