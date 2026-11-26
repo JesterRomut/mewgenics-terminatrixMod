@@ -1,3 +1,3 @@
 {
-  "conventionalCommits.scopes": ["readme", "asset"]
+  "conventionalCommits.scopes": ["readme", "asset", "combat"]
 }
