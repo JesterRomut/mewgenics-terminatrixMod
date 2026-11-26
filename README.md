@@ -12,6 +12,13 @@
 
 ## 如何遭遇
 
-- 任意战斗中（如Mewgenics Debug页面后进入Combat Debug），控制台输入`spawn Terminatrix`
-- 使用Event Debug进入`Debug_FightTerminatrix`，点击选项后进入家园战地图
-- 控制台输入`TriggerProgressionUnlock debug_unlock_terminatrix`可把 C-X 排进家园 Boss 倒计时（未测试）
+- 正常游戏中：击败C-800和C-1000
+- 任意战斗中（如Mewgenics Debug页面后进入Combat Debug）：控制台输入`spawn Terminatrix`
+- 使用Event Debug：进入`Debug_FightTerminatrix`，点击选项后进入家园战地图
+- 控制台：输入`TriggerProgressionUnlock debug_unlock_terminatrix`可把 C-X 排进家园 Boss 倒计时
+
+## 如何成为伙伴
+
+- 击败C-X后解锁任务道具，可让友好C-800加入队伍
+- 将任务道具带入侏罗纪或终焉，概率遭遇C-X的事件
+- 检定成功后即可让友好C-X加入队伍
