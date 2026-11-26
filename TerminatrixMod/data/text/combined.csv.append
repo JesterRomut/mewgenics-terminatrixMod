@@ -25,3 +25,5 @@ KEYWORD_TX_CANBROKEN_DESC,Cannot use Plasma Cannon.,,,,,,,,,,无法使用等离�
 BOSS_TERMINATRIX_NAME,C-X,,,,,,,,,,C-X
 BOSS_TERMINATRIX_QUOTE_1,I like this cat.,,,,,,,,,,我喜欢这只猫。
 BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。
+CUTSCENE_TERMINATRIX,The C-X is coming for you!,,,,,,,,,,C-X在找你！
+CUTSCENE_TERMINATRIX_REMATCH,The C-X is coming for you!,,,,,,,,,,C-X在找你！

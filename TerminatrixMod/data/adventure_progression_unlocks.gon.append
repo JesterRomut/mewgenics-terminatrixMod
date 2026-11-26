@@ -1,3 +1,15 @@
 debug_unlock_terminatrix {
     trigger_house_boss terminatrix
 }
+
+terminatrix_intro_popup {
+    popup {
+        prompt CUTSCENE_TERMINATRIX
+    }
+}
+
+house_boss_returns_cx_popup {
+    popup {
+        prompt CUTSCENE_TERMINATRIX_REMATCH
+    }
+}
