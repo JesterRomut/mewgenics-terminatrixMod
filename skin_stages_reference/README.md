@@ -1,2 +1,0 @@
-用catstuctor调过的5阶段扒皮（不算完全没扒和完全扒掉）各部件
-搞进CatPartTransform时需要注意：catstruct和CatPartTransform的格式是不一样的
