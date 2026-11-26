@@ -1,0 +1,26 @@
+Debug_FightTerminatrix {
+    intro {
+        title "DEBUG: Fight C-X"
+        cat_choice random
+        subject_clip EventSubject
+        subject_frame unknown
+        event_clip NonWheelEvent
+    }
+
+    main {
+        prompt "Start the C-X House Boss battle (house_bosses/terminatrix.lvl)?"
+
+        options {
+            fight {
+                label "Fight C-X"
+                stat none
+                animation choice_misc
+
+                good {
+                    prompt "A terminatrix is coming for you!"
+                    battle "house_bosses/terminatrix.lvl"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,21 @@
+9001 {
+    editor {
+        category 10
+        image ["terminator1.png"]
+        paint false
+        name "Terminatrix"
+    }
+
+    object Terminatrix
+}
+
+9002 {
+    editor {
+        category 10
+        image ["terminator1.png"]
+        paint false
+        name "Captured C-800"
+    }
+
+    object Terminator1_Captured
+}

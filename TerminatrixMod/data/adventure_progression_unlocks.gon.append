@@ -1,0 +1,3 @@
+debug_unlock_terminatrix {
+    trigger_house_boss terminatrix
+}

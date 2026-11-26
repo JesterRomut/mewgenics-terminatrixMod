@@ -496,3 +496,20 @@ Terminatrix {
         move_weights stay_close
     }
 }
+
+Terminator1_Captured {
+    variant_of Terminator1
+
+    properties {
+        faction allies
+        type familiar
+        kill_required false
+        allow_replacebrain true
+    }
+
+    passives {
+        StatusOnSpawnIn {
+            CaptureFamiliar 1
+        }
+    }
+}
