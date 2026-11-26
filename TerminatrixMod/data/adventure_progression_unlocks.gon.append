@@ -8,7 +8,7 @@ terminatrix_intro_popup {
     }
 }
 
-house_boss_returns_cx_popup {
+house_boss_returns_tx_popup {
     popup {
         prompt CUTSCENE_TERMINATRIX_REMATCH
     }
