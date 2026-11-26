@@ -419,9 +419,20 @@ TX_SkinPeel_Stage1 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1057
-                ear1 1038
-                tail 1058
+                body @cx_body
+                head @cx_head_stage.1
+                tail @cx_tail
+                leg1 @cx_leg_stage.1
+                leg2 @cx_leg
+                arm1 @cx_leg
+                arm2 @cx_leg
+                eye1 @cx_eye
+                eye2 @cx_eye
+                eyebrow1 @cx_eyebrow
+                eyebrow2 @cx_eyebrow
+                ear1 @cx_ear_stage.1
+                ear2 @cx_ear
+                mouth @cx_mouth
             }
         }
     }
@@ -444,13 +455,20 @@ TX_SkinPeel_Stage2 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1058
-                ear1 1038
-                tail 1058
-                body 1057
-                leg1 1061
-                arm2 1061
-                eye2 1071
+                body @cx_body_stage.1
+                head @cx_head_stage.2
+                tail @cx_tail_stage.1
+                leg1 @cx_leg_stage.1
+                leg2 @cx_leg
+                arm1 @cx_leg
+                arm2 @cx_leg_stage.1
+                eye1 @cx_eye
+                eye2 @cx_eye
+                eyebrow1 @cx_eyebrow
+                eyebrow2 @cx_eyebrow_peeled
+                ear1 @cx_ear_stage.2
+                ear2 @cx_ear
+                mouth @cx_mouth
             }
         }
     }
@@ -473,16 +491,20 @@ TX_SkinPeel_Stage3 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1059
-                ear1 1038
-                ear2 1037
-                tail 1059
-                body 1058
-                leg1 1061
-                leg2 1060
-                arm1 1060
-                arm2 1061
-                eye2 1071
+                body @cx_body_stage.1
+                head @cx_head_stage.3
+                tail @cx_tail_stage.1
+                leg1 @cx_leg_stage.2
+                leg2 @cx_leg_stage.1
+                arm1 @cx_cannon_stage.1
+                arm2 @cx_leg_stage.2
+                eye1 @cx_eye
+                eye2 @cx_eye_peeled
+                eyebrow1 @cx_eyebrow
+                eyebrow2 @cx_eyebrow_peeled
+                ear1 @cx_ear_peeled
+                ear2 @cx_ear_stage.1
+                mouth @cx_mouth
             }
         }
     }
@@ -505,18 +527,20 @@ TX_SkinPeel_Stage4 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1061
-                ear1 1038
-                ear2 1037
-                tail 1059
-                body 1058
-                leg1 1061
-                leg2 1062
-                arm1 1061
-                arm2 1062
-                eye1 1071
-                eye2 1071
-                mouth 1072
+                body @cx_body_stage.2
+                head @cx_head_stage.4
+                tail @cx_tail_stage.2
+                leg1 @cx_leg_peeled
+                leg2 @cx_leg_stage.2
+                arm1 @cx_cannon_stage.2
+                arm2 @cx_leg_peeled
+                eye1 @cx_eye
+                eye2 @cx_eye_peeled
+                eyebrow1 @cx_eyebrow_peeled
+                eyebrow2 @cx_eyebrow_peeled
+                ear1 @cx_ear_peeled
+                ear2 @cx_ear_stage.2
+                mouth @cx_mouth
             }
         }
     }
@@ -539,16 +563,20 @@ TX_SkinPeel_Stage5 {
         effects {
             ParticleBurst Gibs_terminatorskin
             CatPartsTransform {
-                head 1062
-                tail 1059
-                body 1059
-                leg1 1062
-                leg2 1062
-                arm1 1062
-                arm2 1062
-                eye1 1071
-                eye2 1071
-                mouth 1072
+                body @cx_body_stage.2
+                head @cx_head_stage.5
+                tail @cx_tail_stage.2
+                leg1 @cx_leg_peeled
+                leg2 @cx_leg_stage.2
+                arm1 @cx_cannon_peeled
+                arm2 @cx_leg_peeled
+                eye1 @cx_eye_peeled
+                eye2 @cx_eye_peeled
+                eyebrow1 @cx_eyebrow_peeled
+                eyebrow2 @cx_eyebrow_peeled
+                ear1 @cx_ear_peeled
+                ear2 @cx_ear_peeled
+                mouth @cx_mouth_peeled
             }
         }
     }

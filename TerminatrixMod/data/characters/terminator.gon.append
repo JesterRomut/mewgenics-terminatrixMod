@@ -103,7 +103,7 @@ Terminatrix {
                         tail @cx_tail
                         leg1 @cx_leg
                         leg2 @cx_leg
-                        arm1 @cx_cannon
+                        arm1 @cx_leg
                         arm2 @cx_leg
                         eye1 @cx_eye
                         eye2 @cx_eye
@@ -115,13 +115,13 @@ Terminatrix {
                     }
 
                     AbilityHealthThreshold {
-                        threshold "X*.8"
+                        threshold "X*.7"
                         immediate true
                         even_if_stunned true
                         ability TX_SkinPeel_Stage1
                     }
                     AbilityHealthThreshold {
-                        threshold "X*.6"
+                        threshold "X*.55"
                         immediate true
                         even_if_stunned true
                         ability TX_SkinPeel_Stage2
@@ -133,19 +133,19 @@ Terminatrix {
                         ability TX_SkinPeel_Stage3
                     }
                     AbilityHealthThreshold {
-                        threshold "X*.2"
+                        threshold "X*.3"
                         immediate true
                         even_if_stunned true
                         ability TX_SkinPeel_Stage4
                     }
                     AbilityHealthThreshold {
-                        threshold "X*.1"
+                        threshold "X*.25"
                         immediate true
                         even_if_stunned true
                         ability TX_SkinPeel_Stage5
                     }
                     AbilityHealthThreshold {
-                        threshold "X*.05"
+                        threshold "X*.2"
                         immediate true
                         even_if_stunned true
                         ability TX_SkinPeel_Stage6
