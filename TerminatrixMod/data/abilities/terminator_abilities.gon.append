@@ -1,11 +1,6 @@
 TX_CannonMeltdown {
     template spell
 
-    meta {
-        name "EABILITY_TX_MELTDOWN_NAME"
-        desc "EABILITY_TX_MELTDOWN_DESC"
-    }
-
     cost {
         cantrip true
     }
@@ -207,7 +202,7 @@ TX_Flamethrower {
     }
 
     graphics {
-        animation blowFire
+        animation terminatrixCannonShoot
         particle FireBlastMedium
         delay 10
     }
@@ -292,6 +287,11 @@ TX_ShapeshiftToLucy {
 TX_ShiftToMorana {
     template self_buff
 
+    meta {
+        name "EABILITY_TX_SHIFTMORANA_NAME"
+        desc "EABILITY_TX_SHIFTMORANA_DESC"
+    }
+
     cost {
         cantrip true
     }
@@ -321,6 +321,11 @@ TX_ShiftToMorana {
 
 TX_ShiftToMarshmallow {
     template self_buff
+
+    meta {
+        name "EABILITY_TX_SHIFTMARSHMALLOW_NAME"
+        desc "EABILITY_TX_SHIFTMARSHMALLOW_DESC"
+    }
 
     cost {
         cantrip true
@@ -352,6 +357,11 @@ TX_ShiftToMarshmallow {
 
 TX_ShiftToAlice {
     template self_buff
+
+    meta {
+        name "EABILITY_TX_SHIFTALICE_NAME"
+        desc "EABILITY_TX_SHIFTALICE_DESC"
+    }
 
     cost {
         cantrip true

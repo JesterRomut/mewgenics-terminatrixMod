@@ -1,31 +1,24 @@
 ENEMY_TERMINATRIX_NAME,C-X,,,,,,,,,,C-X
-ENEMY_TERMINATRIX_DESC,Primary Objective: Destroy all cats, again and again!,,,,,,,,,,待修改
-EABILITY_TX_PLASMACHG_NAME,Charge Plasma Cannon,,,,,,,,,,等离子炮蓄力
-EABILITY_TX_PLASMACHG_DESC,Charges the internal plasma emitter.,,,,,,,,,,为机体内部的等离子发射器蓄力充能。
-EABILITY_TX_PLASMAFIRE_NAME,Plasma Blast,,,,,,,,,,等离子炮发射
-EABILITY_TX_PLASMAFIRE_DESC,Fires a devastating piercing energy beam that stuns the target.,,,,,,,,,,发射毁灭性的贯穿能量光束，造成20点穿甲伤害并眩晕目标。
-EABILITY_TX_NANITE_NAME,Nanite Override,,,,,,,,,,注射纳米机器
-EABILITY_TX_NANITE_DESC,Injects nanomachines into robotic units, seizing permanent control.,,,,,,,,,,在近战距离注入纳米机器，永久骇入并控制机器类型单位。
-EABILITY_TX_CHARM_NAME,Pheromone Charm,,,,,,,,,,魅惑信息素
-EABILITY_TX_CHARM_DESC,Releases concentrated charm pheromones from ear tufts, beguiling a nearby cat.,,,,,,,,,,利用耳尖与尾尖聪明毛散布魅惑素，令近身的一只猫心智迷乱1回合。
-EABILITY_TX_SAW_NAME,Folding Circular Saw,,,,,,,,,,折叠圆锯
-EABILITY_TX_SAW_DESC,Extends high-speed circular blades to shred targets with multiple bleeding strikes.,,,,,,,,,,从前肢腕部弹出高速折叠圆锯，进行3次连击并造成严重流血。
+ENEMY_TERMINATRIX_DESC,Primary Objective: Destroy all cats, again and again!,,,,,,,,,,首要目标：摧毁所有猫，再一次又再一次！
+EABILITY_TX_PLASMACHG_NAME,Plasma Cannon Charge,,,,,,,,,,等离子炮蓄力
+EABILITY_TX_PLASMAFIRE_NAME,Plasma Cannon,,,,,,,,,,等离子炮发射
+EABILITY_TX_CHARM_NAME,Pheromone,,,,,,,,,,魅惑素释放
+EABILITY_TX_SAW_NAME,Circular Saw,,,,,,,,,,折叠圆锯
 EABILITY_TX_FLAME_NAME,CAT-ChemTech,,,,,,,,,,CAT-ChemTech
-EABILITY_TX_FLAME_DESC,Ignites a wide cone of superheated flames.,,,,,,,,,,向前方锥形范围喷射超高温火焰，造成伤害并点燃地面。
 EABILITY_TX_SHIFTLUCY_NAME,ShapeShift: Lucy,,,,,,,,,,变形：露西
-EABILITY_TX_SHIFTLUCY_DESC,Shifts into Lucy form and fortifies with 25 Brace.,,,,,,,,,,重构成法师露西形态，并获得25层Brace护甲。
+EABILITY_TX_SHIFTMORANA_NAME,ShapeShift: Morana,,,,,,,,,,变形：莫拉那
+EABILITY_TX_SHIFTMARSHMALLOW_NAME,ShapeShift: Marshmallow,,,,,,,,,,变形：棉花糖
+EABILITY_TX_SHIFTALICE_NAME,ShapeShift: Alice,,,,,,,,,,变形：爱丽丝
 ITEM_C800COLLAR_NAME,C-800's Collar,,,,,,,,,,C-800的项圈
 ITEM_C800COLLAR_DESC,A reprogrammed C-800 arrives to fight alongside you.,,,,,,,,,,被重编程的C-800会协助战斗。
 ITEM_C1000COLLAR_NAME,C-1000's Collar,,,,,,,,,,C-1000的项圈
 ITEM_C1000COLLAR_DESC,A reprogrammed C-1000 arrives to fight alongside you.,,,,,,,,,,被重编程的C-1000会协助战斗。
 ITEM_CXCOLLAR_NAME,C-X's Collar,,,,,,,,,,C-X的项圈
 ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,被重编程的C-X会协助战斗。
-EABILITY_TX_MELTDOWN_NAME,Plasma Cannon Meltdown,,,,,,,,,,等离子炮过载炸膛
-EABILITY_TX_MELTDOWN_DESC,Internal plasma emitter meltdown triggers a violent explosion that stuns the user.,,,,,,,,,,等离子发射器发生过载炸膛，引发剧烈爆炸并使自身眩晕1回合。
 TX_CHARGE_LOST,CHARGE LOST!,,,,,,,,,,蓄力被打断！
 TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
-KEYWORD_TX_PLASMACHG_NAME,Plasma Charged,,,,,,,,,,等离子充能
-KEYWORD_TX_PLASMACHG_DESC,"Plasma Cannon charged! Fires piercing beam at round end. Taking damage reduces 1 stack. Reaching 0 destroys the cannon.",,,,,,,,,,等离子炮已充能完毕，将在轮末开火。蓄力期间每次受到攻击减少1层耐久，归零时等离子炮将过载损毁。
-KEYWORD_TX_PLASMACHG_STACKS,"Plasma Cannon Durability: <stacks> / 10\nTaking damage reduces 1 stack. Reaching 0 destroys the cannon.",,,,,,,,,,等离子炮充能耐久：<stacks> / 10\n受到攻击时减少1层耐久；归零时等离子炮将过载损毁。
+KEYWORD_TX_PLASMACHG_NAME,Plasma Charged,,,,,,,,,,等离子炮充能
+KEYWORD_TX_PLASMACHG_DESC,Taking damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到攻击时减少1层，归零时等离子炮损毁。
+KEYWORD_TX_PLASMACHG_STACKS,Taking damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到攻击时减少1层，归零时等离子炮损毁。
 KEYWORD_TX_CANBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子炮损毁
-KEYWORD_TX_CANBROKEN_DESC,"The internal plasma emitter has melted down. Plasma Cannon attacks are permanently disabled.",,,,,,,,,,机体内部的等离子发射器已过载熔毁，永久无法使用等离子蓄力与发射。
+KEYWORD_TX_CANBROKEN_DESC,Cannot use Plasma Cannon.,,,,,,,,,,无法使用等离子炮。
