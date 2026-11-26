@@ -6,8 +6,8 @@ terminatrix {
     rematch_cooldown [3 7]
     initial_cooldown [0]
     savefile_string "SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX"
-    initial_cutscene_night terminator_intro
-    rematch_cutscene_night house_boss_returns_t1
+    initial_cutscene_night house_boss_returns_tx
+    rematch_cutscene_night house_boss_returns_tx
     act 3
     index 4
 }
