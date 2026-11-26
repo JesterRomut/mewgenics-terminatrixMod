@@ -31,3 +31,31 @@ quest_begin_cxcollar {
         immediate true
     }
 }
+
+/* 本地补：C-X 家园 boss 的进度解锁（合作者新版还没接，先用这条，等她的正式解锁条件）
+   ⚠️ 临时方案：A哥 2026-11-27 明确说"希三和 C-X 谁先"属于他的自作主张，**最终顺序要合作者（Kernschmelze）定**。
+   当前取"C-X 排在 Hilter III（term_3）之后"：
+   1) 门槛是"真正打赢过 C-1000"，不认 theend 通关；
+   2) 先保证不挤占 Hilter III 的终局战——term_3 本来就要求先打赢 C-1000，
+      所以挂 term_3 的击败事件天然蕴含"C-1000 已打赢"，且只在希特勒三之后触发。
+   合作者确认顺序后，这段改成她指定的条件即可（备选：beat terminator_2 + require_beat_house_boss terminator_3）。 */
+houseboss_unlock_terminatrix {
+    beat_house_boss terminator_3
+    trigger_house_boss terminatrix
+}
+
+/* 老档补发：complete_adventure 是"事件"，require_beat_house_boss 是"状态检查"。
+   之前写成 beat_house_boss terminator_3 + complete_adventure 两条事件，旧档不会重放 beat 事件 → 永不触发；
+   改成 事件(complete_adventure) + 状态(require_beat_house_boss) 才符合原版 unlock_jack/kaijufight 的写法。 */
+houseboss_unlock_terminatrix_t3_late {
+    complete_adventure anywhere
+    require_beat_house_boss terminator_3
+    trigger_house_boss terminatrix
+}
+
+/* 老档补发（失败冒险版）：同理，事件换成 fail_adventure。 */
+houseboss_unlock_terminatrix_t3_fail {
+    fail_adventure anywhere
+    require_beat_house_boss terminator_3
+    trigger_house_boss terminatrix
+}

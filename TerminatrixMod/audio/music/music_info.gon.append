@@ -1,0 +1,16 @@
+/* C-X 家园 boss 到达前的电台报幕
+   机制同原版 terminator_1/2/3：电台播报 ogg + 通用准备音乐 oneoffs/houseboss_prepare.ogg
+   音频文件：audio/music/radio/boss_intros/terminatrix_intro.ogg / terminatrix_repeat.ogg
+   文案（A哥自作主张的部分，2026-11-27）：
+     intro : Good morning folks, and uh, another robotic cat has teleported in and she's equipped with
+             a variety of such mechanical things, so don't forget to fill your coffins with heavy weapons.
+     repeat: Well, the third robotic cat has joined in and is trying to kill both cats and machines.
+             If you are out of hydrogen batteries and strong magnets, uh, good luck then. */
+
+houseboss_prepare_terminatrix_intro {
+    map ["radio/boss_intros/terminatrix_intro.ogg" "oneoffs/houseboss_prepare.ogg"]
+}
+
+houseboss_prepare_terminatrix_repeat {
+    map ["radio/boss_intros/terminatrix_repeat.ogg" "oneoffs/houseboss_prepare.ogg"]
+}

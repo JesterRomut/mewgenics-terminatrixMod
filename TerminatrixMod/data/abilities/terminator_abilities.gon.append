@@ -6,6 +6,7 @@ TX_CannonMeltdown {
     }
 
     graphics {
+        animation none
         particle Explosion
         dont_orient true
     }
@@ -113,7 +114,6 @@ TX_PlasmaCannon_Fire {
 
     damage_instance {
         damage 20
-        piercing true
 
         effects {
             Stun 1
@@ -199,6 +199,7 @@ TX_Flamethrower {
 
     bonus_passives {
         AbilityEnabledIfHasStatus TX_CannonBroken
+        AbilityEnabledOncePerRound 1
     }
 
     graphics {
@@ -208,7 +209,9 @@ TX_Flamethrower {
     }
 
     cost {
-        infcantrip true
+        infcantrip false
+        cantrip false
+        act_points 1
         mana 6
     }
 

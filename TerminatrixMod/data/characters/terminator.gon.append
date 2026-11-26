@@ -12,6 +12,7 @@ Terminatrix {
 
     sound {
         alt_sounds [
+            [SE_CatWalk SE_Terminator2_WalkStep]
             [SE_Cat_StompWalk SE_Terminator1_WalkStep]
             [SE_Cat_StompLegMove SE_Terminator1_WalkLeg]
             [SE_Cat_equipWeapon SE_TerminatorSwapWeapon]
@@ -40,14 +41,13 @@ Terminatrix {
         faction enemies
         movement 4
         initiative 999
-        last_turn_is_main_turn true
-        dispersed_bonus_turns 0
-        round_end_bonus_turns 2
+        dispersed_bonus_turns 2
+        round_end_bonus_turns 1
     }
 
     abilities {
         move DefaultMove
-        attack BasicMelee
+        attack TX_CircularSaw
 
         spells [
             TX_CannonMeltdown
@@ -88,12 +88,12 @@ Terminatrix {
 
         FormChanger {
             Default {
-                attack BasicMelee
+                attack TX_CircularSaw
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 0
-                    round_end_bonus_turns 2
+                    dispersed_bonus_turns 2
+                    round_end_bonus_turns 1
                 }
 
                 passives {
@@ -154,6 +154,7 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    end_turn_on_formswitch true
                     fallback_advances_pattern true
 
                     pattern {
@@ -163,30 +164,37 @@ Terminatrix {
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
                             *TX_PheromoneCharm
-                            *TX_CircularSaw
                             *TX_Flamethrower
+                            *TX_CircularSaw
                             attack
                         ]
                     }
 
-                    stacked_bonusturn_pattern {
-                        do_strict [
-                            *TX_ShapeshiftToLucy
-                        ]
-                        do_strict [
-                            *TX_ShiftToMorana
-                        ]
-                        do_strict [
-                            *TX_ShiftToMarshmallow
-                        ]
-                        do_strict [
-                            *TX_ShiftToAlice
-                        ]
-                        do_strict [
+                    dispersed_bonusturn_pattern {
+                        do_priority [
                             *TX_PlasmaCannon_Charge
+                            *TX_ShapeshiftToLucy
+                            *TX_ShiftToMorana
+                            *TX_ShiftToMarshmallow
+                            *TX_ShiftToAlice
+                            *TX_Flamethrower
                         ]
+                    }
+
+                    round_end_bonusturn_pattern {
                         do_strict [
                             *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    fallback {
+                        do_priority [
+                            *TX_ShapeshiftToLucy
+                            *TX_ShiftToMorana
+                            *TX_ShiftToMarshmallow
+                            *TX_ShiftToAlice
+                            attack
+                            move
                         ]
                     }
 
@@ -196,10 +204,12 @@ Terminatrix {
             }
 
             Form_Lucy {
+                attack BasicMagicShortRanged
+
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 0
-                    round_end_bonus_turns 2
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
                 }
 
                 passives {
@@ -237,6 +247,7 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    end_turn_on_formswitch true
                     fallback_advances_pattern true
                     stun_advances_pattern false
 
@@ -252,12 +263,22 @@ Terminatrix {
                         ]
                     }
 
-                    stacked_bonusturn_pattern {
-                        do_strict [
+                    dispersed_bonusturn_pattern {
+                        do_priority [
                             *TX_PlasmaCannon_Charge
                         ]
+                    }
+
+                    round_end_bonusturn_pattern {
                         do_strict [
                             *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    fallback {
+                        do_priority [
+                            attack
+                            move
                         ]
                     }
 
@@ -271,8 +292,8 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 0
-                    round_end_bonus_turns 2
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
                 }
 
                 passives {
@@ -310,6 +331,7 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    end_turn_on_formswitch true
                     fallback_advances_pattern true
 
                     virtual_abilities {
@@ -322,17 +344,32 @@ Terminatrix {
                     pattern {
                         do_priority [
                             TX_Reanimate
+                            TX_Gravecrawl
                             NCGravecrawlFAR
-                            attack
                         ]
                     }
 
-                    stacked_bonusturn_pattern {
-                        do_strict [
+                    dispersed_bonusturn_pattern {
+                        do_priority [
                             *TX_PlasmaCannon_Charge
+                            *TX_Reanimate
+                            *TX_Gravecrawl
+                            NCGravecrawlFAR
+                            attack
+                            move
                         ]
+                    }
+
+                    round_end_bonusturn_pattern {
                         do_strict [
                             *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    fallback {
+                        do_priority [
+                            attack
+                            move
                         ]
                     }
 
@@ -346,8 +383,8 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 0
-                    round_end_bonus_turns 2
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
                 }
 
                 passives {
@@ -385,6 +422,7 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    end_turn_on_formswitch true
                     fallback_advances_pattern true
 
                     virtual_abilities {
@@ -402,12 +440,25 @@ Terminatrix {
                         ]
                     }
 
-                    stacked_bonusturn_pattern {
-                        do_strict [
+                    dispersed_bonusturn_pattern {
+                        do_priority [
                             *TX_PlasmaCannon_Charge
+                            *MarshmallowZealot
+                            CloseConvert
+                            attack
                         ]
+                    }
+
+                    round_end_bonusturn_pattern {
                         do_strict [
                             *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    fallback {
+                        do_priority [
+                            attack
+                            move
                         ]
                     }
 
@@ -421,8 +472,8 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 0
-                    round_end_bonus_turns 2
+                    dispersed_bonus_turns 1
+                    round_end_bonus_turns 1
                 }
 
                 passives {
@@ -460,6 +511,7 @@ Terminatrix {
 
                 ai {
                     brain PatternBrain
+                    end_turn_on_formswitch true
                     fallback_advances_pattern true
 
                     pattern {
@@ -474,12 +526,23 @@ Terminatrix {
                         ]
                     }
 
-                    stacked_bonusturn_pattern {
-                        do_strict [
+                    dispersed_bonusturn_pattern {
+                        do_priority [
                             *TX_PlasmaCannon_Charge
                         ]
+                    }
+
+                    round_end_bonusturn_pattern {
                         do_strict [
                             *TX_PlasmaCannon_Fire
+                        ]
+                    }
+
+                    fallback {
+                        do_all [
+                            attack
+                            *PsychicChoke_Enemy
+                            move
                         ]
                     }
 
