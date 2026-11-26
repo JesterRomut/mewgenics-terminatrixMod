@@ -98,7 +98,7 @@ TX_PlasmaCannon_Fire {
     }
 
     graphics {
-        animation castspell
+        animation terminatrixCannonShoot
         beam_clip fx_bloatlaser
         beam_cap fx_bloatlasercap
     }
