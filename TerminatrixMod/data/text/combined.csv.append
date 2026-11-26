@@ -22,28 +22,35 @@ BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。
 CUTSCENE_TERMINATRIX,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
 CUTSCENE_TERMINATRIX_REMATCH,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
 QUEST_BEGIN_C800COLLAR,You found "Nanomachine Injector"!,,,,,,,,,,你获得了“纳米机械注射器”！
-QUEST_BEGIN_CXCOLLAR,You unlocked C-X's Collar!,,,,,,,,,,你获得了“纳米机械注射器X”！
+QUEST_BEGIN_CXCOLLAR,You found "Nanomachine Injector X"!,,,,,,,,,,你获得了“纳米机械注射器X”！
 ITEM_C800COLLAR_NAME,Nanomachine Injector,,,,,,,,,,纳米机械注射器
-ITEM_C800COLLAR_DESC,A reprogrammed C-800 arrives to fight alongside you.,,,,,,,,,,"被重编程的C-800会协助战斗。
+ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
+
+Take it to the distant future or past.",,,,,,,,,,"被重编程的C-800会协助战斗。
 
 将它带去遥远的未来或过去。"
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
 ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,被重编程的C-X会协助战斗。
-EVENT_CXWRECKAGE_NAME,Temporal Wreckage,,,,,,,,,,C-X尸块
-EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} stumbles upon the mangled remains of a C-X—apparently torn apart by a botched time jump.",,,,,,,,,,"C-800带着{catname}找到了躺在地上四分五裂的C-X，
+EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
+EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a C-X lying torn apart on the ground.
+
+It seems to have traveled to the wrong time.",,,,,,,,,,"C-800带着{catname}找到了躺在地上四分五裂的C-X，
 
 它似乎穿越到了错误的时间。"
-EVENT_CXWRECKAGE_ASSEMBLE_ANSW,Try reassemble,,,,,,,,,,使用纳米机械注射器
+EVENT_CXWRECKAGE_ASSEMBLE_ANSW,Use Nanomachine Injector,,,,,,,,,,使用纳米机械注射器
 EVENT_CXWRECKAGE_REW_ASSEMBLED,{catname} manages to snap the endoskeleton back together!,,,,,,,,,,{catname}成功把C-X重新拼装在了一起！
-EVENT_CXWRECKAGE_REW_NOTHING,Nothing happens.,,,,,,,,,,{catname}使用了纳米机械注射器，但不幸把C-X的头接到了它的尾巴上。
-EVENT_CXWRECKAGE_REW_SHOCK,A stray discharge from the broken plasma cannon zaps {catname}!,,,,,,,,,,C-X的等离子炮突然漏电，把{catname}电晕了过去！
-EVENT_CXWRECKAGE2_NAME,Dormant C-X,,,,,,,,,,拼装好的C-X
-EVENT_CXWRECKAGE2_QUES,"{catname} finished reassembling the wreckage, but it still needs a power source to boot up.",,,,,,,,,,"{catname}在纳米机械注射器的帮助下拼装好了C-X，
+EVENT_CXWRECKAGE_REW_NOTHING,{catname} uses the Nanomachine Injector but accidentally attaches C-X's head to its tail.,,,,,,,,,,{catname}使用了纳米机械注射器，但不幸把C-X的头接到了它的尾巴上。
+EVENT_CXWRECKAGE_REW_SHOCK,C-X's plasma cannon suddenly shorts out and zaps {catname} unconscious!,,,,,,,,,,C-X的等离子炮突然漏电，把{catname}电晕了过去！
+EVENT_CXWRECKAGE2_NAME,Reassembled C-X,,,,,,,,,,拼装好的C-X
+EVENT_CXWRECKAGE2_QUES,"{catname} reassembled C-X with the help of the Nanomachine Injector,
+but it just lies there, clearly unwilling to follow {catname}.",,,,,,,,,,"{catname}在纳米机械注射器的帮助下拼装好了C-X，
 但它躺在地上，明显不愿意跟着{catname}走。"
-EVENT_CXWRECKAGE2_ITEM_ANSW,Extract C-800's power cell,,,,,,,,,,让C-800奉献能源
-EVENT_CXWRECKAGE2_REW_ITEM,The C-X whirs back to life as your ally!,,,,,,,,,,"{catname}将C-800的能源用力塞进C-X的嘴里。C-X瞪大了眼睛。
+EVENT_CXWRECKAGE2_ITEM_ANSW,Have C-800 donate its power,,,,,,,,,,让C-800奉献能源
+EVENT_CXWRECKAGE2_REW_ITEM,"{catname} shoves C-800's power cell straight into C-X's mouth. C-X's eyes go wide.
+
+C-X immediately reboots and becomes your ally!",,,,,,,,,,"{catname}将C-800的能源用力塞进C-X的嘴里。C-X瞪大了眼睛。
 
 C-X立刻重新启动并成为了你的同伴！"
-EVENT_CXWRECKAGE2_SALVAGE_ANSW,Salvage the wreckage,,,,,,,,,,拆掉
-EVENT_CXWRECKAGE2_REW_SALVAGE1,{catname} strips some useful parts from the wreckage.,,,,,,,,,,{catname}得到了一件有用的零件。
-EVENT_CXWRECKAGE2_REW_SALVAGE2,{catname} strips a whole stash of useful parts from the wreckage!,,,,,,,,,,{catname}得到了一批有用的零件！
+EVENT_CXWRECKAGE2_SALVAGE_ANSW,Dismantle it,,,,,,,,,,拆掉
+EVENT_CXWRECKAGE2_REW_SALVAGE1,{catname} gets a useful part.,,,,,,,,,,{catname}得到了一件有用的零件。
+EVENT_CXWRECKAGE2_REW_SALVAGE2,{catname} gets a batch of useful parts!,,,,,,,,,,{catname}得到了一批有用的零件！
