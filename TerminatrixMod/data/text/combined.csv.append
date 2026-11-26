@@ -22,3 +22,6 @@ KEYWORD_TX_PLASMACHG_DESC,Taking damage reduces 1 stack. Reaching 0 destroys the
 KEYWORD_TX_PLASMACHG_STACKS,Taking damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到攻击时减少1层，归零时等离子炮损毁。
 KEYWORD_TX_CANBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子炮损毁
 KEYWORD_TX_CANBROKEN_DESC,Cannot use Plasma Cannon.,,,,,,,,,,无法使用等离子炮。
+BOSS_TERMINATRIX_NAME,C-X,,,,,,,,,,C-X
+BOSS_TERMINATRIX_QUOTE_1,I like this cat.,,,,,,,,,,我喜欢这只猫。
+BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。

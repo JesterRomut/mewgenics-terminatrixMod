@@ -1,0 +1,9 @@
+terminatrix {
+    name BOSS_TERMINATRIX_NAME
+    frame_label terminatrix
+
+    quotes [
+        BOSS_TERMINATRIX_QUOTE_1
+        BOSS_TERMINATRIX_QUOTE_2
+    ]
+}
