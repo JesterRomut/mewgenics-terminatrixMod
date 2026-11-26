@@ -506,3 +506,13 @@ Terminator1Familiar {
         kill_required false
     }
 }
+
+TerminatrixFamiliar {
+    variant_of Terminatrix
+
+    properties {
+        faction allies
+        inherit_faction true
+        kill_required false
+    }
+}

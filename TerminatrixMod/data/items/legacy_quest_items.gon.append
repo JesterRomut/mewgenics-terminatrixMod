@@ -30,7 +30,7 @@ CXCollar {
 
     passives {
         SpawnItemLinkedFamiliar {
-            object Terminatrix
+            object TerminatrixFamiliar
             break_on_pop_only true
         }
     }
