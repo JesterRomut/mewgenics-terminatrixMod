@@ -3,19 +3,8 @@
         category 10
         image ["terminator1.png"]
         paint false
-        name "Terminatrix"
+        name "Terminatrix (C-X)"
     }
 
     object Terminatrix
-}
-
-9002 {
-    editor {
-        category 10
-        image ["terminator1.png"]
-        paint false
-        name "Captured C-800"
-    }
-
-    object Terminator1_Captured
 }
