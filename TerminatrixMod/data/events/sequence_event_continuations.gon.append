@@ -1,0 +1,63 @@
+CX_Wreckage_Stage2 {
+    intro {
+        title "EVENT_CXWRECKAGE2_NAME"
+        cat_choice random
+        subject_clip EventSubject
+        subject_frame unknown
+        event_clip NonWheelEvent
+    }
+
+    main {
+        prompt "EVENT_CXWRECKAGE2_QUES"
+
+        options {
+            blood {
+                label "EVENT_CXWRECKAGE2_BLOOD_ANSW"
+                stat none
+                animation choice_misc
+
+                good {
+                    prompt "EVENT_CXWRECKAGE2_REW_BLOOD"
+                    self_damage 50%
+                    trigger_adventure_unlock quest_begin_cxcollar
+                    get_item CXCollar
+                    increment_legacy_counter WorldEventLegacyCounter_CXFound
+                }
+            }
+
+            sacrifice_item {
+                label "EVENT_CXWRECKAGE2_ITEM_ANSW"
+                stat none
+                animation choice_misc
+
+                good {
+                    prompt "EVENT_CXWRECKAGE2_REW_ITEM"
+                    lose_item inventory
+                    trigger_adventure_unlock quest_begin_cxcollar
+                    get_item CXCollar
+                    increment_legacy_counter WorldEventLegacyCounter_CXFound
+                }
+            }
+
+            salvage {
+                label "EVENT_CXWRECKAGE2_SALVAGE_ANSW"
+                stat none
+                animation choice_misc
+
+                good {
+                    reward {
+                        common {
+                            prompt "EVENT_CXWRECKAGE2_REW_SALVAGE1"
+                            get_item_from_pool chapter
+                        }
+                        rare {
+                            prompt "EVENT_CXWRECKAGE2_REW_SALVAGE2"
+                            get_item_from_pool chapter
+                            get_item_from_pool chapter
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

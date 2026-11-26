@@ -22,3 +22,12 @@ quest_begin_c800collar {
         frame QuestUnlock_KaijuCollar
     }
 }
+
+quest_begin_cxcollar {
+    unlock_quest_item CXCollar
+    popup {
+        prompt QUEST_BEGIN_CXCOLLAR
+        frame QuestUnlock_KaijuCollar
+        immediate true
+    }
+}

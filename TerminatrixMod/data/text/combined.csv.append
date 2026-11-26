@@ -24,3 +24,21 @@ BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。
 CUTSCENE_TERMINATRIX,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
 CUTSCENE_TERMINATRIX_REMATCH,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
 QUEST_BEGIN_C800COLLAR,You found "Nanomachine Injector"!,,,,,,,,,,你获得了“纳米机械注射器”！
+QUEST_BEGIN_CXCOLLAR,You unlocked C-X's Collar!,,,,,,,,,,你解锁了C-X的项圈！
+EVENT_CXWRECKAGE_NAME,Temporal Wreckage,,,,,,,,,,C-X尸块
+EVENT_CXWRECKAGE_QUES,Following the C-800, [cat] stumbles upon the mangled remains of a C-X—apparently torn apart by a botched time jump.,,,,,,,,,,你的猫跟着C-800发现了一堆C-X尸块，它似乎穿越时间穿错地方惨死了。
+EVENT_CXWRECKAGE_ASSEMBLE_ANSW,Try reassemble,,,,,,,,,,尝试拼装
+EVENT_CXWRECKAGE_REW_INT,[cat] couldn't get it working, but the puzzle was surprisingly stimulating.,,,,,,,,,,[cat]没能拼好，但这个拼装游戏意外地很益智。
+EVENT_CXWRECKAGE_REW_ASSEMBLED,[cat] manages to snap the endoskeleton back together!,,,,,,,,,,[cat]成功把尸块重新拼装在了一起！
+EVENT_CXWRECKAGE_REW_NOTHING,Nothing happens.,,,,,,,,,,什么都没发生。
+EVENT_CXWRECKAGE_REW_SHOCK,A stray discharge from the broken plasma cannon zaps [cat]!,,,,,,,,,,尸块的等离子炮突然漏电，把[cat]电晕了过去！
+EVENT_CXWRECKAGE_REW_LEAVE,[cat] leaves the scrap behind.,,,,,,,,,,[cat]转身离开了。
+EVENT_CXWRECKAGE2_NAME,Dormant C-X,,,,,,,,,,拼装好的C-X
+EVENT_CXWRECKAGE2_QUES,[cat] finished reassembling the wreckage, but it still needs a power source to boot up.,,,,,,,,,,[cat]拼装好了尸块，但缺少一个能源让它动起来。
+EVENT_CXWRECKAGE2_BLOOD_ANSW,Draw blood,,,,,,,,,,放血
+EVENT_CXWRECKAGE2_REW_BLOOD,"BLOOD IS FUEL, MANKIND IS DEAD, HELL IS FULL",,,,,,,,,,"BLOOD IS FUEL, MANKIND IS DEAD, HELL IS FULL"C-X重新启动并成为了你的同伴！
+EVENT_CXWRECKAGE2_ITEM_ANSW,Feed it an item from your bag,,,,,,,,,,喂给它一个背包道具
+EVENT_CXWRECKAGE2_REW_ITEM,The C-X whirs back to life as your ally!,,,,,,,,,,C-X重新启动并成为了你的同伴！
+EVENT_CXWRECKAGE2_SALVAGE_ANSW,Salvage the wreckage,,,,,,,,,,回收尸块
+EVENT_CXWRECKAGE2_REW_SALVAGE1,[cat] strips some useful parts from the wreckage.,,,,,,,,,,[cat]从尸块上拆下了一件有用的零件。
+EVENT_CXWRECKAGE2_REW_SALVAGE2,[cat] strips a whole stash of useful parts from the wreckage!,,,,,,,,,,[cat]从尸块上拆下了一批有用的零件！

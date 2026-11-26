@@ -16,3 +16,22 @@ C800Collar {
         }
     }
 }
+
+CXCollar {
+    name "ITEM_CXCOLLAR_NAME"
+    desc "ITEM_CXCOLLAR_DESC"
+    kind trinket
+    frame 231
+    quest_item true
+    legacy_quest true
+    rarity quest
+    indestructible true
+    set Used
+
+    passives {
+        SpawnItemLinkedFamiliar {
+            object Terminatrix
+            break_on_pop_only true
+        }
+    }
+}

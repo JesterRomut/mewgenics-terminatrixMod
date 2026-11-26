@@ -1,0 +1,65 @@
+CX_Wreckage_Stage1 {
+    intro {
+        title "EVENT_CXWRECKAGE_NAME"
+        cat_choice random
+        subject_clip EventSubject
+        subject_frame unknown
+        event_clip NonWheelEvent
+    }
+
+    requirements {
+        is_chapter [theend jurassic]
+        cat_has_item_equipped C800Collar
+        counter_maximum [WorldEventLegacyCounter_CXFound 0]
+    }
+
+    main {
+        prompt "EVENT_CXWRECKAGE_QUES"
+
+        options {
+            assemble {
+                label "EVENT_CXWRECKAGE_ASSEMBLE_ANSW"
+                stat int
+
+                good {
+                    reward {
+                        common {
+                            prompt "EVENT_CXWRECKAGE_REW_INT"
+                            permanent_stats {
+                                int 1
+                            }
+                        }
+                        rare {
+                            prompt "EVENT_CXWRECKAGE_REW_ASSEMBLED"
+                            event_now_same_cat CX_Wreckage_Stage2
+                        }
+                    }
+                }
+
+                bad {
+                    reward {
+                        common {
+                            prompt "EVENT_CXWRECKAGE_REW_NOTHING"
+                        }
+                        rare {
+                            prompt "EVENT_CXWRECKAGE_REW_SHOCK"
+                            self_status_next_fight {
+                                Stun 1
+                            }
+                        }
+                    }
+                }
+            }
+
+            leave {
+                label "EVENT_LEAVE_ANSW"
+                stat none
+                animation choice_misc
+
+                good {
+                    prompt "EVENT_CXWRECKAGE_REW_LEAVE"
+                }
+            }
+        }
+    }
+}
