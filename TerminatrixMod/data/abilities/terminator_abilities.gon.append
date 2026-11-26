@@ -99,8 +99,8 @@ TX_PlasmaCannon_Fire {
 
     graphics {
         animation terminatrixCannonShoot
-        beam_clip fx_bloatlaser
-        beam_cap fx_bloatlasercap
+        beam_clip greenmegalaser
+        beam_cap greenmegalasercap
     }
 
     target {
