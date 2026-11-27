@@ -12,10 +12,11 @@
 
 ## 如何遭遇
 
-- 正常游戏中：击败C-800和C-1000
+- 新存档：击败希特勒三世
+- 老存档（击败希特勒三世后）：进行任意冒险
 - 任意战斗中（如Mewgenics Debug页面后进入Combat Debug）：控制台输入`spawn Terminatrix`
 - 使用Event Debug：进入`Debug_FightTerminatrix`，点击选项后进入家园战地图
-- 控制台：输入`TriggerProgressionUnlock debug_unlock_terminatrix`可把 C-X 排进家园 Boss 倒计时
+- 控制台：输入`TriggerProgressionUnlock debug_unlock_terminatrix`可直接把 C-X 排进家园 Boss 倒计时
 
 ## 如何成为伙伴
 

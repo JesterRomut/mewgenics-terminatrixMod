@@ -27,5 +27,23 @@ LLM只能提醒用户改这个文件，不准擅自改
 
 友方八百在己方全员合金甲的情况下好像还没那么容易误伤，感觉误伤率不如手雷
 
-加了个通报消息，我的声音好几把难听我要死了（ADK注）
+## 通报消息文案
 
+### 正常播报
+
+intro
+> Good morning folks, and uh, another robotic cat has teleported in and she's equipped with a variety of such mechanical things, so don't forget to fill your coffins with heavy weapons.
+
+repeat
+> Well, the third robotic cat has joined in and is trying to kill both cats and machines. If you are out of hydrogen batteries and strong magnets, uh, good luck then.
+
+### 女音（设定为C-X劫持电台）
+
+> "Good morning, folks, and uh, another robotic cat has teleported in, equipped with a variety of mechanical things. So don't forget to fill your coffins with heavy weapons... [停顿 0.4s，压低/冷笑] ...You're going to need them."
+
+repeat（重复到达）
+
+> "Well, the third robotic cat has joined in and is trying to kill both cats and machines. If you are out of hydrogen batteries and strong magnets... [停顿 0.4s，冷淡] ...uh, good luck then. Not that it matters."
+
+我也录了一版我的声音也难听怎么办啊
+我就不换了，如果觉得还是我的舒服可以直接换
