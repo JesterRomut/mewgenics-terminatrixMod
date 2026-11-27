@@ -9,7 +9,6 @@ CX_Wreckage_Stage1 {
     }
 
     requirements {
-        is_chapter [theend jurassic]
         cat_has_item_equipped C800Collar
         counter_maximum [WorldEventLegacyCounter_CXFound 0]
     }
@@ -20,7 +19,7 @@ CX_Wreckage_Stage1 {
         options {
             assemble {
                 label "EVENT_CXWRECKAGE_ASSEMBLE_ANSW"
-                stat luck
+                stat int
 
                 good {
                     reward {
@@ -32,7 +31,7 @@ CX_Wreckage_Stage1 {
                             prompt "EVENT_CXWRECKAGE_REW_ASSEMBLED"
                             event_now_same_cat CX_Wreckage_Stage2
                             permanent_stats {
-                                luck 2
+                                int 2
                             }
                         }
                     }

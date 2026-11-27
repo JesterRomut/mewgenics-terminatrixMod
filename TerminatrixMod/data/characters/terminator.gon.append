@@ -563,6 +563,10 @@ Terminatrix {
 Terminator1Familiar {
     variant_of Terminator1
 
+    graphics {
+        tooltip "ENEMY_TERMINATOR1FRIENDLY_DESC"
+    }
+
     properties {
         faction allies
         inherit_faction true
@@ -572,6 +576,10 @@ Terminator1Familiar {
 
 TerminatrixFamiliar {
     variant_of Terminatrix
+
+    graphics {
+        tooltip "ENEMY_TERMINATRIXFRIENDLY_DESC"
+    }
 
     properties {
         faction allies
