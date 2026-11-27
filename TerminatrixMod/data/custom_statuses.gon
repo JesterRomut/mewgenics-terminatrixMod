@@ -5,7 +5,7 @@ custom_statuses {
         icon 142
         category buff
         slot_overrides {
-            OnReceivedDamage  TX_Cannon_OnDamage
+            OnReceivedDamageReport  TX_Cannon_OnDamage
         }
     }
 

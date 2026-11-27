@@ -16,13 +16,13 @@ typedef void (__fastcall* TriggerAbilityFromPassive_t)(void* passive, void* strB
 static StrCtor_t fnStrCtor = nullptr;
 static TriggerAbilityFromPassive_t fnTriggerAbilityFromPassive = nullptr;
 
-void __fastcall TX_Cannon_OnDamage(void* self, void* damage_ctx, char flag) {
-    (void)flag;
-    if (!self || !damage_ctx) return;
+void __fastcall TX_Cannon_OnDamage(void* self, void* report) {
+    if (!self || !report) return;
 
-    /* damage_ctx + 0x90 is incoming damage (int32_t), verified from Brace slot 63 at RVA 0xa0c00 in Mewgenics v1.1.21239. */
-    int32_t damage = *(int32_t*)((char*)damage_ctx + 0x90);
-    if (damage <= 0) return;
+    /* report + 0x14 is health damage taken (int32_t), report + 0x18 is shield damage taken (int32_t), verified from StatusOnTakeHealthOrShieldDamage slot 67 at RVA 0x78760 in Mewgenics v1.1.21239. */
+    int32_t hpDmg = *(int32_t*)((char*)report + 0x14);
+    int32_t shieldDmg = *(int32_t*)((char*)report + 0x18);
+    if (hpDmg <= 0 && shieldDmg <= 0) return;
 
     int32_t* pStacks = (int32_t*)((char*)self + CSF_INSTANCE_COUNTER);
     if (*pStacks <= 0) return;
@@ -74,9 +74,9 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
 
         if (CSFCore_Resolve(&g_csf)) {
             if (g_csf.RegisterBehavior) {
-                g_csf.RegisterBehavior("TX_Cannon_OnDamage", 63, CSF_CHAIN_REPLACE, (void*)TX_Cannon_OnDamage);
+                g_csf.RegisterBehavior("TX_Cannon_OnDamage", 67, CSF_CHAIN_REPLACE, (void*)TX_Cannon_OnDamage);
             }
-            g_csf.RegisterExtension("TX_PlasmaCharged", 63, (void*)TX_Cannon_OnDamage);
+            g_csf.RegisterExtension("TX_PlasmaCharged", 67, (void*)TX_Cannon_OnDamage);
         }
     }
     return TRUE;
