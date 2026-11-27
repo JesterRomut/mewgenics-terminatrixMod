@@ -1,4 +1,5 @@
 
+/* terminatrix_intro没做好，别用 */
 terminatrix {
     level "house_bosses/terminatrix.lvl"
     music terminator
@@ -6,7 +7,7 @@ terminatrix {
     rematch_cooldown [3 7]
     initial_cooldown [0]
     savefile_string "SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX"
-    initial_cutscene_night terminatrix_intro
+    initial_cutscene_night house_boss_returns_tx
     rematch_cutscene_night house_boss_returns_tx
     act 3
     index 4
