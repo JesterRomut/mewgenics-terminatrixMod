@@ -39,3 +39,6 @@ cx_tail_stage.1 = tail terminatrix.parts 3
 cx_tail_stage.2 = tail terminatrix.parts 4
 
 cx_texture = texture terminatrix.parts 1
+
+c800_collar = trinket terminatrix.items 1
+cx_collar = trinket terminatrix.items 2

@@ -2,7 +2,7 @@ C800Collar {
     name "ITEM_C800COLLAR_NAME"
     desc "ITEM_C800COLLAR_DESC"
     kind trinket
-    frame 219
+    frame @c800_collar
     quest_item true
     legacy_quest true
     rarity quest
@@ -21,7 +21,7 @@ CXCollar {
     name "ITEM_CXCOLLAR_NAME"
     desc "ITEM_CXCOLLAR_DESC"
     kind trinket
-    frame 231
+    frame @cx_collar
     quest_item true
     legacy_quest true
     rarity quest
