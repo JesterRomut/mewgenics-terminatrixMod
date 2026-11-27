@@ -4,7 +4,8 @@ CX_Wreckage_Stage2 {
         cat_choice random
         choose_cat_with_item C800Collar
         subject_clip EventSubject
-        subject_frame unknown
+        subject_frame cx_broken
+        subject_frame_inner 2
         event_clip NonWheelEvent
     }
 
@@ -23,6 +24,7 @@ CX_Wreckage_Stage2 {
                 }
 
                 good {
+                    set_frame 3
                     prompt "EVENT_CXWRECKAGE2_REW_ITEM"
                     lose_specific_item C800Collar
                     trigger_adventure_unlock quest_begin_cxcollar

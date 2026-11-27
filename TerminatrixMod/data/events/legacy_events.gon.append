@@ -4,7 +4,8 @@ CX_Wreckage_Stage1 {
         cat_choice random
         choose_cat_with_item C800Collar
         subject_clip EventSubject
-        subject_frame unknown
+        subject_frame cx_broken
+        set_frame 1
         event_clip NonWheelEvent
     }
 
