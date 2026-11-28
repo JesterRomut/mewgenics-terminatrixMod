@@ -55,8 +55,6 @@ EVENT_CXWRECKAGE2_REW_SALVAGE2,{catname} gets a batch of useful parts!,,,,,,,,,,
 SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX,C-X,,,,,,,,,,C-X
 ENEMY_TERMINATOR1FRIENDLY_DESC,"Old. Not obsolete.",,,,,,,,,,老了，但没过时。
 ENEMY_TERMINATRIXFRIENDLY_DESC,"I like these cats.",,,,,,,,,,我喜欢这些猫。
-
-
 EABILITY_TX_PLASMACHG_DESC,Overcharges the plasma cannon for one shot. Each hit taken drains 1 charge; at 0 the cannon melts down.,,,,,,,,,,等离子炮超量充能，储备一发强力炮击。每次受击损失1层充能，归零时炮体熔毁。
 EABILITY_TX_PLASMAFIRE_DESC,Fires a line of plasma. 20 damage and always stuns. Requires Plasma Charged.,,,,,,,,,,沿直线发射等离子炮，20点伤害并必定眩晕。需要等离子炮充能。
 EABILITY_TX_CHARM_DESC,Releases pheromones that charm an adjacent enemy.,,,,,,,,,,释放信息素，魅惑相邻的一名敌人。

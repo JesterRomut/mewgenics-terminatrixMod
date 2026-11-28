@@ -41,7 +41,9 @@ Terminatrix {
         faction enemies
         movement 4
         initiative 999
+        round_start_bonus_turns 1
         dispersed_bonus_turns 2
+        dispersed_bonus_turns_consider_initiative false
         round_end_bonus_turns 1
     }
 
@@ -92,8 +94,11 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 2
+                    round_start_bonus_turns 1
+                    dispersed_bonus_turns 1
+                    dispersed_bonus_turns_consider_initiative false
                     round_end_bonus_turns 1
+                    wait_till_next_round_to_update_turns true
                 }
 
                 passives {
@@ -170,6 +175,12 @@ Terminatrix {
                         ]
                     }
 
+                    round_start_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
+                        ]
+                    }
+
                     dispersed_bonusturn_pattern {
                         do_priority [
                             *TX_PlasmaCannon_Charge
@@ -204,12 +215,15 @@ Terminatrix {
             }
 
             Form_Lucy {
-                attack BasicMagicShortRanged
+                attack None
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
+                    round_start_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    dispersed_bonus_turns_consider_initiative false
                     round_end_bonus_turns 1
+                    wait_till_next_round_to_update_turns true
                 }
 
                 passives {
@@ -237,7 +251,7 @@ Terminatrix {
                         ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTakeHealthOrShieldDamage {
+                    StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -252,14 +266,14 @@ Terminatrix {
                     stun_advances_pattern false
 
                     pattern {
-                        move_then_do_priority [
-                            *MCBlizzard
-                        ]
-                        move_then_do_priority [
-                            *MCFlamethrower
-                        ]
-                        move_then_do_priority [
-                            *MCStorm
+                        move_then_do *MCBlizzard
+                        move_then_do *MCFlamethrower
+                        move_then_do *MCStorm
+                    }
+
+                    round_start_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
                         ]
                     }
 
@@ -275,15 +289,8 @@ Terminatrix {
                         ]
                     }
 
-                    fallback {
-                        do_priority [
-                            attack
-                            move
-                        ]
-                    }
-
                     decision_weights always_cast
-                    move_weights keep_close_distance_always_move
+                    move_weights keep_distance_always_move
                 }
             }
 
@@ -292,8 +299,11 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
+                    round_start_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    dispersed_bonus_turns_consider_initiative false
                     round_end_bonus_turns 1
+                    wait_till_next_round_to_update_turns true
                 }
 
                 passives {
@@ -321,7 +331,7 @@ Terminatrix {
                         ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTakeHealthOrShieldDamage {
+                    StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -346,6 +356,12 @@ Terminatrix {
                             TX_Reanimate
                             TX_Gravecrawl
                             NCGravecrawlFAR
+                        ]
+                    }
+
+                    round_start_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
                         ]
                     }
 
@@ -383,8 +399,11 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
+                    round_start_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    dispersed_bonus_turns_consider_initiative false
                     round_end_bonus_turns 1
+                    wait_till_next_round_to_update_turns true
                 }
 
                 passives {
@@ -412,7 +431,7 @@ Terminatrix {
                         ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTakeHealthOrShieldDamage {
+                    StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -437,6 +456,12 @@ Terminatrix {
                             *MarshmallowZealot
                             CloseConvert
                             attack
+                        ]
+                    }
+
+                    round_start_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
                         ]
                     }
 
@@ -472,8 +497,11 @@ Terminatrix {
 
                 turns {
                     takes_main_turn true
-                    dispersed_bonus_turns 1
+                    round_start_bonus_turns 1
+                    dispersed_bonus_turns 0
+                    dispersed_bonus_turns_consider_initiative false
                     round_end_bonus_turns 1
+                    wait_till_next_round_to_update_turns true
                 }
 
                 passives {
@@ -501,7 +529,7 @@ Terminatrix {
                         ability TX_ShiftToTrueCX
                     }
 
-                    StatusOnTakeHealthOrShieldDamage {
+                    StatusOnTookDamage {
                         RemoveStatusStacks {
                             status Brace
                             stacks 1
@@ -523,6 +551,12 @@ Terminatrix {
                             attack
                             *PsychicChoke_Enemy
                             *PsychicCatBackflip
+                        ]
+                    }
+
+                    round_start_bonusturn_pattern {
+                        do_strict [
+                            *TX_PlasmaCannon_Charge
                         ]
                     }
 

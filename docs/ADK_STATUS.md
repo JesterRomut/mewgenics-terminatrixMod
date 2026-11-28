@@ -139,3 +139,10 @@ C-X 的家园 boss 入口现在**没有自动解锁条件**所以本地先临时
 * **老档补发**：已经完全通关的档，目前暂时用"完成任意一次冒险后再判定一次"（`complete_adventure anywhere`）来补发入口
 * **Steven 列表**：ADK 用 `house_boss_event terminatrix 1` 正式打赢一次后，Steven 列表里仍然没有 C-X。肥鱼和狐狸说 exe 证据显示原版的重召唤列表是 **9 个写死的 boss 槽**（9 个 `POPUP_TRY_RESUMMON_*`，完全没有 `terminatrix`）→ 第 10 个入口**从数据侧加不进去**。当前暂时用自动来袭 / 控制台入口；如果考虑接受DLL hook可以再试试看（不急着做）。
 * **约束（ADK的个人考虑）**：**暂时别用 `act 4` 之类的空 act 来放 C-X**——以后 DLC 可能会用到那些 act，抢占可能会出问题。
+
+### 5.4 开炮音效（合作者最新版激光后丢失）
+
+* **现象**：换用新版超粗黄色激光（`beam_clip terminatrixplasma` / `beam_cap terminatrixplasmacap`，符号在新的 `effects_cx.swf` 里）之后，**开炮的音效没有了**。
+* **猜测**：原版 `greenmegalaser` 那个 clip 的音效事件是绑在 clip 自身动画时间轴上的，换成新 clip 后音效事件没跟过来。
+* **想请 Kernschmelze 定**：是在新 clip 的动画时间轴里补一个音效事件，还是希望数据侧另配（如果引擎支持在技能里单独指定音效的话）。
+
