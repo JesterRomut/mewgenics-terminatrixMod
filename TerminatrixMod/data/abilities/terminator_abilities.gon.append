@@ -167,6 +167,45 @@ TX_PheromoneCharm {
     }
 }
 
+TX_CharmReaction {
+    variant_of BasicMelee
+    class PlaceholderMeleeAttackAbility
+
+    meta {
+        name "EABILITY_TX_CHARM_NAME"
+    }
+
+    graphics {
+        animation lickAttack
+        particle none
+    }
+
+    target {
+        knockback_mode tile_to_character
+
+        aoe_considers_character_size false
+        target_mode tile
+        restrictions must_have_character
+        range_mode standard
+        aoe_mode standard
+        min_range 1
+        max_range 1
+        min_aoe 0
+        max_aoe 0
+    }
+
+    damage_instance {
+        damage 0
+        type spell
+        cant_miss false
+
+        effects {
+            RemoveStatus Charmed
+            Charmed 1
+        }
+    }
+}
+
 TX_CircularSaw {
     template melee_attack
 

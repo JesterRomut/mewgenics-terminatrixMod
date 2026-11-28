@@ -80,6 +80,8 @@ Terminatrix {
             MarshmallowZealot
             PsychicChoke_Enemy
             PsychicCatBackflip
+            MoveOne
+            TX_CharmReaction
         ]
     }
 
@@ -87,6 +89,11 @@ Terminatrix {
         Robot 1
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
+
+        TerminatorChase {
+            move MoveOne
+            ability TX_CharmReaction
+        }
 
         FormChanger {
             Default {
