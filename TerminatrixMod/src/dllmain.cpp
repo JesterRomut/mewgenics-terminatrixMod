@@ -3,7 +3,6 @@
 #include "mewjector.h"
 #include "csf_core_api.h"
 #include "mcpf_transform_patch.h"
-#include "turnkind_probe.h"
 
 #define MOD_NAME "Terminatrix"
 
@@ -70,7 +69,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
-        InitTurnKindProbe(gameBase, &mj, hModule);
 
         if (CSFCore_Resolve(&g_csf)) {
             if (g_csf.RegisterBehavior) {
