@@ -166,6 +166,8 @@ TX_PheromoneCharm {
 
         effects {
             Charmed 1
+            StrengthUp -1
+            DexterityUp -1
         }
         ai_base_score 9000
     }
@@ -213,6 +215,8 @@ TX_CharmReaction {
         effects {
             RemoveStatus Charmed
             Charmed 1
+            StrengthUp -1
+            DexterityUp -1
         }
     }
 }
