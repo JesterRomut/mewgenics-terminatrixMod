@@ -1,0 +1,61 @@
+name: Build & Release Mod
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure & Build Terminatrix.dll
+        run: |
+          cmake -S TerminatrixMod -B build-ci -A x64
+          cmake --build build-ci --config Release
+
+      - name: Stage clean mod folder
+        shell: pwsh
+        run: |
+          $stageRoot = "release-stage"
+          $stageMod = "$stageRoot/TerminatrixMod"
+          Remove-Item $stageRoot -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $stageRoot | Out-Null
+
+          Copy-Item -Path "TerminatrixMod" -Destination $stageMod -Recurse -Force
+
+          $excludeItems = @(
+            "build",
+            "src",
+            "include",
+            "CMakeLists.txt",
+            "*.pdb",
+            "*.exp",
+            "*.lib"
+          )
+          foreach ($item in $excludeItems) {
+            Get-ChildItem -Path $stageMod -Filter $item -Force -ErrorAction SilentlyContinue |
+              Remove-Item -Recurse -Force
+          }
+
+          $tag = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "dev" }
+          if ($env:GITHUB_REF -like "refs/tags/*") {
+            $version = $tag -replace '^v', ''
+            $descPath = "$stageMod/description.json"
+            $desc = Get-Content $descPath -Raw | ConvertFrom-Json
+            $desc.version = $version
+            $desc | ConvertTo-Json -Depth 10 | Set-Content $descPath -Encoding utf8
+          }
+          Compress-Archive -Path $stageMod -DestinationPath "TerminatrixMod-$tag.zip" -Force
+
+      - name: Upload to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: TerminatrixMod-*.zip

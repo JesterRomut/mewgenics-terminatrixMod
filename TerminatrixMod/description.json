@@ -2,6 +2,6 @@
   "title": "C-X Terminatrix Mod",
   "description": "Adds C-X as a new house boss and summonable ally.",
   "author": "Kernschmelze & ADK",
-  "version": "1.0.0",
+  "version": "dev",
   "requirements": ["MewCatPartFramework>=1.0.0"]
 }
