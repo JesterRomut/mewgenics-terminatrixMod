@@ -66,6 +66,10 @@ TX_PlasmaCannon_Charge {
         animation equipWeapon
     }
 
+    sounds {
+        ontrigger SE_TX_PlasmaCannon_Charge
+    }
+
     damage_instance {
         damage 0
         effects {

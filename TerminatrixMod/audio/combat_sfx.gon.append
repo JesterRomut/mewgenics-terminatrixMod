@@ -11,4 +11,8 @@ SoundEffectGroups {
         delay .2
         extra_events SE_TX_PlasmaBeam_Prep
     }
+
+    SE_TX_PlasmaCannon_Charge {
+        files BigUFO_megaLaserCharge.wav
+    }
 }
