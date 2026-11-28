@@ -17,7 +17,7 @@ Quest_Volcano {
 
                 good {
                     prompt "QEVENT_VOLCANO_CX_REW"
-                    event_now_same_cat CX_Wreckage_Stage1
+                    event_now_same_cat Quest_CXJurassic_Stage1
                 }
             }
         }
@@ -43,7 +43,7 @@ Quest_Orb {
 
                 good {
                     prompt "QEVENT_GLOWINGORB_CX_REW"
-                    event_now_same_cat CX_Wreckage_Stage1
+                    event_now_same_cat Quest_CXTheEnd_Stage1
                 }
             }
         }

@@ -34,8 +34,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 ## How to be friend
 
 - Defeating C-X rewards a quest item that lets a friendly C-800 join your party
-- Equip the quest item and bring it on an adventure to find C-X at the Glowing Orb in The End or the Volcano in Jurassic
-- Pass the Intelligence check to get a friendly C-X
+- Equip the quest item and find friendly C-X at the Glowing Orb in The End or the Volcano in Jurassic
 
 ## Known Issues
 

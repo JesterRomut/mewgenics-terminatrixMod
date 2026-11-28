@@ -32,34 +32,46 @@ Take it to the distant past or future.
 
 将它带去遥远的过去或未来。
 
-……当然，你可以不带上它。"
+……当然，你可以把它丢在家里。"
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
 ITEM_CXCOLLAR_DESC,"A reprogrammed C-X arrives to fight alongside you.
 
 ...Of course, you don't have to bring it.",,,,,,,,,,"被重编程的C-X会协助战斗。
 
-……当然，你可以不带上它。"
+……当然，你可以把它丢在家里。"
 EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
-EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a C-X lying torn apart on the ground.
-
-It seems to have traveled to the wrong time.",,,,,,,,,,"C-800带着{catname}找到了躺在地上四分五裂的C-X。"
+EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a C-X lying torn apart on the ground.",,,,,,,,,,"C-800带着{catname}找到了躺在地上残破的C-X。"
 EVENT_CXWRECKAGE_ASSEMBLE_ANSW,Use Nanomachine Injector,,,,,,,,,,使用纳米机械注射器
-EVENT_CXWRECKAGE_REW_ASSEMBLED,{catname} manages to snap the endoskeleton back together!,,,,,,,,,,{catname}成功把C-X重新拼装在了一起！
-EVENT_CXWRECKAGE_REW_NOTHING,{catname} uses the Nanomachine Injector but accidentally attaches C-X's head to its tail.,,,,,,,,,,{catname}使用了纳米机械注射器，但不幸把C-X的头接到了它的尾巴上。
-EVENT_CXWRECKAGE_REW_SHOCK,C-X's plasma cannon suddenly shorts out and zaps {catname} unconscious!,,,,,,,,,,C-X的等离子炮突然漏电，把{catname}电晕了过去！
+EVENT_CXWRECKAGE_REW_ASSEMBLED,{catname} manages to snap the endoskeleton back together!,,,,,,,,,,{catname}成功重编程了C-X！
 EVENT_CXWRECKAGE2_NAME,Reassembled C-X,,,,,,,,,,拼装好的C-X
 EVENT_CXWRECKAGE2_QUES,"{catname} reassembled C-X with the help of the Nanomachine Injector,
-but it just lies there, clearly unwilling to follow {catname}.",,,,,,,,,,"{catname}在纳米机械注射器的帮助下拼装好了C-X，
-但它躺在地上，明显不跟着{catname}走。"
+but it just lies there, clearly unwilling to follow {catname}.",,,,,,,,,,"拼装好的C-X没有爬起来。
+
+看起来还缺一个能源。
+"
 EVENT_CXWRECKAGE2_ITEM_ANSW,Have C-800 donate its power,,,,,,,,,,让C-800奉献能源
-EVENT_CXWRECKAGE2_REW_ITEM,"C-800 shoves its power cell straight into C-X's mouth. C-X's eyes go wide.
+EVENT_CXWRECKAGE2_JURASSIC_REW_ITEM,"C-800 shoves its power cell straight into C-X's mouth. C-X's eyes go wide.
 
-C-X immediately reboots and becomes your ally!",,,,,,,,,,"C-800将能源用力塞进C-X的嘴里。C-X瞪大了眼睛。
+C-X immediately reboots and becomes your ally!
 
-C-X立刻重新启动并成为了你的同伴！"
-EVENT_CXWRECKAGE2_SALVAGE_ANSW,Dismantle it,,,,,,,,,,拆掉
-EVENT_CXWRECKAGE2_REW_SALVAGE1,{catname} gets a useful part.,,,,,,,,,,{catname}得到了一件有用的零件。
-EVENT_CXWRECKAGE2_REW_SALVAGE2,{catname} gets a batch of useful parts!,,,,,,,,,,{catname}得到了一批有用的零件！
+C-800 falls into the volcano. It'll be back.",,,,,,,,,,"C-800将能源用力塞进C-X的嘴里。C-X瞪大了眼睛。
+
+C-X立刻重新启动并成为了你的同伴！
+
+C-800落入了火山。它还会回来的。"
+EVENT_CXWRECKAGE2_THEEND_REW_ITEM,"C-800 shoves its power cell straight into C-X's mouth. C-X's eyes go wide.
+
+C-X immediately reboots and becomes your ally!
+
+C-800 falls into the glowing orb. It'll be back.",,,,,,,,,,"C-800将能源用力塞进C-X的嘴里。C-X瞪大了眼睛。
+
+C-X立刻重新启动并成为了你的同伴！
+
+C-800落入了光球。它还会回来的。"
+QEVENT_VOLCANO_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
+QEVENT_VOLCANO_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
+QEVENT_GLOWINGORB_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
+QEVENT_GLOWINGORB_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
 SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX,C-X,,,,,,,,,,C-X
 ENEMY_TERMINATOR1FRIENDLY_DESC,"Old. Not obsolete.",,,,,,,,,,老了，但没过时。
 ENEMY_TERMINATRIXFRIENDLY_DESC,"I like these cats.",,,,,,,,,,我喜欢这些猫。
@@ -72,7 +84,3 @@ EABILITY_TX_SHIFTLUCY_DESC,Reconfigures into the Lucy chassis.,,,,,,,,,,重构�
 EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重构为莫拉娜形态。
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。
 EABILITY_TX_SHIFTALICE_DESC,Reconfigures into the Alice chassis.,,,,,,,,,,重构为爱丽丝形态。
-QEVENT_VOLCANO_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
-QEVENT_VOLCANO_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
-QEVENT_GLOWINGORB_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
-QEVENT_GLOWINGORB_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
