@@ -28,9 +28,13 @@ ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
 
 Take it to Adventure!",,,,,,,,,,"被重编程的C-800会协助战斗。
 
-将它带去遥远的过去或未来。"
+将它带去遥远的过去或未来。
+
+……当然，你可以不带上它。"
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
-ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,被重编程的C-X会协助战斗。
+ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,"被重编程的C-X会协助战斗。
+
+……当然，你可以不带上它。"
 EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
 EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a C-X lying torn apart on the ground.
 
