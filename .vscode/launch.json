@@ -1,20 +1,20 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Build & Launch Mewtator",
-            "type": "cppvsdbg",
-            "request": "launch",
-            "program": "D:\\Games\\Mewgenics\\Mewtator\\Mewtator.exe",
-            "cwd": "D:\\Games\\Mewgenics\\Mewtator",
-            "preLaunchTask": "Build Terminatrix.dll"
-        },
-        {
-            "name": "Attach to Mewgenics.exe",
-            "type": "cppvsdbg",
-            "request": "attach",
-            "processId": "${command:pickProcess}",
-            "preLaunchTask": "Build Terminatrix.dll"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Build & Launch Mewtator",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/../../Mewtator/Mewtator.exe",
+      "cwd": "${workspaceFolder}/../../Mewtator",
+      "preLaunchTask": "Build Terminatrix.dll"
+    },
+    {
+      "name": "Attach to Mewgenics.exe",
+      "type": "cppvsdbg",
+      "request": "attach",
+      "processId": "${command:pickProcess}",
+      "preLaunchTask": "Build Terminatrix.dll"
+    }
+  ]
 }

@@ -335,7 +335,6 @@ TX_ShiftToMorana {
         effects {
             Cleanse 0
             PurgeAll 1
-            TX_FormDone_Lucy 1
             FormChange Form_Morana
             Brace 25
             TX_FormDone_Morana 1
@@ -370,8 +369,6 @@ TX_ShiftToMarshmallow {
         effects {
             Cleanse 0
             PurgeAll 1
-            TX_FormDone_Lucy 1
-            TX_FormDone_Morana 1
             FormChange Form_Marshmallow
             Brace 25
             TX_FormDone_Marshmallow 1
@@ -406,9 +403,6 @@ TX_ShiftToAlice {
         effects {
             Cleanse 0
             PurgeAll 1
-            TX_FormDone_Lucy 1
-            TX_FormDone_Morana 1
-            TX_FormDone_Marshmallow 1
             FormChange Form_Alice
             Brace 25
             TX_FormDone_Alice 1

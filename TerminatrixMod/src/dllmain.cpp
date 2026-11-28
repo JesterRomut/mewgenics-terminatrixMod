@@ -45,7 +45,7 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* report) {
     /* report + 0x14 is health damage taken (int32_t), report + 0x18 is shield damage taken (int32_t), verified from StatusOnTakeHealthOrShieldDamage slot 67 at RVA 0x78760 in Mewgenics v1.1.21239. */
     int32_t hpDmg = *(int32_t*)((char*)report + 0x14);
     int32_t shieldDmg = *(int32_t*)((char*)report + 0x18);
-    if (hpDmg <= 0 && shieldDmg <= 0) return;
+    if (hpDmg <= 1 && shieldDmg <= 1) return;
 
     int32_t* pStacks = (int32_t*)((char*)self + CSF_INSTANCE_COUNTER);
     if (*pStacks <= 0) return;
