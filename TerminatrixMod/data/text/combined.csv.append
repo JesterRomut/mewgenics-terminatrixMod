@@ -28,7 +28,7 @@ ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
 
 Take it to the distant past or future.
 
-...Of course, you don't have to bring it.",,,,,,,,,,"被重编程的C-800会协助战斗。
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-800会协助战斗。
 
 将它带去遥远的过去或未来。
 
@@ -36,16 +36,17 @@ Take it to the distant past or future.
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
 ITEM_CXCOLLAR_DESC,"A reprogrammed C-X arrives to fight alongside you.
 
-...Of course, you don't have to bring it.",,,,,,,,,,"被重编程的C-X会协助战斗。
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-X会协助战斗。
 
 ……当然，你可以把它丢在家里。"
 EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
-EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a C-X lying torn apart on the ground.",,,,,,,,,,"C-800带着{catname}找到了躺在地上残破的C-X。"
+EVENT_CXWRECKAGE_QUES,"Following the C-800, {catname} finds a broken C-X lying on the ground.",,,,,,,,,,"C-800带着{catname}找到了躺在地上残破的C-X。"
 EVENT_CXWRECKAGE_ASSEMBLE_ANSW,Use Nanomachine Injector,,,,,,,,,,使用纳米机械注射器
-EVENT_CXWRECKAGE_REW_ASSEMBLED,{catname} manages to snap the endoskeleton back together!,,,,,,,,,,{catname}成功重编程了C-X！
+EVENT_CXWRECKAGE_REW_ASSEMBLED,{catname} successfully reprogrammed C-X!,,,,,,,,,,{catname}成功重编程了C-X！
 EVENT_CXWRECKAGE2_NAME,Reassembled C-X,,,,,,,,,,拼装好的C-X
-EVENT_CXWRECKAGE2_QUES,"{catname} reassembled C-X with the help of the Nanomachine Injector,
-but it just lies there, clearly unwilling to follow {catname}.",,,,,,,,,,"拼装好的C-X没有爬起来。
+EVENT_CXWRECKAGE2_QUES,"The reassembled C-X doesn't get up.
+
+It looks like it's still missing a power source.",,,,,,,,,,"拼装好的C-X没有爬起来。
 
 看起来还缺一个能源。
 "
