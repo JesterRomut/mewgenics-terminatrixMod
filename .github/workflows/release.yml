@@ -54,8 +54,76 @@ jobs:
           }
           Compress-Archive -Path $stageMod -DestinationPath "TerminatrixMod-$tag.zip" -Force
 
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag -replace '^v', ''
+          $changelogPath = "CHANGELOG.md"
+          $outPath = "release-notes.md"
+
+          $noticeLines = @()
+          $sectionLines = @()
+          $hasSection = $false
+
+          if (Test-Path $changelogPath) {
+            $lines = Get-Content $changelogPath -Encoding utf8
+            $inNotice = $false
+            $inSection = $false
+            $pastFirstH2 = $false
+            $pattern = "^##\s+\[?v?$([regex]::Escape($version))(?:\s|\]|$)"
+
+            foreach ($line in $lines) {
+              if (-not $pastFirstH2) {
+                if ($line -match '^##\s+') {
+                  $pastFirstH2 = $true
+                  $inNotice = $false
+                } elseif ($line -match '^#\s+') {
+                  $inNotice = $true
+                  continue
+                } elseif ($inNotice) {
+                  $noticeLines += $line
+                }
+              }
+
+              if ($pastFirstH2) {
+                if ($line -match '^##\s+') {
+                  if ($inSection) {
+                    break
+                  }
+                  if ($line -match $pattern) {
+                    $inSection = $true
+                    $hasSection = $true
+                    $sectionLines += $line
+                  }
+                } elseif ($inSection) {
+                  $sectionLines += $line
+                }
+              }
+            }
+          }
+
+          $noticeText = ($noticeLines -join "`n").Trim()
+          $sectionText = ($sectionLines -join "`n").Trim()
+
+          $parts = @()
+          if ($noticeText) { $parts += $noticeText }
+          if ($sectionText) { $parts += $sectionText }
+
+          if ($parts.Count -gt 0) {
+            ($parts -join "`n`n") | Set-Content $outPath -Encoding utf8
+            "has_body=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "has_body=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+          "has_section=$($hasSection.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
       - name: Upload to GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: TerminatrixMod-*.zip
+          body_path: ${{ steps.notes.outputs.has_body == 'true' && 'release-notes.md' || '' }}
+          generate_release_notes: ${{ steps.notes.outputs.has_section != 'true' }}
