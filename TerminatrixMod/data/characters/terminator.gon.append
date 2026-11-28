@@ -183,6 +183,10 @@ Terminatrix {
 
                     round_start_bonusturn_pattern {
                         do_strict [
+                            *TX_ShapeshiftToLucy
+                            *TX_ShiftToMorana
+                            *TX_ShiftToMarshmallow
+                            *TX_ShiftToAlice
                             *TX_PlasmaCannon_Charge
                         ]
                     }
