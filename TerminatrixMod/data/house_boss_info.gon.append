@@ -3,8 +3,8 @@
 terminatrix {
     level "house_bosses/terminatrix.lvl"
     music terminator
-    lead_time 7
-    rematch_cooldown [3 7]
+    lead_time 3
+    rematch_cooldown [1 2]
     initial_cooldown [0]
     savefile_string "SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX"
     initial_cutscene_night house_boss_returns_tx

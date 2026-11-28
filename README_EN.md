@@ -19,7 +19,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 1. Requires **Mewtator** and **Mewjector**
 2. Required dependency: **[MewCatPartFrameWork](https://www.nexusmods.com/mewgenics/mods/489)** ([GitHub](https://github.com/Pseudonym-Tim/mew-cat-part-framework))
-3. Copy the `TerminatrixMod` folder/zip into your `mods` directory
+3. Copy the `TerminatrixMod` folder into your `mods` directory
 
 **As a content mod, it is strongly recommended to back up your save files before installing!!**
 

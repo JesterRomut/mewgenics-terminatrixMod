@@ -4,7 +4,7 @@ LLM只能提醒用户改这个文件，不准擅自改
 
 更新日期：自己查commit history
 
-开发时可在mod目录创建`Terminatrix/`目录的Link，方便反映修改和提交Git
+开发时可在mod目录创建`TerminatrixMod/`目录的Link，方便反映修改和提交Git
 
 ## TODO
 

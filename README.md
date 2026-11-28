@@ -21,7 +21,7 @@ C-X是一只拥有液态金属外皮和合金内骨骼的新型机器猫。在�
 
 1. 需要Mewtator、Mewjector
 2. 前置Mod：[MewCatPartFrameWork](https://www.nexusmods.com/mewgenics/mods/489) [GitHub仓库](https://github.com/Pseudonym-Tim/mew-cat-part-framework)
-3. 将`TerminatrixMod`文件夹/压缩包复制进mod文件夹
+3. 将`TerminatrixMod`文件夹复制进mod文件夹
 
 **作为内容Mod，安装前强烈建议备份存档！！**
 
