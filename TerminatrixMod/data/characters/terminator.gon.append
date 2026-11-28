@@ -182,12 +182,11 @@ Terminatrix {
                     }
 
                     round_start_bonusturn_pattern {
-                        do_strict [
+                        do_random [
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            *TX_PlasmaCannon_Charge
                         ]
                     }
 
@@ -297,6 +296,10 @@ Terminatrix {
                         do_strict [
                             *TX_PlasmaCannon_Fire
                         ]
+                    }
+                    
+                    fallback {
+                        move_then_do_random [MCBlizzard MCFlamethrower MCStorm]
                     }
 
                     decision_weights always_cast

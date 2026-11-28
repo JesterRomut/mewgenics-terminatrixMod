@@ -4,6 +4,7 @@ custom_statuses {
         display "Plasma Charged"
         icon 142
         category buff
+        even_if_stunned true
         slot_overrides {
             OnReceivedDamageReport  TX_Cannon_OnDamage
         }
