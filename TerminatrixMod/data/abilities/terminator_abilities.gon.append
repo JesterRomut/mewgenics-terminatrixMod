@@ -212,11 +212,6 @@ TX_Flamethrower {
         desc "EABILITY_TX_FLAME_DESC"
     }
 
-    bonus_passives {
-        AbilityEnabledIfHasStatus TX_CannonBroken
-        AbilityEnabledOncePerRound 1
-    }
-
     graphics {
         animation terminatrixCannonShoot
         particle FireBlastMedium
@@ -226,7 +221,6 @@ TX_Flamethrower {
     cost {
         infcantrip false
         cantrip false
-        act_points 1
     }
 
     target {

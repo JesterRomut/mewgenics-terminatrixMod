@@ -169,31 +169,26 @@ Terminatrix {
                     fallback_advances_pattern true
 
                     virtual_abilities {
-                        MoveOneForCannon {
-                            ability MoveOne
-                            move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_far_distance
-                        }
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_distance
+                            move_weights keep_far_distance
                         }
-                        MoveForFlamethrower{
+                        MoveClosePreferCannon {
                             ability move
                             move_for_ability TX_Flamethrower
-                            move_weights keep_distance
+                            move_weights keep_close_distance_always_move
                         }
                     }
 
                     pattern {
-                        do_priority [
+                        do_all [
+                            move
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            MoveForFlamethrower
-                            *TX_Flamethrower
+                            *TX_PlasmaCannon_Charge
                             attack
                         ]
                     }
@@ -208,33 +203,32 @@ Terminatrix {
                     }
 
                     dispersed_bonusturn_pattern {
-                        do_priority [
+                        do_all [
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            MoveFarForCannon
                             *TX_PlasmaCannon_Charge
                         ]
                     }
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            MoveOneForCannon
                             *TX_PlasmaCannon_Fire
                         ]
                     }
 
                     fallback {
-                        do_priority [
-                            MoveForFlamethrower
+                        move_then_do_all [
+                            MoveFarForCannon
+                            MoveClosePreferCannon
                             *TX_Flamethrower
                             attack
                         ]
                     }
 
                     decision_weights terminator
-                    move_weights keep_close_distance_always_move
+                    move_weights stay_close
                 }
             }
 
@@ -292,7 +286,12 @@ Terminatrix {
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_distance
+                            move_weights keep_far_distance
+                        }
+                        MoveCloseForCannon {
+                            ability TX_MoveForCannon
+                            move_for_ability TX_PlasmaCannon_Fire
+                            move_weights keep_close_distance_always_move
                         }
                     }
 
@@ -310,8 +309,9 @@ Terminatrix {
                     }
 
                     dispersed_bonusturn_pattern {
-                        do_priority [
+                        do_strict [
                             *TX_PlasmaCannon_Charge
+                            MoveCloseForCannon
                         ]
                     }
 
@@ -383,12 +383,17 @@ Terminatrix {
                         NCGravecrawlFAR {
                             ability TX_Gravecrawl
                             move_for_ability TX_PlasmaCannon_Fire
-                            move_weights stay_far
+                            move_weights keep_far_distance
                         }
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_distance
+                            move_weights keep_far_distance
+                        }
+                        MoveCloseForCannon {
+                            ability TX_MoveForCannon
+                            move_for_ability TX_PlasmaCannon_Fire
+                            move_weights keep_close_distance_always_move
                         }
                     }
 
@@ -408,8 +413,9 @@ Terminatrix {
                     }
 
                     dispersed_bonusturn_pattern {
-                        do_priority [
+                        do_all [
                             *TX_PlasmaCannon_Charge
+                            MoveCloseForCannon
                             *TX_Reanimate
                             *TX_Gravecrawl
                             NCGravecrawlFAR
@@ -425,7 +431,7 @@ Terminatrix {
                     }
 
                     fallback {
-                        do_priority [
+                        do_all [
                             attack
                             move
                         ]
@@ -493,7 +499,12 @@ Terminatrix {
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_distance
+                            move_weights keep_far_distance
+                        }
+                        MoveCloseForCannon {
+                            ability TX_MoveForCannon
+                            move_for_ability TX_PlasmaCannon_Fire
+                            move_weights keep_close_distance_always_move
                         }
                     }
 
@@ -513,11 +524,13 @@ Terminatrix {
                     }
 
                     dispersed_bonusturn_pattern {
-                        do_priority [
+                        do_all [
                             *TX_PlasmaCannon_Charge
+                            MoveCloseForCannon
                             *MarshmallowZealot
                             CloseConvert
                             attack
+                            move
                         ]
                     }
 
@@ -593,12 +606,13 @@ Terminatrix {
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_distance
                         }
+                        MoveCloseForCannon {
+                            ability TX_MoveForCannon
+                            move_for_ability TX_PlasmaCannon_Fire
+                            move_weights keep_close_distance_always_move
+                        }
                     }
                     pattern {
-                        do_all [
-                            attack
-                            *PsychicChoke_Enemy
-                        ]
                         do_all [
                             attack
                             *PsychicChoke_Enemy
@@ -607,15 +621,16 @@ Terminatrix {
                     }
 
                     round_start_bonusturn_pattern {
-                        do_priority [
+                        do_strict [
                             MoveFarForCannon
                             *TX_PlasmaCannon_Charge
                         ]
                     }
 
                     dispersed_bonusturn_pattern {
-                        do_priority [
+                        do_strict [
                             *TX_PlasmaCannon_Charge
+                            MoveCloseForCannon
                         ]
                     }
 
