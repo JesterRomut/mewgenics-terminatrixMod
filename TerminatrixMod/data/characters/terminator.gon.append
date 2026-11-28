@@ -40,7 +40,6 @@ Terminatrix {
         base_mana_regen 999
         faction enemies
         movement 4
-        initiative 999
         round_start_bonus_turns 1
         dispersed_bonus_turns 2
         dispersed_bonus_turns_consider_initiative false
