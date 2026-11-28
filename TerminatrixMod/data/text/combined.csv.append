@@ -28,7 +28,7 @@ ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
 
 Take it to Adventure!",,,,,,,,,,"被重编程的C-800会协助战斗。
 
-将它带去冒险！"
+将它带去遥远的过去或未来。"
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
 ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,被重编程的C-X会协助战斗。
 EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
@@ -64,3 +64,7 @@ EABILITY_TX_SHIFTLUCY_DESC,Reconfigures into the Lucy chassis.,,,,,,,,,,重构�
 EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重构为莫拉娜形态。
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。
 EABILITY_TX_SHIFTALICE_DESC,Reconfigures into the Alice chassis.,,,,,,,,,,重构为爱丽丝形态。
+QEVENT_VOLCANO_CX_ANSW,Scan with Nanomachine Injector,,,,,,,,,,搜寻附近的区域
+QEVENT_VOLCANO_CX_REW,{catname}'s Nanomachine Injector picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
+QEVENT_GLOWINGORB_CX_ANSW,Scan with Nanomachine Injector,,,,,,,,,,搜寻附近的区域
+QEVENT_GLOWINGORB_CX_REW,{catname}'s Nanomachine Injector resonates with the orb and locates a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……

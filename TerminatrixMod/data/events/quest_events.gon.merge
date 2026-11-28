@@ -1,0 +1,51 @@
+Quest_Volcano {
+    intro {
+        choose_cat_with_item [ReceiverAntenna C800Collar]
+    }
+
+    main {
+        options {
+            cx_wreckage {
+                label "QEVENT_VOLCANO_CX_ANSW"
+                stat quest
+                animation choice_misc
+
+                requirements {
+                    cat_has_item_equipped C800Collar
+                    counter_maximum [WorldEventLegacyCounter_CXFound 0]
+                }
+
+                good {
+                    prompt "QEVENT_VOLCANO_CX_REW"
+                    event_now_same_cat CX_Wreckage_Stage1
+                }
+            }
+        }
+    }
+}
+
+Quest_Orb {
+    intro {
+        choose_cat_with_item [TransmitterAntenna C800Collar]
+    }
+
+    main {
+        options {
+            cx_wreckage {
+                label "QEVENT_GLOWINGORB_CX_ANSW"
+                stat quest
+                animation choice_misc
+
+                requirements {
+                    cat_has_item_equipped C800Collar
+                    counter_maximum [WorldEventLegacyCounter_CXFound 0]
+                }
+
+                good {
+                    prompt "QEVENT_GLOWINGORB_CX_REW"
+                    event_now_same_cat CX_Wreckage_Stage1
+                }
+            }
+        }
+    }
+}
