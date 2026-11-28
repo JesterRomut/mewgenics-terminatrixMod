@@ -26,13 +26,17 @@ QUEST_BEGIN_CXCOLLAR,You found "Nanomachine Injector X"!,,,,,,,,,,你获得了�
 ITEM_C800COLLAR_NAME,Nanomachine Injector,,,,,,,,,,纳米机械注射器
 ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
 
-Take it to Adventure!",,,,,,,,,,"被重编程的C-800会协助战斗。
+Take it to the distant past or future.
+
+...Of course, you don't have to bring it.",,,,,,,,,,"被重编程的C-800会协助战斗。
 
 将它带去遥远的过去或未来。
 
 ……当然，你可以不带上它。"
 ITEM_CXCOLLAR_NAME,Nanomachine Injector X,,,,,,,,,,纳米机械注射器X
-ITEM_CXCOLLAR_DESC,A reprogrammed C-X arrives to fight alongside you.,,,,,,,,,,"被重编程的C-X会协助战斗。
+ITEM_CXCOLLAR_DESC,"A reprogrammed C-X arrives to fight alongside you.
+
+...Of course, you don't have to bring it.",,,,,,,,,,"被重编程的C-X会协助战斗。
 
 ……当然，你可以不带上它。"
 EVENT_CXWRECKAGE_NAME,C-X Remains,,,,,,,,,,C-X尸块
@@ -68,7 +72,7 @@ EABILITY_TX_SHIFTLUCY_DESC,Reconfigures into the Lucy chassis.,,,,,,,,,,重构�
 EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重构为莫拉娜形态。
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。
 EABILITY_TX_SHIFTALICE_DESC,Reconfigures into the Alice chassis.,,,,,,,,,,重构为爱丽丝形态。
-QEVENT_VOLCANO_CX_ANSW,Scan with Nanomachine Injector,,,,,,,,,,搜寻附近的区域
-QEVENT_VOLCANO_CX_REW,{catname}'s Nanomachine Injector picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
-QEVENT_GLOWINGORB_CX_ANSW,Scan with Nanomachine Injector,,,,,,,,,,搜寻附近的区域
-QEVENT_GLOWINGORB_CX_REW,{catname}'s Nanomachine Injector resonates with the orb and locates a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
+QEVENT_VOLCANO_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
+QEVENT_VOLCANO_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
+QEVENT_GLOWINGORB_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
+QEVENT_GLOWINGORB_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
