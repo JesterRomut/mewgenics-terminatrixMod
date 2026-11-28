@@ -73,7 +73,7 @@ TX_PlasmaCannon_Charge {
     damage_instance {
         damage 0
         effects {
-            TX_PlasmaCharged 10
+            TX_PlasmaCharged 12
         }
         ai_base_score 12000
     }
@@ -117,57 +117,15 @@ TX_PlasmaCannon_Fire {
     }
 
     damage_instance {
-        damage 20
+        damage 30
 
         effects {
             Stun 1
-        }
-        ai_base_score 9500
-    }
-}
-
-TX_PheromoneCharm {
-    template spell
-
-    meta {
-        name "EABILITY_TX_CHARM_NAME"
-        desc "EABILITY_TX_CHARM_DESC"
-    }
-
-    cost {
-        mana 0
-        once_per_round true
-    }
-
-    bonus_passives {
-        AbilityEnabledOncePerRound 1
-    }
-
-    graphics {
-        animation scorpionSting
-        particle TerminatrixCharmedGas
-    }
-
-    sounds {
-        ontrigger SE_TX_Pheromone_Charm
-    }
-
-    target {
-        min_range 1
-        max_range 1
-        max_aoe 0
-    }
-
-    damage_instance {
-        damage 0
-        type spell
-        cant_miss true
-        custom_additional_ai_weight one_charmed_enemy_at_a_time
-
-        effects {
-            Charmed 1
-            StrengthUp -1
-            DexterityUp -1
+            PartialPurge 1
+            PartialPurge 1
+            PartialPurge 1
+            PartialPurge 1
+            PartialPurge 1
         }
         ai_base_score 9000
     }
@@ -222,7 +180,7 @@ TX_CharmReaction {
 }
 
 TX_CircularSaw {
-    template melee_attack
+    template tile_targeted_melee_attack
 
     meta {
         name "EABILITY_TX_SAW_NAME"
@@ -235,15 +193,14 @@ TX_CircularSaw {
     }
 
     target {
-        min_range 1
-        max_aoe 1+bonus_melee_range
+        max_range 1+bonus_melee_range
+        restrictions must_have_enemy
         aoe_restrictions must_have_line_of_sight_unpurgable
         multihit 2
     }
 
     damage_instance {
         damage 5
-        ai_base_score 8500
     }
 }
 
@@ -270,28 +227,35 @@ TX_Flamethrower {
         infcantrip false
         cantrip false
         act_points 1
-        mana 6
     }
 
     target {
         target_mode direction
         aoe_mode cone
         min_aoe 1
-        max_aoe 3
+        max_aoe 5
         aoe_considers_character_size true
         aoe_excludes_self true
     }
 
     damage_instance {
-        damage 5
+        damage 6
         effects {
-            Burn 2
+            Burn 6
         }
         elements [
             Fire
             Wind
         ]
-        ai_base_score 8200
+        ai_base_score 100
+    }
+}
+
+TX_MoveForCannon {
+    variant_of DefaultMove
+
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_CannonBroken
     }
 }
 
