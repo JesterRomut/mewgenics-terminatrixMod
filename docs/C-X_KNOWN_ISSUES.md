@@ -34,9 +34,10 @@
 
 ### 1.4 开炮音效丢失（中，待合作者定）
 
-- **现象**：换成新版超粗黄色激光（`terminatrixplasma` / `terminatrixplasmacap`，在 `effects_cx.swf`）之后，开炮没有音效。
+<!-- - **现象**：换成新版超粗黄色激光（`terminatrixplasma` / `terminatrixplasmacap`，在 `effects_cx.swf`）之后，开炮没有音效。
 - **猜测**：原版 `greenmegalaser` 的音效事件绑在旧 clip 的时间轴上，换 clip 后没跟过来。
-- **待定**：在新 clip 时间轴补音效事件，还是数据侧另配。
+- **待定**：在新 clip 时间轴补音效事件，还是数据侧另配。 -->
+已添加
 
 ### 1.5 Alice 在边缘偶尔站住（低，与原版一致）
 
@@ -52,14 +53,14 @@
 
 ## 2. 已解决（近期，供对照）
 
-| 项 | 结论 |
-|---|---|
-| 炸膛被错误触发 / 槽位错乱 | DLL 回调 63 → 67（`OnReceivedDamageReport`），实测护盾期受击会掉充能、治疗不掉 |
-| 每轮首回合蓄力 | 轮首 `round_start_bonusturn_pattern` + 分散各减 1，总行动数仍 Default 4 / mini 3 |
-| 切形态补发回合（一轮内多打几次） | 五形态 `wait_till_next_round_to_update_turns true` |
-| Brace 不吃流血/中毒/地形/水蛭 | 扣层被动改为 `StatusOnTookDamage`（与 C-800 同款）；外部治疗不会掉盾 |
-| Lucy 放魔法普攻 | `attack None`，不放 `BasicMagicShortRanged` |
-| CSV 顶层空行导致解析异常 | 已删（54 记录 ×12 列全过） |
+| 项                               | 结论                                                                             |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| 炸膛被错误触发 / 槽位错乱        | DLL 回调 63 → 67（`OnReceivedDamageReport`），实测护盾期受击会掉充能、治疗不掉   |
+| 每轮首回合蓄力                   | 轮首 `round_start_bonusturn_pattern` + 分散各减 1，总行动数仍 Default 4 / mini 3 |
+| 切形态补发回合（一轮内多打几次） | 五形态 `wait_till_next_round_to_update_turns true`                               |
+| Brace 不吃流血/中毒/地形/水蛭    | 扣层被动改为 `StatusOnTookDamage`（与 C-800 同款）；外部治疗不会掉盾             |
+| Lucy 放魔法普攻                  | `attack None`，不放 `BasicMagicShortRanged`                                      |
+| CSV 顶层空行导致解析异常         | 已删（54 记录 ×12 列全过）                                                       |
 
 ---
 

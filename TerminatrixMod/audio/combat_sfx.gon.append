@@ -1,0 +1,14 @@
+/* C-X 等离子炮开炮音效（借用原版 HyperBeam 前奏 + BigUFO 激光发射） */
+
+SoundEffectGroups {
+    SE_TX_PlasmaBeam_Prep {
+        files spell_hyperbeam_prep.wav
+        pitch .9
+    }
+
+    SpellSpawn_terminatrixplasmacap {
+        files BigUFO_laserShoot.wav
+        delay .2
+        extra_events SE_TX_PlasmaBeam_Prep
+    }
+}

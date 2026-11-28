@@ -20,5 +20,5 @@ TerminatrixCat {
     mouth @cx_mouth
 
     voice female48
-    pitch 1.05
+    pitch 0.95
 }
