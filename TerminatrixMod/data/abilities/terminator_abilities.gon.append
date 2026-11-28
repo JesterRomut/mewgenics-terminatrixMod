@@ -144,8 +144,12 @@ TX_PheromoneCharm {
     }
 
     graphics {
-        animation lickAttack
-        particle none
+        animation scorpionSting
+        particle TerminatrixCharmedGas
+    }
+
+    sounds {
+        ontrigger SE_TX_Pheromone_Charm
     }
 
     target {
@@ -168,16 +172,23 @@ TX_PheromoneCharm {
 }
 
 TX_CharmReaction {
-    variant_of BasicMelee
-    class PlaceholderMeleeAttackAbility
+    template spell
 
     meta {
         name "EABILITY_TX_CHARM_NAME"
     }
 
+    cost {
+        mana 0
+    }
+
     graphics {
-        animation lickAttack
-        particle none
+        animation scorpionSting
+        particle TerminatrixCharmedGas
+    }
+
+    sounds {
+        ontrigger SE_TX_Pheromone_Charm
     }
 
     target {

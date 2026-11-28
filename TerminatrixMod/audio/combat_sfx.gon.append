@@ -15,4 +15,8 @@ SoundEffectGroups {
     SE_TX_PlasmaCannon_Charge {
         files BigUFO_megaLaserCharge.wav
     }
+
+    SE_TX_Pheromone_Charm {
+        files gascloud_spawnin.wav
+    }
 }
