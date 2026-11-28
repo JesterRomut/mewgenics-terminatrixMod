@@ -266,7 +266,6 @@ Terminatrix {
                         ear2 3
                         mouth 2
                         texture @cx_texture
-                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {
@@ -359,7 +358,6 @@ Terminatrix {
                         ear2 96
                         mouth 1030
                         texture @cx_texture
-                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {
@@ -466,7 +464,6 @@ Terminatrix {
                         ear2 48
                         mouth 1009
                         texture @cx_texture
-                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {
@@ -570,7 +567,6 @@ Terminatrix {
                         ear2 66
                         mouth 98
                         texture @cx_texture
-                        palette 173
                     }
 
                     UseAbilityWhenOutOfStatus {

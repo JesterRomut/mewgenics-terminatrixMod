@@ -22,3 +22,28 @@ TerminatrixCat {
     voice female48
     pitch 0.95
 }
+
+TerminatrixCat_Champion {
+    default_frame 1
+    texture @cx_texture
+    claws 1
+    palette 59
+
+    body @cx_body
+    head @cx_head
+    tail @cx_tail
+    leg1 @cx_leg
+    leg2 @cx_leg
+    arm1 @cx_leg
+    arm2 @cx_leg
+    lefteye @cx_eye
+    righteye @cx_eye
+    lefteyebrow @cx_eyebrow
+    righteyebrow @cx_eyebrow
+    leftear @cx_ear
+    rightear @cx_ear
+    mouth @cx_mouth
+
+    voice female48
+    pitch 0.95
+}
