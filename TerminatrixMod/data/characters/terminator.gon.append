@@ -179,14 +179,20 @@ Terminatrix {
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_distance
                         }
+                        MoveForFlamethrower{
+                            ability move
+                            move_for_ability TX_Flamethrower
+                            move_weights keep_distance
+                        }
                     }
 
                     pattern {
-                        move_then_do_priority [
+                        do_priority [
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
+                            MoveForFlamethrower
                             *TX_Flamethrower
                             attack
                         ]
@@ -203,13 +209,12 @@ Terminatrix {
 
                     dispersed_bonusturn_pattern {
                         do_priority [
-                            MoveFarForCannon
-                            *TX_PlasmaCannon_Charge
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            *TX_Flamethrower
+                            MoveFarForCannon
+                            *TX_PlasmaCannon_Charge
                         ]
                     }
 
@@ -222,13 +227,9 @@ Terminatrix {
 
                     fallback {
                         do_priority [
-                            *TX_ShapeshiftToLucy
-                            *TX_ShiftToMorana
-                            *TX_ShiftToMarshmallow
-                            *TX_ShiftToAlice
+                            MoveForFlamethrower
                             *TX_Flamethrower
                             attack
-                            move
                         ]
                     }
 
