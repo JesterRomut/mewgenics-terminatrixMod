@@ -2,5 +2,10 @@
   "conventionalCommits.scopes": ["readme", "asset", "combat", "text"],
   "editor.tabSize": 4,
   "cmake.sourceDirectory": "${workspaceFolder}/TerminatrixMod",
-  "cmake.buildDirectory": "${workspaceFolder}/TerminatrixMod/build"
+  "cmake.buildDirectory": "${workspaceFolder}/TerminatrixMod/build",
+  "cmake.preferredGenerators": [
+    "Visual Studio 17 2022",
+    "Visual Studio 16 2019",
+    "Ninja"
+  ]
 }
