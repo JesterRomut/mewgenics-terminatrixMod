@@ -5,8 +5,16 @@
 #include "mewjector.h"
 #include "csf_core_api.h"
 #include "mcpf_transform_patch.h"
+#include "steven_resummon_patch.h"
+#include "steven_tenth_slot.h"
 
 #define MOD_NAME "Terminatrix"
+
+#if defined(_MSC_VER)
+#define TX_RETURN_ADDRESS() _ReturnAddress()
+#else
+#define TX_RETURN_ADDRESS() __builtin_return_address(0)
+#endif
 
 static MewjectorAPI mj;
 static CSFCoreAPI g_csf;
@@ -30,7 +38,7 @@ static const char* ReadMsvcStdString(const void* pStr) {
 
 static bool __fastcall Hook_Equipment_IsQuestItem(const void* item) {
     /* Only bypass the pre-embark unequipped quest item check (RVA 0x34dcd0 -> call at 0x34dd36, retaddr 0x34dd3b). */
-    if (item && g_gameBase && (uintptr_t)_ReturnAddress() == (g_gameBase + 0x34dd3b)) {
+    if (item && g_gameBase && (uintptr_t)TX_RETURN_ADDRESS() == (g_gameBase + 0x34dd3b)) {
         const char* id = ReadMsvcStdString((const char*)item + 8);
         if (id && (strcmp(id, "C800Collar") == 0 || strcmp(id, "CXCollar") == 0)) {
             return false;
@@ -50,16 +58,14 @@ void __fastcall TX_Cannon_OnDamage(void* self, void* report) {
     int32_t* pStacks = (int32_t*)((char*)self + CSF_INSTANCE_COUNTER);
     if (*pStacks <= 0) return;
 
+    if (mj.Log) {
+        mj.Log(MOD_NAME, "meltdown cb: stacks %d hp %d sh %d", *pStacks, hpDmg, shieldDmg);
+    }
+
     *pStacks -= 1;
     if (*pStacks <= 0) {
         *pStacks = 0;
-        if (fnStrCtor && fnTriggerAbilityFromPassive) {
-            *(uint8_t*)((char*)self + 0x77) = 0;
-            *(uint8_t*)((char*)self + 0x78) = 0;
-            char nameBuf[32];
-            fnStrCtor(nameBuf, "TX_CannonMeltdown");
-            fnTriggerAbilityFromPassive(self, nameBuf, false, false);
-        }
+        /* The character's UseAbilityWhenOutOfStatus passive fires TX_CannonMeltdown on removal. */
         if (g_csf.RequestRemoval) {
             g_csf.RequestRemoval(self);
         }
@@ -103,6 +109,8 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
+        InitStevenResummonPatch(gameBase, &mj);
+        InitStevenTenthSlot(gameBase, &mj);
 
         if (CSFCore_Resolve(&g_csf)) {
             if (g_csf.RegisterBehavior) {

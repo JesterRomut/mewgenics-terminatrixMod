@@ -5,6 +5,10 @@ TX_CannonMeltdown {
         cantrip true
     }
 
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_CannonBroken
+    }
+
     graphics {
         animation none
         particle Explosion
@@ -39,6 +43,7 @@ TX_CannonMeltdown {
         effects {
             Stun 1
             TX_CannonBroken 1
+            RemoveStatus TX_CannonArmed
             ShowText "TX_CAN_BROKEN"
         }
     }
@@ -67,13 +72,14 @@ TX_PlasmaCannon_Charge {
     }
 
     sounds {
-        ontrigger SE_TX_PlasmaCannon_Charge
+        ontrigger SE_Prep_HyperBeam
     }
 
     damage_instance {
         damage 0
         effects {
             TX_PlasmaCharged 12
+            TX_CannonArmed 1
         }
         ai_base_score 12000
     }
@@ -103,6 +109,10 @@ TX_PlasmaCannon_Fire {
         beam_cap terminatrixplasmacap
     }
 
+    sounds {
+        ontrigger SpellSpawn_HyperBeam
+    }
+
     target {
         target_mode direction
         aoe_mode line
@@ -112,6 +122,7 @@ TX_PlasmaCannon_Fire {
 
     self_damage {
         effects {
+            RemoveStatus TX_CannonArmed
             RemoveStatus TX_PlasmaCharged
         }
     }
@@ -132,14 +143,11 @@ TX_PlasmaCannon_Fire {
 }
 
 TX_CharmReaction {
-    template spell
+    variant_of BasicMelee
+    class PlaceholderMeleeAttackAbility
 
     meta {
         name "EABILITY_TX_CHARM_NAME"
-    }
-
-    cost {
-        mana 0
     }
 
     graphics {
@@ -148,7 +156,7 @@ TX_CharmReaction {
     }
 
     sounds {
-        ontrigger SE_TX_Pheromone_Charm
+        ontrigger StatusApply_Charmed
     }
 
     target {
@@ -157,6 +165,7 @@ TX_CharmReaction {
         aoe_considers_character_size false
         target_mode tile
         restrictions must_have_character
+        aoe_restrictions [enemies_only]
         range_mode standard
         aoe_mode standard
         min_range 1
@@ -167,14 +176,23 @@ TX_CharmReaction {
 
     damage_instance {
         damage 0
-        type spell
-        cant_miss false
+        type status_spell
+        cant_miss true
 
         effects {
-            RemoveStatus Charmed
+            EndTurn 1
             Charmed 1
             StrengthUp -1
             DexterityUp -1
+        }
+    }
+
+    self_damage {
+        damage 0
+        type status_spell
+
+        effects {
+            ExistUntilIdleUpkeep 1
         }
     }
 }
@@ -296,11 +314,21 @@ TX_ShapeshiftToLucy {
 
     damage_instance {
         effects {
-            Cleanse 0
-            PurgeAll 1
-            FormChange Form_Lucy
-            Brace 25
-            TX_FormDone_Lucy 1
+            Conditional_HasStatus {
+                status TX_CannonBroken
+                Cleanse 0
+                PurgeAll 1
+                TX_CannonBroken 1
+                FormChange Form_Lucy
+                Brace 25
+                TX_FormDone_Lucy 1
+            } Else {
+                Cleanse 0
+                PurgeAll 1
+                FormChange Form_Lucy
+                Brace 25
+                TX_FormDone_Lucy 1
+            }
         }
         ai_base_score 99999
     }
@@ -330,11 +358,21 @@ TX_ShiftToMorana {
 
     damage_instance {
         effects {
-            Cleanse 0
-            PurgeAll 1
-            FormChange Form_Morana
-            Brace 25
-            TX_FormDone_Morana 1
+            Conditional_HasStatus {
+                status TX_CannonBroken
+                Cleanse 0
+                PurgeAll 1
+                TX_CannonBroken 1
+                FormChange Form_Morana
+                Brace 25
+                TX_FormDone_Morana 1
+            } Else {
+                Cleanse 0
+                PurgeAll 1
+                FormChange Form_Morana
+                Brace 25
+                TX_FormDone_Morana 1
+            }
         }
         ai_base_score 99999
     }
@@ -364,11 +402,21 @@ TX_ShiftToMarshmallow {
 
     damage_instance {
         effects {
-            Cleanse 0
-            PurgeAll 1
-            FormChange Form_Marshmallow
-            Brace 25
-            TX_FormDone_Marshmallow 1
+            Conditional_HasStatus {
+                status TX_CannonBroken
+                Cleanse 0
+                PurgeAll 1
+                TX_CannonBroken 1
+                FormChange Form_Marshmallow
+                Brace 25
+                TX_FormDone_Marshmallow 1
+            } Else {
+                Cleanse 0
+                PurgeAll 1
+                FormChange Form_Marshmallow
+                Brace 25
+                TX_FormDone_Marshmallow 1
+            }
         }
         ai_base_score 99999
     }
@@ -398,11 +446,21 @@ TX_ShiftToAlice {
 
     damage_instance {
         effects {
-            Cleanse 0
-            PurgeAll 1
-            FormChange Form_Alice
-            Brace 25
-            TX_FormDone_Alice 1
+            Conditional_HasStatus {
+                status TX_CannonBroken
+                Cleanse 0
+                PurgeAll 1
+                TX_CannonBroken 1
+                FormChange Form_Alice
+                Brace 25
+                TX_FormDone_Alice 1
+            } Else {
+                Cleanse 0
+                PurgeAll 1
+                FormChange Form_Alice
+                Brace 25
+                TX_FormDone_Alice 1
+            }
         }
         ai_base_score 99999
     }
