@@ -40,6 +40,7 @@ Terminatrix {
         base_mana_regen 999
         faction enemies
         movement 4
+        banned_elite_buffs [Tough Mad Static]
         round_start_bonus_turns 1
         dispersed_bonus_turns 2
         dispersed_bonus_turns_consider_initiative false
@@ -80,7 +81,6 @@ Terminatrix {
             PsychicChoke_Enemy
             PsychicCatBackflip
             MoveOne
-            TX_CharmReaction
         ]
     }
 
@@ -89,9 +89,31 @@ Terminatrix {
         AggroTargetIsCurrentTurn 1
         PrioritizePlayerCats 1
 
-        TerminatorChase {
-            move MoveOne
-            ability TX_CharmReaction
+        PassiveWhileHasStatus {
+            status TX_CannonArmed
+            passives {
+                PassiveWhileNotHasStatus {
+                    status TX_CannonBroken
+                    passives {
+                        UseAbilityWhenOutOfStatus {
+                            status TX_PlasmaCharged
+                            ability TX_CannonMeltdown
+                            immediate true
+                            even_if_stunned true
+                        }
+                    }
+                }
+            }
+        }
+
+        PassiveWhileNotHasStatus {
+            status ExistUntilIdleUpkeep
+            passives {
+                TerminatorChase {
+                    move MoveOne
+                    ability TX_CharmReaction
+                }
+            }
         }
 
         FormChanger {

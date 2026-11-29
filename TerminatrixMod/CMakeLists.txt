@@ -16,7 +16,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE ${CMAKE_CURRENT_SOURCE_DIR})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CMAKE_CURRENT_SOURCE_DIR})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_MINSIZEREL ${CMAKE_CURRENT_SOURCE_DIR})
 
-add_library(${PROJECT_NAME} SHARED src/dllmain.cpp src/mcpf_transform_patch.cpp src/version.rc)
+add_library(${PROJECT_NAME} SHARED src/dllmain.cpp src/mcpf_transform_patch.cpp src/steven_resummon_patch.cpp src/steven_tenth_slot.cpp src/version.rc)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}

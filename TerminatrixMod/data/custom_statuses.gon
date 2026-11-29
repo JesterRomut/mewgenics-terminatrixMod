@@ -40,4 +40,11 @@ custom_statuses {
         display ""
         category info
     }
+
+    TX_CannonArmed {
+        donor T2CopyCatInternal
+        display ""
+        icon -1
+        category info
+    }
 }
