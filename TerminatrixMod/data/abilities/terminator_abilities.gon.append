@@ -72,7 +72,7 @@ TX_PlasmaCannon_Charge {
     }
 
     sounds {
-        ontrigger SE_Prep_HyperBeam
+        ontrigger SE_TX_PlasmaCannon_Charge
     }
 
     damage_instance {
@@ -142,11 +142,14 @@ TX_PlasmaCannon_Fire {
 }
 
 TX_CharmReaction {
-    variant_of BasicMelee
-    class PlaceholderMeleeAttackAbility
+    template spell
 
     meta {
         name "EABILITY_TX_CHARM_NAME"
+    }
+
+    cost {
+        mana 0
     }
 
     graphics {
@@ -164,7 +167,6 @@ TX_CharmReaction {
         aoe_considers_character_size false
         target_mode tile
         restrictions must_have_character
-        aoe_restrictions [enemies_only]
         range_mode standard
         aoe_mode standard
         min_range 1
@@ -175,10 +177,11 @@ TX_CharmReaction {
 
     damage_instance {
         damage 0
-        type status_spell
+        type spell
         cant_miss true
 
         effects {
+            RemoveStatus Charmed
             EndTurn 1
             Charmed 1
             StrengthUp -1
