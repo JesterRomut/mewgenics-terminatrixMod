@@ -94,7 +94,6 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        move_points 1
         act_points 1
     }
 
@@ -248,7 +247,7 @@ TX_Flamethrower {
         target_mode direction
         aoe_mode cone
         min_aoe 1
-        max_aoe 5
+        max_aoe 4
         aoe_considers_character_size true
         aoe_excludes_self true
     }
@@ -256,7 +255,7 @@ TX_Flamethrower {
     damage_instance {
         damage 6
         effects {
-            Burn 6
+            Burn 4
         }
         elements [
             Fire

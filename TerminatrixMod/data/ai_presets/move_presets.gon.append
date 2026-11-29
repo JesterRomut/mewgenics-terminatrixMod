@@ -1,0 +1,8 @@
+tx_no_move_for_cannon {
+    distance_to_enemy 0
+    distance_to_ally 0
+    distance_to_character 0
+    preferred_distance 0
+    total_distance_moved -1000
+    face_closest_enemy 0
+}
