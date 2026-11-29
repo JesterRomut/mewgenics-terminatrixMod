@@ -110,7 +110,7 @@ TX_PlasmaCannon_Fire {
     }
 
     sounds {
-        ontrigger SpellSpawn_HyperBeam
+        ontrigger SE_TX_PlasmaCannon_Charge
     }
 
     target {
@@ -155,7 +155,7 @@ TX_CharmReaction {
     }
 
     sounds {
-        ontrigger StatusApply_Charmed
+        ontrigger SE_TX_Pheromone_Charm
     }
 
     target {
@@ -276,16 +276,121 @@ TX_MoveForCannon {
 TX_Reanimate {
     variant_of NCReanimate
 
-    bonus_passives {
-        AbilityEnabledIfHasStatus TX_CannonBroken
+    target {
+        min_range 1
+        max_range 4
+        max_aoe 0
+        aoe_restrictions [must_have_corpse]
+        restrictions aoe_must_exist
     }
 }
 
 TX_Gravecrawl {
-    variant_of NCGravecrawl
+    variant_of Gravecrawl
 
-    bonus_passives {
-        AbilityEnabledIfHasStatus TX_CannonBroken
+    graphics {
+        particle Explosion
+    }
+
+    cost {
+        infcantrip false
+        cantrip false
+        act_points 1
+        mana 0
+    }
+
+    target {
+        aoe_mode square
+        min_aoe 1
+        max_aoe 1
+        aoe_excludes_self true
+        knockback_mode character_to_tile
+    }
+
+    self_damage {
+        damage 0
+
+        effects {
+            BounceObject chapter_corpse_medium
+            BounceObject {
+                chance .5
+                obj chapter_corpse_medium
+            }
+        }
+    }
+
+    damage_instance {
+        damage 8
+        knockback 1
+
+        effects {
+            IgnoreSelf 1
+        }
+
+        elements [
+            Explosion
+        ]
+    }
+}
+
+TX_NecroLeechShot {
+    variant_of BasicNecroRanged
+
+    meta {
+        animate_name true
+    }
+
+    cost {
+        infcantrip false
+        cantrip false
+        act_points 1
+        mana 0
+    }
+
+    target {
+        min_range 1
+        max_range 5+bonus_range
+    }
+
+    damage_instance {
+        damage 5+bonus_ranged_damage
+    }
+}
+
+TX_MedicMelee {
+    variant_of BasicMedicMelee
+
+    meta {
+        animate_name true
+    }
+
+    cost {
+        infcantrip false
+        cantrip false
+        act_points 1
+        mana 0
+    }
+}
+
+TX_HolyLight {
+    variant_of HolyLight
+
+    cost {
+        infcantrip false
+        cantrip false
+        act_points 1
+        mana 0
+    }
+}
+
+TX_Telekinesis {
+    variant_of Telekinesis
+
+    cost {
+        infcantrip false
+        cantrip false
+        act_points 1
+        mana 0
     }
 }
 

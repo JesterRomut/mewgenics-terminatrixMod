@@ -72,14 +72,15 @@ Terminatrix {
             MCBlizzard
             MCFlamethrower
             MCStorm
-            NCReanimate
-            NCGravecrawl
             TX_Reanimate
             TX_Gravecrawl
-            MarshmallowConvert
+            TX_NecroLeechShot
             MarshmallowZealot
+            TX_HolyLight
+            TX_MedicMelee
             PsychicChoke_Enemy
             PsychicCatBackflip
+            TX_Telekinesis
             MoveOne
         ]
     }
@@ -258,7 +259,7 @@ Terminatrix {
             }
 
             Form_Lucy {
-                attack None
+                attack TX_CircularSaw
 
                 turns {
                     takes_main_turn true
@@ -351,7 +352,7 @@ Terminatrix {
                     }
                     
                     fallback {
-                        move_then_do_random [MCBlizzard MCFlamethrower MCStorm]
+                        move_then_do_random [MCBlizzard MCFlamethrower MCStorm attack]
                     }
 
                     decision_weights terminator
@@ -360,7 +361,7 @@ Terminatrix {
             }
 
             Form_Morana {
-                attack BasicNecroRanged
+                attack TX_CircularSaw
 
                 turns {
                     takes_main_turn true
@@ -409,11 +410,6 @@ Terminatrix {
                     fallback_advances_pattern true
 
                     virtual_abilities {
-                        NCGravecrawlFAR {
-                            ability TX_Gravecrawl
-                            move_for_ability TX_PlasmaCannon_Fire
-                            move_weights keep_far_distance
-                        }
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
@@ -434,7 +430,8 @@ Terminatrix {
                         do_priority [
                             TX_Reanimate
                             TX_Gravecrawl
-                            NCGravecrawlFAR
+                            TX_NecroLeechShot
+                            attack
                         ]
                     }
 
@@ -449,9 +446,9 @@ Terminatrix {
                         do_all [
                             *TX_PlasmaCannon_Charge
                             MoveCloseForCannon
-                            *TX_Reanimate
-                            *TX_Gravecrawl
-                            NCGravecrawlFAR
+                            TX_Reanimate
+                            TX_Gravecrawl
+                            TX_NecroLeechShot
                             attack
                             move
                         ]
@@ -476,7 +473,7 @@ Terminatrix {
             }
 
             Form_Marshmallow {
-                attack BasicMedicMelee
+                attack TX_CircularSaw
 
                 turns {
                     takes_main_turn true
@@ -525,10 +522,6 @@ Terminatrix {
                     fallback_advances_pattern true
 
                     virtual_abilities {
-                        CloseConvert {
-                            ability MarshmallowConvert
-                            move_weights stay_close
-                        }
                         MoveFarForCannon {
                             ability TX_MoveForCannon
                             move_for_ability TX_PlasmaCannon_Fire
@@ -548,7 +541,8 @@ Terminatrix {
                     pattern {
                         do_all [
                             *MarshmallowZealot
-                            CloseConvert
+                            TX_HolyLight
+                            TX_MedicMelee
                             attack
                         ]
                     }
@@ -565,7 +559,8 @@ Terminatrix {
                             *TX_PlasmaCannon_Charge
                             MoveCloseForCannon
                             *MarshmallowZealot
-                            CloseConvert
+                            TX_HolyLight
+                            TX_MedicMelee
                             attack
                             move
                         ]
@@ -590,7 +585,7 @@ Terminatrix {
             }
 
             Form_Alice {
-                attack BasicPsychicPull
+                attack TX_CircularSaw
 
                 turns {
                     takes_main_turn true
@@ -655,9 +650,10 @@ Terminatrix {
                     }
                     pattern {
                         do_all [
-                            attack
+                            TX_Telekinesis
                             *PsychicChoke_Enemy
                             *PsychicCatBackflip
+                            attack
                         ]
                     }
 
@@ -683,8 +679,9 @@ Terminatrix {
 
                     fallback {
                         do_all [
-                            attack
+                            TX_Telekinesis
                             *PsychicChoke_Enemy
+                            attack
                             move
                         ]
                     }
