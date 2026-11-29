@@ -1,14 +1,14 @@
 # C-X Mod
 
-**C-X** is a new robot cat with a liquid metal skin and a metal alloy endoskeleton. In her House Boss battle, she shapeshifts into mini-boss cats you have encountered and wields their abilities.
+**C-X** is a new robotic cat with a liquid metal skin over a metal alloy endoskeleton. In her House Boss battle, she shapeshifts into mini-boss cats you have encountered and wields their abilities.
 
 She carries a devastating **Plasma Cannon**—strike C-X while she's charged to deplete her charges and permanently disable the cannon.
 
 Beyond the cannon, C-X is armed with a flamethrower, a circular saw, and more. Most notably, the fur on her ears and tail disperses pheromones, so watch out when she's getting close!
 
-She can also inject nanomachines to take control of other machines. After defeating C-X, you can use this technology to recruit friendly robot cats to your side.
+She can also inject nanomachines to take control of other machines. After defeating C-X, you can use this technology to recruit friendly robotic cats to your side.
 
-- 4 Mini-Boss Shapeshift Forms (Lucy, Morana, Marshmallow, and Alice)
+- 4 Mini-Boss Forms (Lucy, Morana, Marshmallow, and Alice)
 - 7-Stage Costume Effect: Liquid metal peels away exposing her endoskeleton underneath
 - Custom Animations
 - Radio OGGs (hijacked by C-X)
