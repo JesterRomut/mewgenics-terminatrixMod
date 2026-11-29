@@ -199,7 +199,7 @@ Terminatrix {
                         MoveClosePreferCannon {
                             ability move
                             move_for_ability TX_Flamethrower
-                            move_weights keep_close_distance_always_move
+                            move_weights terminator_keep_distance_always_move
                         }
                     }
 
@@ -234,7 +234,7 @@ Terminatrix {
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            *TX_PlasmaCannon_Fire
+                            TX_PlasmaCannon_Fire
                         ]
                     }
 
@@ -249,7 +249,7 @@ Terminatrix {
                     }
 
                     decision_weights terminator
-                    move_weights stay_close
+                    move_weights terminator_stay_close
                 }
             }
 
@@ -338,7 +338,7 @@ Terminatrix {
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            *TX_PlasmaCannon_Fire
+                            TX_PlasmaCannon_Fire
                         ]
                     }
                     
@@ -447,7 +447,7 @@ Terminatrix {
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            *TX_PlasmaCannon_Fire
+                            TX_PlasmaCannon_Fire
                         ]
                     }
 
@@ -557,7 +557,7 @@ Terminatrix {
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            *TX_PlasmaCannon_Fire
+                            TX_PlasmaCannon_Fire
                         ]
                     }
 
@@ -657,7 +657,7 @@ Terminatrix {
 
                     round_end_bonusturn_pattern {
                         do_strict [
-                            *TX_PlasmaCannon_Fire
+                            TX_PlasmaCannon_Fire
                         ]
                     }
 

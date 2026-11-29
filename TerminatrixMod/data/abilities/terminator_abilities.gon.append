@@ -94,7 +94,8 @@ TX_PlasmaCannon_Fire {
     }
 
     cost {
-        cantrip true
+        move_points 1
+        act_points 1
     }
 
     bonus_passives {
@@ -138,7 +139,6 @@ TX_PlasmaCannon_Fire {
             PartialPurge 1
             PartialPurge 1
         }
-        ai_base_score 9000
     }
 }
 
