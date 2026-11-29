@@ -182,14 +182,11 @@ Terminatrix {
                     }
 
                     pattern {
-                        do_all [
-                            move
+                        move_then_do_priority [
                             *TX_ShapeshiftToLucy
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            *TX_PlasmaCannon_Charge
-                            attack
                         ]
                     }
 
@@ -208,7 +205,8 @@ Terminatrix {
                             *TX_ShiftToMorana
                             *TX_ShiftToMarshmallow
                             *TX_ShiftToAlice
-                            *TX_PlasmaCannon_Charge
+                            MoveClosePreferCannon
+                            *TX_Flamethrower
                         ]
                     }
 
@@ -219,11 +217,12 @@ Terminatrix {
                     }
 
                     fallback {
-                        move_then_do_all [
+                        do_all [
                             MoveFarForCannon
+                            *TX_PlasmaCannon_Charge
                             MoveClosePreferCannon
-                            *TX_Flamethrower
                             attack
+                            *TX_Flamethrower
                         ]
                     }
 
@@ -687,5 +686,28 @@ TerminatrixFamiliar {
         faction allies
         inherit_faction true
         kill_required false
+    }
+}
+
+TerminatrixFamiliarFormDone {
+    variant_of Terminatrix
+
+    graphics {
+        tooltip "ENEMY_TERMINATRIXFRIENDLY_DESC"
+    }
+
+    properties {
+        faction allies
+        inherit_faction true
+        kill_required false
+    }
+
+    passives {
+        StatusOnSpawnIn {
+            TX_FormDone_Lucy 1
+            TX_FormDone_Morana 1
+            TX_FormDone_Marshmallow 1
+            TX_FormDone_Alice 1
+        }
     }
 }

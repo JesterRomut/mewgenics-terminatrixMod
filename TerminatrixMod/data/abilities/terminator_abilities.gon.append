@@ -201,6 +201,9 @@ TX_CircularSaw {
 
     damage_instance {
         damage 5
+        effects {
+            Bleed 3
+        }
     }
 }
 
