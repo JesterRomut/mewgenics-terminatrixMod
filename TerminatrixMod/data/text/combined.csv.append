@@ -4,7 +4,7 @@ EABILITY_TX_PLASMACHG_NAME,Plasma Cannon Charge,,,,,,,,,,等离子炮蓄力
 EABILITY_TX_PLASMAFIRE_NAME,Plasma Cannon,,,,,,,,,,等离子炮发射
 EABILITY_TX_CHARM_NAME,Pheromone,,,,,,,,,,魅惑素释放
 EABILITY_TX_SAW_NAME,Circular Saw,,,,,,,,,,折叠圆锯
-EABILITY_TX_FLAME_NAME,CAT-ChemTech,,,,,,,,,,CAT-ChemTech
+EABILITY_TX_FLAME_NAME,KAT-ChemTech,,,,,,,,,,KAT-ChemTech
 EABILITY_TX_SHIFTLUCY_NAME,ShapeShift: Lucy,,,,,,,,,,变形：露西
 EABILITY_TX_SHIFTMORANA_NAME,ShapeShift: Morana,,,,,,,,,,变形：莫拉娜
 EABILITY_TX_SHIFTMARSHMALLOW_NAME,ShapeShift: Marshmallow,,,,,,,,,,变形：棉花糖
@@ -80,7 +80,7 @@ EABILITY_TX_PLASMACHG_DESC,Overcharges the plasma cannon for one shot. Each hit 
 EABILITY_TX_PLASMAFIRE_DESC,Fires a line of plasma. 20 damage and always stuns. Requires Plasma Charged.,,,,,,,,,,沿直线发射等离子炮，20点伤害并必定眩晕。需要等离子炮充能。
 EABILITY_TX_CHARM_DESC,Releases pheromones that charm an adjacent enemy.,,,,,,,,,,释放信息素，魅惑相邻的一名敌人。
 EABILITY_TX_SAW_DESC,A folding wrist-mounted saw that strikes twice.,,,,,,,,,,腕载折叠圆锯，攻击两次。
-EABILITY_TX_FLAME_DESC,"Sprays chem-fire in a cone, igniting targets. Only usable when the cannon is destroyed.",,,,,,,,,,向锥形范围喷射化学火焰并点燃目标。仅在等离子炮损毁后可用。
+EABILITY_TX_FLAME_DESC,"Sprays chem-fire in a cone, igniting targets. Only usable when the cannon is destroyed.",,,,,,,,,,向锥形范围喷射化学火焰并点燃目标。
 EABILITY_TX_SHIFTLUCY_DESC,Reconfigures into the Lucy chassis.,,,,,,,,,,重构为露西形态。
 EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重构为莫拉娜形态。
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。

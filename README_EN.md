@@ -1,4 +1,4 @@
-# C-X Terminatrix Mod
+# C-X Mod
 
 **C-X** is a new robot cat with a liquid metal skin and a metal alloy endoskeleton. In her House Boss battle, she shapeshifts into mini-boss cats you have encountered and wields their abilities.
 
@@ -40,7 +40,6 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 - Not listed in Steven: Steven's list is hardcoded to the 9 vanilla House Bosses and cannot currently be expanded
 - Intro cutscene reuses the rematch cutscene: Full intro animation was out of budget, artist burned out
-- Depleting cannon durability while she's stunned won't trigger explode: Code limitation
 
 ## Source
 
