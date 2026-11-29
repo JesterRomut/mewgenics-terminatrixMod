@@ -32,4 +32,5 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_definitions(${PROJECT_NAME} PRIVATE TX_STEVEN_TENTH_SLOT=1)
 target_link_libraries(${PROJECT_NAME} PRIVATE user32 kernel32)
