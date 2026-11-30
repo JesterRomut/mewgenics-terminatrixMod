@@ -109,10 +109,6 @@ TX_PlasmaCannon_Fire {
         beam_cap terminatrixplasmacap
     }
 
-    sounds {
-        ontrigger SE_TX_PlasmaCannon_Charge
-    }
-
     target {
         target_mode direction
         aoe_mode line
