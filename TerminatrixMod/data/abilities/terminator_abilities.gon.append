@@ -417,21 +417,11 @@ TX_ShapeshiftToLucy {
 
     damage_instance {
         effects {
-            Conditional_HasStatus {
-                status TX_CannonBroken
-                Cleanse 0
-                PurgeAll 1
-                TX_CannonBroken 1
-                FormChange Form_Lucy
-                Brace 25
-                TX_FormDone_Lucy 1
-            } Else {
-                Cleanse 0
-                PurgeAll 1
-                FormChange Form_Lucy
-                Brace 25
-                TX_FormDone_Lucy 1
-            }
+            Cleanse 0
+            PurgeAll 1
+            FormChange Form_Lucy
+            Brace 25
+            TX_FormDone_Lucy 1
         }
         ai_base_score 99999
     }
@@ -461,21 +451,11 @@ TX_ShiftToMorana {
 
     damage_instance {
         effects {
-            Conditional_HasStatus {
-                status TX_CannonBroken
-                Cleanse 0
-                PurgeAll 1
-                TX_CannonBroken 1
-                FormChange Form_Morana
-                Brace 25
-                TX_FormDone_Morana 1
-            } Else {
-                Cleanse 0
-                PurgeAll 1
-                FormChange Form_Morana
-                Brace 25
-                TX_FormDone_Morana 1
-            }
+            Cleanse 0
+            PurgeAll 1
+            FormChange Form_Morana
+            Brace 25
+            TX_FormDone_Morana 1
         }
         ai_base_score 99999
     }
@@ -505,21 +485,11 @@ TX_ShiftToMarshmallow {
 
     damage_instance {
         effects {
-            Conditional_HasStatus {
-                status TX_CannonBroken
-                Cleanse 0
-                PurgeAll 1
-                TX_CannonBroken 1
-                FormChange Form_Marshmallow
-                Brace 25
-                TX_FormDone_Marshmallow 1
-            } Else {
-                Cleanse 0
-                PurgeAll 1
-                FormChange Form_Marshmallow
-                Brace 25
-                TX_FormDone_Marshmallow 1
-            }
+            Cleanse 0
+            PurgeAll 1
+            FormChange Form_Marshmallow
+            Brace 25
+            TX_FormDone_Marshmallow 1
         }
         ai_base_score 99999
     }
@@ -549,21 +519,11 @@ TX_ShiftToAlice {
 
     damage_instance {
         effects {
-            Conditional_HasStatus {
-                status TX_CannonBroken
-                Cleanse 0
-                PurgeAll 1
-                TX_CannonBroken 1
-                FormChange Form_Alice
-                Brace 25
-                TX_FormDone_Alice 1
-            } Else {
-                Cleanse 0
-                PurgeAll 1
-                FormChange Form_Alice
-                Brace 25
-                TX_FormDone_Alice 1
-            }
+            Cleanse 0
+            PurgeAll 1
+            FormChange Form_Alice
+            Brace 25
+            TX_FormDone_Alice 1
         }
         ai_base_score 99999
     }
