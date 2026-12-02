@@ -12,8 +12,8 @@ EABILITY_TX_SHIFTALICE_NAME,ShapeShift: Alice,,,,,,,,,,变形：爱丽丝
 TX_CHARGE_LOST,CHARGE LOST!,,,,,,,,,,蓄力被打断！
 TX_CAN_BROKEN,CANNON DESTROYED!,,,,,,,,,,等离子炮损毁！
 KEYWORD_TX_PLASMACHG_NAME,Plasma Charged,,,,,,,,,,等离子炮充能
-KEYWORD_TX_PLASMACHG_DESC,Taking damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到大于1的伤害时减少1层，归零时等离子炮损毁。
-KEYWORD_TX_PLASMACHG_STACKS,Taking damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到大于1的伤害时减少1层，归零时等离子炮损毁。
+KEYWORD_TX_PLASMACHG_DESC,Taking more than 1 damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到大于1的伤害时减少1层，归零时等离子炮损毁。
+KEYWORD_TX_PLASMACHG_STACKS,Taking more than 1 damage reduces 1 stack. Reaching 0 destroys the cannon.,,,,,,,,,,受到大于1的伤害时减少1层，归零时等离子炮损毁。
 KEYWORD_TX_CANBROKEN_NAME,Cannon Destroyed,,,,,,,,,,等离子炮损毁
 KEYWORD_TX_CANBROKEN_DESC,Cannot use Plasma Cannon.,,,,,,,,,,无法使用等离子炮。
 BOSS_TERMINATRIX_NAME,C-X,,,,,,,,,,C-X

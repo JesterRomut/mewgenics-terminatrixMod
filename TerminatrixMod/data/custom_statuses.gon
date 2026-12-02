@@ -4,7 +4,6 @@ custom_statuses {
         display "Plasma Charged"
         icon 142
         category buff
-        even_if_stunned true
         slot_overrides {
             OnReceivedDamageReport  TX_Cannon_OnDamage
         }
@@ -15,6 +14,7 @@ custom_statuses {
         display "Cannon Destroyed"
         icon 77
         category debuff
+        apply_mode presence
     }
 
     TX_FormDone_Lucy {
