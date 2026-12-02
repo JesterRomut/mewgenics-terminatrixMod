@@ -6,4 +6,7 @@ __pycache__
 LOCAL_PRIVACY_MAP.md
 LOCAL_AGENT_NOTES.md
 turnkind.log
-TerminatrixMod/cx_unlocks/
+cx_unlocks/
+saves/
+*.sav
+*.savbackup

@@ -37,11 +37,20 @@ jobs:
             "CMakeLists.txt",
             "*.pdb",
             "*.exp",
-            "*.lib"
+            "*.lib",
+            "cx_unlocks",
+            "saves"
           )
           foreach ($item in $excludeItems) {
             Get-ChildItem -Path $stageMod -Filter $item -Force -ErrorAction SilentlyContinue |
               Remove-Item -Recurse -Force
+          }
+
+          # Fail closed: a legacy cx_unlocks folder or a stray save must never reach a release asset.
+          $saveLeaks = Get-ChildItem -Path $stageMod -Recurse -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -in @("cx_unlocks", "saves") -or $_.Extension -in @(".sav", ".savbackup") }
+          if ($saveLeaks) {
+            throw "Refusing to package save-like files: $($saveLeaks.FullName -join ', ')"
           }
 
           $tag = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { "dev" }

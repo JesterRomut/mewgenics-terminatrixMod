@@ -1,12 +1,17 @@
 # C-X 当前进度与已知问题
 
-> 更新：2026-11-29 22:00
+> 更新：2026-12-02（收尾）
 > 这份大多数是肥鱼写的，我大概做了点人工化的修复。
 > 文件、命令、地址之类的技术细节都在 `C-X_REQUIREMENTS_REVISED.md` 里，我这边本地主要是肥鱼和狐狸在参考。
 
 ---
 
 ## 0. 最近的一次测试
+
+2026-12-02 下午：
+
+- 小按钮目前似乎是正常了，感谢狐狸（但是我的本家5h额度又吃空了）
+- `cx_unlocks` 本地记录已移除（仓库/中转/游戏目录均无残留）；打包脚本加了 `cx_unlocks` / `saves` / `*.sav` 排除，但是这个是肥鱼说的，恐怕需要让哈吉米查一下。
 
 2026-12-1：
 
@@ -109,13 +114,11 @@ Steven那边在正式打赢C-X后没有重新召唤的选项，狐狸提可能�
 
 | 项目                                                | 现状                                                                                                                |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| 眩晕时炸膛不触发                                    | 暂时视觉上是没问题了，原生 `UseAbilityWhenOutOfStatus` + `TX_CannonArmed` / `TX_CannonBroken` 闸门；Fire 先移除 Armed；正常开炮不炸，打空只炸一次，Broken 只应用 1 次 |
+| 眩晕时炸膛不触发                                    | 暂时视觉上是没问题了，原生 `UseAbilityWhenOutOfStatus` + `TX_CannonArmed` / `TX_CannonBroken` 闸门；Fire 先移除 Armed；正常开炮不炸，打空只炸一次，不过broken现在还是会叠层 |
 | 魅惑不掉（无限控风险）                              | **部分解决**：`Charmed` 会掉、算敌方魅惑；但仍会追已魅惑单位（`enemies_only` 过滤不了 `TerminatorChase` 的 move），且乌鸦近战范围异常 |
-| 残骸事件链（theend / jurassic）                     | 物品目前正常，需要考虑去侏罗纪复测；顺带一提友方八百好像确实不怎么误伤，感觉八百自己的误伤率不如它丢的手雷          |
-| 战斗 AI 补丁（Lucy / Marshmallow / Alice / Morana） | 目前是Morana 正常；Marshmallow 正常；Lucy 有一个额外回合异常的普攻问日；Alice 目前主/奖励/轮末回合都是 pull→choke） | 已结案；Alice 预知覆盖见下 |
-| Alice 的预知（`PsychicCatBackflip`）覆盖不全        | 不知道新版本有没有，回头再修                                      |
-| 额外回合的专门行为                                  | 现在额外回合沿用普通奖励回合的行为表，但是肥鱼写了什么我说句实话我作为人类我看不懂啊                                |
-| Steven 手动重召唤入口                               | **已可用（2026-11-30 夜，v1.0.1）**：重召唤菜单第 3 行右侧独立 C-X 小按钮 → 确认框「要再次召唤C-X吗？」→ Yes → C-X（难度=第 3 行所选） |
+| 战斗 AI 补丁（Lucy / Marshmallow / Alice / Morana） | 逻辑已经改了疑似 |
+| Alice 的预知（`PsychicCatBackflip`）覆盖不全        | 不知道新版本有没有，回头再修|
+| Steven 手动重召唤入口                               | 暂时能用，后面要看 |
 
 ---
 
@@ -175,34 +178,19 @@ Steven 办公室界面加一个**独立小按钮**（不占 3×3 网格），点
 
 ---
 
-## 7. Steven 重召唤 C-X 入口（正式入口：C-X 小按钮，2026-11-30 夜）
+## 7. Steven 重召唤 C-X 入口
 
-**用法**：Steven 重召唤菜单 → 第 3 行第三个 boss 右侧的 **C-X 小按钮**（独立，不占 3×3 网格）→ 点击弹「要再次召唤C-X吗？/Do you wish to resummon the C-X?」→ Yes → **实际召唤 C-X**，难度 = 第 3 行当前所选。
-
-- 解锁（2026-12-01 定稿，v1.0.x 稳定版）：
-  - **普通**：只要「打赢过 C-X」（`terminatrix` 在已战胜表里）；
-  - **困难 / 疯狂 / 不可能**：必须先在**对应难度**打赢过一次希三（`terminator_3`），不同难度**不互通**；
-  - 老档同样适用：普通直接可用（打赢过 C-X 就意味着普难希三通了），高难度需再打一次对应难度希三；
-  - 记录位置：`<mod目录>\cx_unlocks\<存档名>.txt`（每行 `boss id 难度`），按存档文件区分；老档首次运行会把当前已战胜表补成难度 0；
-  - **来袭中禁用**：`ctx+0x458`（当前来袭 boss id，非空）时按钮不响应（日志 `locked (boss incoming 'xxx')`）；
-  - **存档身份**：不再用 mtime 猜，改为 `CreateFileA/W` 钩子捕获 `.sav` 打开序列（1.5 秒去抖），并在办公室界面构建时强制提交最后一个候选；这解决了「切档后慢一拍」和「菜单扫描把 test00/campaign01 当成当前档」两个坑；
-  - 记录文件读取时去重、行数不一致会自动压缩重写（不会无限增长）；
-- 文案：中英文已对齐原版（中文 `要​再次​召唤​C-X​吗？`，零宽空格位置同 C-800/C-1000）；
-- 实现：菜单构建 `0x280660` + 元素工厂 `0x97C070`（为 `a3cx` 建元素）+ 复制点击闭包（`0xD3E0A4` 分配 0x40 字节，vtable 自定义）+ 确认框 key 替换（`0x77DD30`）+ 队列换 id（`0x1C65A0`）；
-- 已知限制：命中矩形目前直接复制希三的（视觉位置由 SWF 决定），能用但不完全等价，后续可按锚点矩阵算精确矩形；
-- 构建：`TerminatrixMod/src/steven_tenth_slot.cpp`，`CMakeLists.txt` 的 `TX_STEVEN_TENTH_SLOT=1`；1.0.1 起 C-1000 替换代码已删除（仅本地留档）；
-- 2026-11-29 夜强度测试反馈：
-  - **高难度崩溃**：存档警告弹窗（`POPUP_TRY_SAVESCUM_*`）触发时崩 —— 归因是我们 prompt 钩子把第 4 个参数声明成 32 位 int，调用方 `0x297894` 传的是 64 位值；已改为 `void*` 透传并重新构建；
-  - **坏炮叠加**：`TX_CannonBroken` 在 `custom_statuses.gon` 里没有叠加上限/唯一标记，CSF 每次 apply 默认 stacks=1，重复应用就叠加；属状态/机制配置（合作者域），我们只报不改。
+现阶段算是勉强能用了，老档似乎不用重打希三了，但是跨机器的效果不好说，还有字体问题麻烦Kernschmelze佬那边了
 
 ---
 
-## 8. 给 Kernschmelze 的 bug / 设计汇总（2026-11-29 夜，A哥强度测试后）
+## 8. 给 Kernschmelze 的 bug / 设计汇总
 
 ### 8.1 TX_CannonBroken 会叠加（bug）
 
 - **现象**：坏炮后的「Cannon Destroyed」状态会叠层，不是单层。
 - **证据**：2026-11-29 夜不可能难度一场，`custombehavior_log.txt` 里 `TX_CannonBroken` 被 apply **3 次**，每次 `stacks=1`；`chainloader.log` 对应 3 组 RS/GSF 重定向。
+- **2026-12-02 困难 C-X 场次再次复现**：`custombehavior_log.txt` 里 3 次 apply（1 次 new + 2 次 `Existing ... stacks +1`）；v1.0.4 未改，仍属合作者数据侧。
 - **配置现状**：`data/custom_statuses.gon` 的 `TX_CannonBroken` 只有 `donor Ammo / display / icon / category debuff`，**没有叠加上限或唯一标记**；CSF 每次 apply 默认 `stacks=1`，重复应用自然叠加。
 - **建议**：加叠加上限/唯一标记，或像 `TX_CannonArmed` 那样用一次性闸门（参考现有实现）。我们没改，等她定。
 
