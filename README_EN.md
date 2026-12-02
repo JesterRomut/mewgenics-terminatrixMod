@@ -8,7 +8,7 @@ Beyond the cannon, C-X is armed with a flamethrower, a circular saw, and more. M
 
 She can also inject nanomachines to take control of other machines. After defeating C-X, you can use this technology to recruit friendly robotic cats to your side.
 
-- 4 Mini-Boss Forms (Lucy, Morana, Marshmallow, and Alice)
+- 4 Miniboss Forms (Lucy, Morana, Marshmallow, and Alice)
 - 7-Stage Costume Effect: Liquid metal peels away exposing her endoskeleton underneath
 - Custom Animations
 - Radio OGGs (hijacked by C-X)
@@ -18,7 +18,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 ## Installation
 
-1. Requires **Mewtator** and **Mewjector**
+1. Requires **Mewtator** and **Mewjector** (Remember to launch the game from Mewtator!)
 2. Required dependency: **[MewCatPartFrameWork](https://www.nexusmods.com/mewgenics/mods/489)** ([GitHub](https://github.com/Pseudonym-Tim/mew-cat-part-framework))
 3. Copy the `TerminatrixMod` folder into your `mods` directory
 
