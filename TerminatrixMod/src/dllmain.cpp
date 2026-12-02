@@ -5,8 +5,7 @@
 #include "mewjector.h"
 #include "csf_core_api.h"
 #include "mcpf_transform_patch.h"
-// #include "steven_resummon_patch.h"
-// #include "steven_tenth_slot.h"
+#include "steven_tenth_slot.h"
 
 #define MOD_NAME "Terminatrix"
 
@@ -128,8 +127,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
-        // InitStevenResummonPatch(gameBase, &mj);
-        // InitStevenTenthSlot(gameBase, &mj);
+        InitStevenTenthSlot(gameBase, &mj);
 
         if (CSFCore_Resolve(&g_csf))
         {

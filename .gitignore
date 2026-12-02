@@ -6,3 +6,7 @@ __pycache__
 LOCAL_PRIVACY_MAP.md
 LOCAL_AGENT_NOTES.md
 turnkind.log
+cx_unlocks/
+saves/
+*.sav
+*.savbackup
