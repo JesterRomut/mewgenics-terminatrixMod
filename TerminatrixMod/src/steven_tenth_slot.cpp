@@ -283,6 +283,7 @@ static void __fastcall ClickThunk(void* closure) {
     }
     g_swapArmed = true;
     if (fnClickCol3) fnClickCol3(closure);
+    g_swapArmed = false;
 }
 
 /* glaiel::Button (Engine\UtilComponents\Button.cpp) in Mewgenics v1.1.21239.
@@ -423,11 +424,8 @@ bool InitStevenTenthSlot(uintptr_t gameBase, MewjectorAPI* mj) {
         mj->Log("Terminatrix", "stevenx skipped: queue signature mismatch");
         return false;
     }
-    const bool sigPrompt = memcmp((const void*)(gameBase + 0x77dd30), SIG_PROMPT, sizeof(SIG_PROMPT)) == 0;
 
     mj->InstallHook(0x1c65a0, 15, (void*)Hook_Queue, (void**)&fnQueue, 50, "Terminatrix");
-    if (sigPrompt) mj->InstallHook(0x77dd30, 15, (void*)Hook_Prompt, (void**)&fnPrompt, 50, "Terminatrix");
-    mj->Log("Terminatrix", "stevenx: prompt sig %d", (int)sigPrompt);
 
     static const uint8_t SIG_ALLOC[11] = {0x40,0x53,0x48,0x83,0xec,0x20,0x48,0x8b,0xd9,0xeb,0x0f};
     static const uint8_t SIG_THUNK[10] = {0x48,0x83,0xc1,0x08,0xba,0x03,0x00,0x00,0x00,0xe9};
@@ -442,7 +440,8 @@ bool InitStevenTenthSlot(uintptr_t gameBase, MewjectorAPI* mj) {
     static const uint8_t SIG_VECEMPLACE[15] = {0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x6c,0x24,0x10,0x48,0x89,0x74,0x24,0x18};
     static const uint8_t SIG_BEATBOSS[15] = {0x48,0x89,0x5c,0x24,0x10,0x48,0x89,0x74,0x24,0x18,0x48,0x89,0x7c,0x24,0x20};
 
-    const bool sigButton = Require(SigMatch(0xd3e0a4, SIG_ALLOC, sizeof(SIG_ALLOC)), "alloc")
+    const bool sigButton = Require(SigMatch(0x77dd30, SIG_PROMPT, sizeof(SIG_PROMPT)), "prompt")
+        && Require(SigMatch(0xd3e0a4, SIG_ALLOC, sizeof(SIG_ALLOC)), "alloc")
         && Require(SigMatch(0x285980, SIG_THUNK, sizeof(SIG_THUNK)), "click thunk")
         && Require(SigMatch(0x49dd0, SIG_CONTAINS, sizeof(SIG_CONTAINS)), "contains")
         && Require(SigMatch(0x520d0, SIG_ASSIGN, sizeof(SIG_ASSIGN)), "string assign")
@@ -465,6 +464,7 @@ bool InitStevenTenthSlot(uintptr_t gameBase, MewjectorAPI* mj) {
         fnGetButton = (GetButton_t)(gameBase + 0x97c4f0);
         fnHideButton = (HideButton_t)(gameBase + 0x97c930);
         fnShowButton = (ShowButton_t)(gameBase + 0x97ca00);
+        mj->InstallHook(0x77dd30, 15, (void*)Hook_Prompt, (void**)&fnPrompt, 50, "Terminatrix");
         mj->InstallHook(0x280660, 15, (void*)Hook_MenuBuilder, (void**)&fnMenuBuilder, 20, "Terminatrix");
         mj->InstallHook(0x97c070, 15, (void*)Hook_ElementFactory, (void**)&fnElementFactory, 20, "Terminatrix");
         mj->InstallHook(0x282110, 14, (void*)Hook_GridRefresh, (void**)&fnGridRefresh, 20, "Terminatrix");

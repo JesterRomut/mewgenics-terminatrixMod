@@ -14,7 +14,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 - Radio OGGs (hijacked by C-X)
 - Custom Portraits & In-Battle Sprites
 - Reward Items & Quest Events
-- Steven menu support (Beta, maybe there're bugs)
+- Resummon C-X at Steven (Beta)
 
 ## Installation
 
@@ -40,6 +40,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 ## Known Issues
 
 - Intro cutscene reuses the rematch cutscene: Full intro animation was out of budget, artist burned out
+- No reward after beating C-X on higher difficulty: haven't thought of what to add yet
 
 ## Source
 
