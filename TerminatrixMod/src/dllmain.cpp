@@ -127,7 +127,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
-        InitStevenTenthSlot(gameBase, &mj);
+        // InitStevenTenthSlot(gameBase, &mj);
 
         if (CSFCore_Resolve(&g_csf))
         {
