@@ -5,7 +5,7 @@
 
 ## v1.0.1
 
-- 将C-X追加进了Steven
+- 将C-X追加进了Steven（Beta，可能有Bug）
 - 添加了C-X的入侵图标
 - Fix：炸膛debuff不再叠加多层
 - Fix：同步英文对充能buff的描述为`受到大于1的伤害减少一层`

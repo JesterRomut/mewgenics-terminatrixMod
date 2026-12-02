@@ -14,6 +14,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 - Radio OGGs (hijacked by C-X)
 - Custom Portraits & In-Battle Sprites
 - Reward Items & Quest Events
+- Steven menu support (Beta, maybe there're bugs)
 
 ## Installation
 
@@ -38,7 +39,6 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 ## Known Issues
 
-- Not listed in Steven: Steven's list is hardcoded to the 9 vanilla House Bosses and cannot currently be expanded
 - Intro cutscene reuses the rematch cutscene: Full intro animation was out of budget, artist burned out
 
 ## Source
