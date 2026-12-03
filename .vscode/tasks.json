@@ -3,18 +3,9 @@
   "tasks": [
     {
       "label": "Build Terminatrix.dll",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-Command",
-        "$pf86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)'); $vswhere = \"$pf86\\Microsoft Visual Studio\\Installer\\vswhere.exe\"; $vcvars = $null; if (Test-Path $vswhere) { $inst = & $vswhere -latest -products * -property installationPath 2>$null; if ($inst -and (Test-Path \"$inst\\VC\\Auxiliary\\Build\\vcvars64.bat\")) { $vcvars = \"$inst\\VC\\Auxiliary\\Build\\vcvars64.bat\" } }; if (-not $vcvars) { $vcvars = @($env:ProgramFiles, $pf86, 'C:\\Program Files', 'D:\\Program Files', 'E:\\Program Files', 'C:\\Program Files (x86)', 'D:\\Program Files (x86)') | Select-Object -Unique | ForEach-Object { Resolve-Path \"$_\\Microsoft Visual Studio\\*\\*\\VC\\Auxiliary\\Build\\vcvars64.bat\" -ErrorAction SilentlyContinue } | Select-Object -First 1 -ExpandProperty Path }; if (-not $vcvars) { throw 'vcvars64.bat not found' }; $cache = 'TerminatrixMod/build/CMakeCache.txt'; if ((Test-Path $cache) -and -not (Select-String -Path $cache -Pattern 'CMAKE_GENERATOR:INTERNAL=Ninja' -Quiet)) { Remove-Item -Recurse -Force 'TerminatrixMod/build' }; cmd /c \"call `\"$vcvars`\" >nul && (if not exist TerminatrixMod\\build\\build.ninja cmake -S TerminatrixMod -B TerminatrixMod\\build -G Ninja -DCMAKE_BUILD_TYPE=Release) && cmake --build TerminatrixMod\\build --target Terminatrix\""
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "type": "cmake",
+      "command": "build",
+      "targets": ["Terminatrix"],
       "group": {
         "kind": "build",
         "isDefault": true
