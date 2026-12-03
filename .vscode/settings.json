@@ -1,5 +1,5 @@
 {
-  "conventionalCommits.scopes": ["readme", "asset", "combat", "text"],
+  "conventionalCommits.scopes": ["readme", "asset", "combat", "text", "todo"],
   "editor.tabSize": 4,
   "cmake.sourceDirectory": "${workspaceFolder}/TerminatrixMod",
   "cmake.buildDirectory": "${workspaceFolder}/TerminatrixMod/build",
