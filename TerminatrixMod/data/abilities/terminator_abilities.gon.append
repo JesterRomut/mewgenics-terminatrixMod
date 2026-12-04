@@ -95,12 +95,12 @@ TX_PlasmaCannon_Fire {
 
     cost {
         act_points 1
+        move_points 1
     }
 
     bonus_passives {
         AbilityEnabledIfHasStatus TX_PlasmaCharged
         AbilityEnabledIfNotHasStatus TX_CannonBroken
-        AbilityEnabledOncePerRound 1
     }
 
     graphics {
@@ -125,6 +125,8 @@ TX_PlasmaCannon_Fire {
 
     damage_instance {
         damage 30
+        custom_additional_ai_weight prefer_dont_move
+        ai_base_score 10
 
         effects {
             Stun 1
@@ -260,7 +262,6 @@ TX_Flamethrower {
             Fire
             Wind
         ]
-        ai_base_score 100
     }
 }
 
@@ -269,6 +270,15 @@ TX_MoveForCannon {
 
     bonus_passives {
         AbilityEnabledIfNotHasStatus TX_CannonBroken
+    }
+}
+
+TX_MoveForCharge {
+    variant_of TX_MoveForCannon
+
+    bonus_passives {
+        AbilityEnabledIfNotHasStatus TX_CannonBroken
+        AbilityEnabledIfNotHasStatus TX_PlasmaCharged
     }
 }
 

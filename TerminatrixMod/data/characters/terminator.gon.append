@@ -63,6 +63,7 @@ Terminatrix {
             TX_ShiftToAlice
             TX_ShiftToTrueCX
             TX_MoveForCannon
+            TX_MoveForCharge
             TX_SkinPeel_Stage1
             TX_SkinPeel_Stage2
             TX_SkinPeel_Stage3
@@ -193,7 +194,7 @@ Terminatrix {
 
                     virtual_abilities {
                         MoveFarForCannon {
-                            ability TX_MoveForCannon
+                            ability TX_MoveForCharge
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_far_distance
                         }
@@ -254,7 +255,7 @@ Terminatrix {
                     }
 
                     decision_weights terminator
-                    move_weights terminator_stay_close
+                    move_weights terminator_keep_distance_always_move
                 }
             }
 
@@ -310,7 +311,7 @@ Terminatrix {
 
                     virtual_abilities {
                         MoveFarForCannon {
-                            ability TX_MoveForCannon
+                            ability TX_MoveForCharge
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_far_distance
                         }
@@ -356,7 +357,7 @@ Terminatrix {
                     }
 
                     decision_weights terminator
-                    move_weights keep_close_distance_always_move
+                    move_weights keep_distance
                 }
             }
 
@@ -411,7 +412,7 @@ Terminatrix {
 
                     virtual_abilities {
                         MoveFarForCannon {
-                            ability TX_MoveForCannon
+                            ability TX_MoveForCharge
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_far_distance
                         }
@@ -468,7 +469,7 @@ Terminatrix {
                     }
 
                     decision_weights default
-                    move_weights stay_close_always_move
+                    move_weights stay_close
                 }
             }
 
@@ -523,7 +524,7 @@ Terminatrix {
 
                     virtual_abilities {
                         MoveFarForCannon {
-                            ability TX_MoveForCannon
+                            ability TX_MoveForCharge
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_far_distance
                         }
@@ -580,7 +581,7 @@ Terminatrix {
                     }
 
                     decision_weights terminator
-                    move_weights stay_close_always_move
+                    move_weights stay_close
                 }
             }
 
@@ -634,7 +635,7 @@ Terminatrix {
                     fallback_advances_pattern true
                     virtual_abilities {
                         MoveFarForCannon {
-                            ability TX_MoveForCannon
+                            ability TX_MoveForCharge
                             move_for_ability TX_PlasmaCannon_Fire
                             move_weights keep_distance
                         }
@@ -687,7 +688,7 @@ Terminatrix {
                     }
 
                     decision_weights terminator
-                    move_weights keep_distance_always_move
+                    move_weights keep_distance
                 }
             }
         }

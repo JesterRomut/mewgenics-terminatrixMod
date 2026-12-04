@@ -4,5 +4,6 @@ tx_no_move_for_cannon {
     distance_to_character 0
     preferred_distance 0
     total_distance_moved -1000
+    cap_total_distance_moved 0
     face_closest_enemy 0
 }
