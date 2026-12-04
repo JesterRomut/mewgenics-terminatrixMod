@@ -1,5 +1,7 @@
 # C-X Mod
 
+![Insert text here](stages_preview.png)
+
 **C-X** is a new robotic cat with a liquid metal skin over a metal alloy endoskeleton. In her House Boss battle, she shapeshifts into mini-boss cats you have encountered and wields their abilities.
 
 She carries a devastating **Plasma Cannon**—strike C-X while she's charged to deplete her charges and permanently disable the cannon.

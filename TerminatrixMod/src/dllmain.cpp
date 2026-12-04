@@ -20,11 +20,8 @@ static CSFCoreAPI g_csf;
 static uintptr_t g_gameBase = 0;
 
 typedef void(__fastcall *StrCtor_t)(void *strBuf, const char *s);
-typedef void(__fastcall *TriggerAbilityFromPassive_t)(void *passive, void *strBufAbilityName, bool arg3, bool immediate);
 typedef bool(__fastcall *Equipment_IsQuestItem_t)(const void *item);
 
-static StrCtor_t fnStrCtor = nullptr;
-static TriggerAbilityFromPassive_t fnTriggerAbilityFromPassive = nullptr;
 static Equipment_IsQuestItem_t fnEquipment_IsQuestItem_Trampoline = nullptr;
 
 static const char *ReadMsvcStdString(const void *pStr)
@@ -67,11 +64,6 @@ void __fastcall TX_Cannon_OnDamage(void *self, void *report)
     if (*pStacks <= 0)
         return;
 
-    if (mj.Log)
-    {
-        mj.Log(MOD_NAME, "meltdown cb: stacks %d hp %d sh %d", *pStacks, hpDmg, shieldDmg);
-    }
-
     *pStacks -= 1;
     if (*pStacks <= 0)
     {
@@ -112,19 +104,6 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
         {
             mj.InstallHook(0x2ddfe0, 0x10, (void *)Hook_Equipment_IsQuestItem, (void **)&fnEquipment_IsQuestItem_Trampoline, 20, MOD_NAME);
         }
-
-        /*
-         * std::string constructor in Mewgenics v1.1.21239.
-         * RVA 0x52af0.
-         */
-        fnStrCtor = (StrCtor_t)(gameBase + 0x52af0);
-        /*
-         * Passive::TriggerAbility in Mewgenics v1.1.21239.
-         * RVA 0x76ab80.
-         * Resolves ability by name on bearer character, builds ability action and enqueues into event queue.
-         * Callee destructs std::string passed in rdx.
-         */
-        fnTriggerAbilityFromPassive = (TriggerAbilityFromPassive_t)(gameBase + 0x76ab80);
 
         InitMCPFTransformPatch(gameBase, &mj);
         InitStevenTenthSlot(gameBase, &mj);
