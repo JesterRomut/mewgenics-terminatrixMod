@@ -1,0 +1,11 @@
+TXLiquidMetalSpurt {
+    variant_of GibsBloodSpurt
+    movieclip ParticleTXLiquidMetal
+}
+
+Gibs_tx_liquidmetal {
+    variant_of Gibs_blob
+    spurt TXLiquidMetalSpurt
+    emit_amount 3
+    movieclip Gibs_TXLiquidMetal
+}

@@ -564,7 +564,7 @@ TX_SkinPeel_Stage1 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body
                 head @cx_head_stage.1
@@ -600,7 +600,7 @@ TX_SkinPeel_Stage2 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.1
                 head @cx_head_stage.2
@@ -636,7 +636,7 @@ TX_SkinPeel_Stage3 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.1
                 head @cx_head_stage.3
@@ -672,7 +672,7 @@ TX_SkinPeel_Stage4 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.2
                 head @cx_head_stage.4
@@ -708,7 +708,7 @@ TX_SkinPeel_Stage5 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.2
                 head @cx_head_stage.5
@@ -744,7 +744,7 @@ TX_SkinPeel_Stage6 {
     damage_instance {
         ai_base_score -9999
         effects {
-            ParticleBurst Gibs_terminatorskin
+            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 texture @cx_texture
                 head @cx_head_peeled
