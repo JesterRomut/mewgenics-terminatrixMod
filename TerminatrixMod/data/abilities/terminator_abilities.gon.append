@@ -549,7 +549,7 @@ TX_ShiftToTrueCX {
     }
 }
 
-TX_SkinPeel_Stage1 {
+TX_SkinPeel_Base {
     template self_buff
 
     cost {
@@ -557,6 +557,7 @@ TX_SkinPeel_Stage1 {
     }
 
     graphics {
+        animation none
         particle none
         dont_visualize_ai true
     }
@@ -565,6 +566,15 @@ TX_SkinPeel_Stage1 {
         ai_base_score -9999
         effects {
             ParticleBurst Gibs_tx_liquidmetal
+        }
+    }
+}
+
+TX_SkinPeel_Stage1 {
+    variant_of TX_SkinPeel_Base
+
+    damage_instance {
+        effects {
             CatPartsTransform {
                 body @cx_body
                 head @cx_head_stage.1
@@ -586,21 +596,10 @@ TX_SkinPeel_Stage1 {
 }
 
 TX_SkinPeel_Stage2 {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
+    variant_of TX_SkinPeel_Base
 
     damage_instance {
-        ai_base_score -9999
         effects {
-            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.1
                 head @cx_head_stage.2
@@ -622,21 +621,10 @@ TX_SkinPeel_Stage2 {
 }
 
 TX_SkinPeel_Stage3 {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
+    variant_of TX_SkinPeel_Base
 
     damage_instance {
-        ai_base_score -9999
         effects {
-            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.1
                 head @cx_head_stage.3
@@ -658,21 +646,10 @@ TX_SkinPeel_Stage3 {
 }
 
 TX_SkinPeel_Stage4 {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
+    variant_of TX_SkinPeel_Base
 
     damage_instance {
-        ai_base_score -9999
         effects {
-            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.2
                 head @cx_head_stage.4
@@ -694,21 +671,10 @@ TX_SkinPeel_Stage4 {
 }
 
 TX_SkinPeel_Stage5 {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
+    variant_of TX_SkinPeel_Base
 
     damage_instance {
-        ai_base_score -9999
         effects {
-            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 body @cx_body_stage.2
                 head @cx_head_stage.5
@@ -730,21 +696,10 @@ TX_SkinPeel_Stage5 {
 }
 
 TX_SkinPeel_Stage6 {
-    template self_buff
-
-    cost {
-        cantrip true
-    }
-
-    graphics {
-        particle none
-        dont_visualize_ai true
-    }
+    variant_of TX_SkinPeel_Base
 
     damage_instance {
-        ai_base_score -9999
         effects {
-            ParticleBurst Gibs_tx_liquidmetal
             CatPartsTransform {
                 texture @cx_texture
                 head @cx_head_peeled
