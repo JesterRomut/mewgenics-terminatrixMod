@@ -210,6 +210,8 @@ TX_CircularSaw {
 
     target {
         max_range 1+bonus_melee_range
+        restrictions must_have_enemy
+        aoe_restrictions must_have_line_of_sight_unpurgable
         multihit 2
     }
 
