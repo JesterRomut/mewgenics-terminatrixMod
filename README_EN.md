@@ -10,14 +10,6 @@ Beyond the cannon, C-X is armed with a flamethrower, a circular saw, and more. M
 
 She can also inject nanomachines to take control of other machines. After defeating C-X, you can use this technology to recruit friendly robotic cats to your side.
 
-- 4 Miniboss Forms (Lucy, Morana, Marshmallow, and Alice)
-- 7-Stage Costume Effect: Liquid metal peels away exposing her endoskeleton underneath
-- Custom Animations
-- Radio OGGs (hijacked by C-X)
-- Custom Portraits & In-Battle Sprites
-- Reward Items & Quest Events
-- Resummon C-X at Steven (Beta)
-
 ## Installation
 
 1. Requires **Mewtator** and **Mewjector** (Remember to launch the game from Mewtator!)
@@ -28,23 +20,62 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 ## How to Fight
 
+### House Boss
+
 - New Save: Defeat Hitler III
 - Existing Save (after defeating Hitler III): Complete any adventure
-- **Cheat**: Enter `TriggerProgressionUnlock debug_unlock_terminatrix` to queue C-X into the House Boss countdown
+- **Cheat**: Enter `TriggerProgressionUnlock debug_unlock_terminatrix` in the console to queue C-X into the House Boss countdown
+
+### Debug
+
 - **Any Combat** (e.g., Combat Debug from the Mewgenics Debug page): Enter `spawn Terminatrix` in the console
-- **Event Debug**: Enter `Debug_FightTerminatrix` and pick the option to jump straight into the House Boss map
+- **Event**: `Debug_FightTerminatrix` — pick the option to jump straight into the House Boss map
+
+## Combat Mechanics
+
+### Plasma Cannon
+
+- On C-X's last turn of each round, if she has charge stacks and a cat is in range, she fires the Plasma Cannon in a straight line for 30 damage + Stun. She does not move before firing, so it can be dodged.
+- C-X normally charges at the start of each round, gaining 12 charge stacks.
+- Taking more than 1 damage while charged removes 1 stack. Depleting all stacks causes the cannon to misfire—disabling it for the rest of the battle and stunning her for 1 turn.
+- *If C-X doesn't fire at the end of a round, her remaining stacks carry over to the next round, and she won't recharge at the start of that round. You can use this to finish breaking her cannon.*
+
+### Shapeshift: C-1000-like Mechanics
+
+- C-X shapeshifts into Lucy, Marshmallow, Morana, and Alice, using each class's abilities. Transforming clears her debuffs and grants 25 Brace stacks; each hit removes 1 Brace, and losing all stacks forces her back into her base form.
+- Once she has cycled through all four forms, she stops shapeshifting and only attacks with her Plasma Cannon (if available), flamethrower, and circular saw.
+- *C-X has no Brace in her base form, so go all out.*
+
+### C-800-like Mechanics
+
+- Every time one of your cats uses an ability, C-X moves 1 tile closer. Once adjacent, she charms that cat for 1 turn (does not stack).
+- While in her base form, her liquid metal skin peels away as her HP drops, eventually exposing her full endoskeleton.
 
 ## How to be friend
 
 - Defeating C-X rewards a quest item that lets a friendly C-800 join your party
 - Equip the quest item and find friendly C-X at the Glowing Orb in The End or the Volcano in Jurassic
+- Couldn't think of a proper questline yet, so enjoy brainwashing Terminators in the meantime
 
 ## Known Issues
 
 - Intro cutscene reuses the rematch cutscene: Full intro animation was out of budget, artist burned out
 - No reward after beating C-X on higher difficulty: haven't thought of what to add yet
 
+## Feedback & Bug Reporting
+
+Github Issues
+
+Discord：[Join](https://discord.gg/7A7eQuVT8a)
+
+## Credits
+
+Kernschmelze\
+ADK
+
+Skynet (LLM): Decompilation & code only
+
 ## Source
 
-- **Code**: PolyForm Noncommercial 1.0.0
-- **Art Assets**: CC-BY-NC-SA
+Code: PolyForm Noncommercial 1.0.0\
+Art Assets: CC-BY-NC-SA

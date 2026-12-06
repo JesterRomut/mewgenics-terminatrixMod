@@ -1,0 +1,11 @@
+---
+alwaysApply: false
+globs: "{README_EN.md,TerminatrixMod/data/text/combined.csv.append}"
+description: 当需要翻译/本地化内容时, 你应该参考本文件
+---
+注意你做的是本地化，不是机翻
+要符合人类的书写习惯和口头用语，尽量简洁描述少用冗长语言
+不准生搬硬套中文语境。有些东西在其它语言里就是不存在，以目标受众优先
+  比如说翻译“纪律像张弓，时刻不能松”，笨比AI就会翻译成discipline is like a bow and should not loose这种话，然后歪果仁看了狗屁不通
+  标语就是朗朗上口用来记着的 翻译比喻反而是舍本逐末
+如果有不懂的语境，跟用户讨论
