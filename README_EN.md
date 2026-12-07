@@ -74,7 +74,7 @@ Discord：[Join](https://discord.gg/7A7eQuVT8a)
 Kernschmelze\
 ADK
 
-Skynet (LLM): Decompilation & code only
+Skynet (LLM): Decompilation, code and translation only
 
 ## Source
 
