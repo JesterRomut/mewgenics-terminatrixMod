@@ -8,7 +8,7 @@ She carries a devastating **Plasma Cannon**—strike C-X while she's charged to 
 
 Beyond the cannon, C-X is armed with a flamethrower, a circular saw, and more. Most notably, the fur on her ears and tail disperses pheromones, so watch out when she's getting close!
 
-She can also inject nanomachines to take control of other machines. After defeating C-X, you can use this technology to recruit friendly robotic cats to your side.
+She can also inject nanomachines to take control of other machines (in combat this overlaps with her charm ability, so it's lore-only). After defeating C-X, you can use this technology to recruit friendly robotic cats to your side.
 
 ## Installation
 
@@ -37,7 +37,7 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 - On C-X's last turn of each round, if she has charge stacks and a cat is in range, she fires the Plasma Cannon in a straight line for 30 damage + Stun. She does not move before firing, so it can be dodged.
 - C-X normally charges at the start of each round, gaining 12 charge stacks.
-- Taking more than 1 damage while charged removes 1 stack. Depleting all stacks causes the cannon to misfire—disabling it for the rest of the battle and stunning her for 1 turn.
+- Taking more than 1 damage while charged removes 1 stack. Depleting all stacks causes the cannon to misfire, disabling it for the rest of the battle and stunning her for 1 turn.
 - *If C-X doesn't fire at the end of a round, her remaining stacks carry over to the next round, and she won't recharge at the start of that round. You can use this to finish breaking her cannon.*
 
 ### Shapeshift: C-1000-like Mechanics
@@ -48,8 +48,9 @@ She can also inject nanomachines to take control of other machines. After defeat
 
 ### C-800-like Mechanics
 
-- Every time one of your cats uses an ability, C-X moves 1 tile closer. Once adjacent, she charms that cat for 1 turn (does not stack).
 - While in her base form, her liquid metal skin peels away as her HP drops, eventually exposing her full endoskeleton.
+- Every time one of your cats uses an ability, C-X moves 1 tile closer. Once adjacent, she charms that cat for 1 turn and reduces its Strength and Dexterity by 1. Charm does not stack, but the Strength and Dexterity debuff does.
+- *The Strength and Dexterity reduction means stat-reliant cats deal less damage to your team while charmed... at the cost of lower damage output afterward!*
 
 ## How to be friend
 
