@@ -76,25 +76,26 @@ ENEMY_TERMINATOR1FRIENDLY_DESC,"Old. Not obsolete.",,,,,,,,,,老了，但没过�
 ENEMY_TERMINATRIXFRIENDLY_DESC,"I like these cats.",,,,,,,,,,我喜欢这些猫。
 ENEMY_TERMINATOR2FRIENDLY_DESC,"Say... that's a nice cat.",,,,,,,,,,话说……这只猫真不错。
 QUEST_BEGIN_C1000COLLAR,You found "Nanomachine Injector 1K"!,,,,,,,,,,你获得了“纳米机械注射器1K”！
-QUEST_BEGIN_C1000COLLAR_UPGRADED,C-1000 has become more of a team player!,,,,,,,,,,C-1000变得更团队了！
+QUEST_BEGIN_C1000COLLAR_UPGRADED,C-1000 learned teamwork!,,,,,,,,,,C-1000变得更团队了！
 ITEM_C1000COLLAR_NAME,Nanomachine Injector 1K,,,,,,,,,,纳米机械注射器1K
 ITEM_C1000COLLAR_DESC,"A reprogrammed C-1000 arrives to fight alongside you. Take it to the Rift.
 
-...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。
-
-将它带去裂隙。
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。将它带去裂隙。
 
 ……当然，你可以把它丢在家里。"
 ITEM_C1000COLLAR_UPGRADED_NAME,Nanomachine Injector 1K+,,,,,,,,,,纳米机械注射器1K+
-ITEM_C1000COLLAR_UPGRADED_DESC,"A reprogrammed C-1000 arrives to fight alongside you. Now it's more of a team player.
+ITEM_C1000COLLAR_UPGRADED_DESC,"A reprogrammed C-1000 arrives to fight alongside you. It can copy your cats now.
 
-...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。现在它更团队了。
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。现在它会变成你的猫了。
 
 ……当然，你可以把它丢在家里。"
-QEVENT_THEHEAD_C1000_ANSW,Expose C-1000 to the Rift,,,,,,,,,,让C-1000接触裂隙
-QEVENT_THEHEAD_C1000_REW,"{catname} holds out the Nanomachine Injector 1K toward the Rift. C-1000's liquid metal ripples with chaotic energy, then settles into a familiar shape.
+QEVENT_THEHEAD_C1000_ANSW,Have C-1000 inspect,,,,,,,,,,让C-1000检查
+QEVENT_THEHEAD_C1000_PRE,C-1000 steps up to inspect the head...,,,,,,,,,,C-1000凑上去仔细打量起那颗头……
+QEVENT_THEHEAD_C1000_REW,"C-1000 pokes around the head for a bit, and something clicks.
 
-Its mimicry protocol has been rewritten—now it can copy your cats!",,,,,,,,,,""
+It finally figured out how to copy your cats!",,,,,,,,,,"C-1000凑近打量了那颗头一阵，像是突然开窍了。
+
+它终于学会变成队友了！"
 
 EABILITY_TX_PLASMACHG_DESC,Overcharges the plasma cannon for one shot. Each hit taken drains 1 charge; at 0 the cannon melts down.,,,,,,,,,,等离子炮超量充能，储备一发强力炮击。每次受击损失1层充能，归零时炮体熔毁。
 EABILITY_TX_PLASMAFIRE_DESC,Fires a line of plasma. 20 damage and always stuns. Requires Plasma Charged.,,,,,,,,,,沿直线发射等离子炮，20点伤害并必定眩晕。需要等离子炮充能。

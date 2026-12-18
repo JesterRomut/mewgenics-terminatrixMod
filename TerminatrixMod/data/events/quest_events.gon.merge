@@ -67,11 +67,8 @@ Quest_DimensionXRift {
                 }
 
                 good {
-                    prompt "QEVENT_THEHEAD_C1000_REW"
-                    complete_item_quest C1000Collar
-                    lose_specific_item C1000Collar
-                    trigger_adventure_unlock quest_begin_c1000collar_upgraded
-                    gain_familiar Terminator2FamiliarUpgraded
+                    prompt "QEVENT_THEHEAD_C1000_PRE"
+                    event_now_same_cat Quest_RiftC1000Upgrade
                 }
             }
         }

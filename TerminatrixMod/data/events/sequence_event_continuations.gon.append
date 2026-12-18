@@ -139,3 +139,27 @@ Quest_CXTheEnd_Stage2 {
         }
     }
 }
+
+Quest_RiftC1000Upgrade {
+    intro {
+        title "QEVENT_THEHEAD_NAME"
+        cat_choice random
+        choose_cat_with_item C1000Collar
+        subject_clip EventSubject
+        subject_frame cx_upgradec1000
+        event_clip NonWheelEvent
+    }
+
+    main {
+        goto end
+
+        outcome {
+            play_animation [resultGood .5]
+            prompt "QEVENT_THEHEAD_C1000_REW"
+            complete_item_quest C1000Collar
+            lose_specific_item C1000Collar
+            trigger_adventure_unlock quest_begin_c1000collar_upgraded
+            gain_familiar Terminator2FamiliarUpgraded
+        }
+    }
+}
