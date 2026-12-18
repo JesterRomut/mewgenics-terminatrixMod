@@ -86,10 +86,10 @@ QEVENT_VOLCANO_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800�
 QEVENT_GLOWINGORB_CX_ANSW,Search the surrounding area,,,,,,,,,,搜寻附近的区域
 QEVENT_GLOWINGORB_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-800在附近捕捉到了熟悉的信号……
 QEVENT_THEHEAD_C1000_ANSW,Have C-1000 inspect,,,,,,,,,,让C-1000检查
-QEVENT_THEHEAD_C1000_PRE,C-1000 steps up to inspect the head...,,,,,,,,,,C-1000凑上去仔细打量起那颗头……
+QEVENT_THEHEAD_C1000_PRE,C-1000 steps up to inspect the head...,,,,,,,,,,C-1000上去检查起那颗头……
 QEVENT_THEHEAD_C1000_REW,"C-1000 pokes around the head for a bit, and something clicks.
 
-It finally figured out how to copy allied cats!",,,,,,,,,,"C-1000凑近打量了那颗头一阵，像是突然开窍了。
+It finally figured out how to copy allied cats!",,,,,,,,,,"C-1000凑近打量了那颗头一阵，突然开窍了。
 
 它终于学会变成队友了！"
 SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX,C-X,,,,,,,,,,C-X
