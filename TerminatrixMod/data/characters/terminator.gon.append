@@ -770,7 +770,7 @@ Terminator2FamiliarUpgraded {
     variant_of Terminator2
 
     graphics {
-        tooltip "ENEMY_TERMINATOR2FRIENDLY_DESC"
+        tooltip "ENEMY_TERMINATOR2FRIENDLYUPGRADED_DESC"
     }
 
     properties {
