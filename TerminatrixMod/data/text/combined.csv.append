@@ -24,9 +24,7 @@ CUTSCENE_TERMINATRIX_REMATCH,C-X is coming for you!,,,,,,,,,,C-X正为你而来�
 QUEST_BEGIN_C800COLLAR,You found "Nanomachine Injector"!,,,,,,,,,,你获得了“纳米机械注射器”！
 QUEST_BEGIN_CXCOLLAR,You found "Nanomachine Injector X"!,,,,,,,,,,你获得了“纳米机械注射器X”！
 ITEM_C800COLLAR_NAME,Nanomachine Injector,,,,,,,,,,纳米机械注射器
-ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you.
-
-Take it to the distant past or future.
+ITEM_C800COLLAR_DESC,"A reprogrammed C-800 arrives to fight alongside you. Take it to the distant past or future.
 
 ...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-800会协助战斗。
 
@@ -76,6 +74,15 @@ QEVENT_GLOWINGORB_CX_REW,C-800 picks up a familiar signal nearby...,,,,,,,,,,C-8
 SAVE_FILE_FIGHT_HOUSEBOSS_TERMINATRIX,C-X,,,,,,,,,,C-X
 ENEMY_TERMINATOR1FRIENDLY_DESC,"Old. Not obsolete.",,,,,,,,,,老了，但没过时。
 ENEMY_TERMINATRIXFRIENDLY_DESC,"I like these cats.",,,,,,,,,,我喜欢这些猫。
+ENEMY_TERMINATOR2FRIENDLY_DESC,"Say... that's a nice cat.",,,,,,,,,,话说……这只猫真不错。
+QUEST_BEGIN_C1000COLLAR,You found "Nanomachine Injector 1K"!,,,,,,,,,,你获得了“纳米机械注射器1K”！
+ITEM_C1000COLLAR_NAME,Nanomachine Injector 1K,,,,,,,,,,纳米机械注射器1K
+ITEM_C1000COLLAR_DESC,"A reprogrammed C-1000 arrives to fight alongside you.
+
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。
+
+……当然，你可以把它丢在家里。"
+
 EABILITY_TX_PLASMACHG_DESC,Overcharges the plasma cannon for one shot. Each hit taken drains 1 charge; at 0 the cannon melts down.,,,,,,,,,,等离子炮超量充能，储备一发强力炮击。每次受击损失1层充能，归零时炮体熔毁。
 EABILITY_TX_PLASMAFIRE_DESC,Fires a line of plasma. 20 damage and always stuns. Requires Plasma Charged.,,,,,,,,,,沿直线发射等离子炮，20点伤害并必定眩晕。需要等离子炮充能。
 EABILITY_TX_CHARM_DESC,Releases pheromones that charm an adjacent enemy.,,,,,,,,,,释放信息素，魅惑相邻的一名敌人。
@@ -86,11 +93,3 @@ EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重�
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。
 EABILITY_TX_SHIFTALICE_DESC,Reconfigures into the Alice chassis.,,,,,,,,,,重构为爱丽丝形态。
 POPUP_TRY_RESUMMON_TX,Do you wish to resummon the C-X?,,,,,,,,,,要​再次​召唤​C-X​吗？
-ENEMY_TERMINATOR2FRIENDLY_DESC,"Say... that's a nice cat.",,,,,,,,,,话说……这只猫真不错。
-QUEST_BEGIN_C1000COLLAR,You found "Nanomachine Injector 1000"!,,,,,,,,,,你获得了“纳米机械注射器1000”！
-ITEM_C1000COLLAR_NAME,Nanomachine Injector 1000,,,,,,,,,,纳米机械注射器1000
-ITEM_C1000COLLAR_DESC,"A reprogrammed C-1000 arrives to fight alongside you.
-
-...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。
-
-……当然，你可以把它丢在家里。"
