@@ -1,12 +1,11 @@
-Mewgenics C-X Terminatrix Mod
+Mewgenics内容mod，继原版就有的C-800和C-1000后加入C-X，你知道T-X是谁
 
-内容mod，继原版就有的C-800和C-1000后加入C-X，你知道T-X是谁
-
-@.agents/rules/coding.mdc
+@.agents/rules/coding.mdc ：写代码要看
+@.agents/rules/localization.mdc ：写中文之外的语言时要看
 
 结构:
   csp/：美术资产源文件，不要动
-  .reference/：解包原版或其它mod的地方
+  .reference/：解包原版或其它mod的地方，不要传Git
   TerminatrixMod/：主要文件夹
 
 技术栈:

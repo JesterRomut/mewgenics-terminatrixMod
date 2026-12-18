@@ -56,12 +56,19 @@ She can also inject nanomachines to take control of other machines (in combat th
 
 - Defeating C-X rewards a quest item that lets a friendly C-800 join your party
 - Equip the quest item and find friendly C-X at the Glowing Orb in The End or the Volcano in Jurassic
-- Couldn't think of a proper questline yet, so enjoy brainwashing Terminators in the meantime
+- *Couldn't think of a proper questline yet, so enjoy brainwashing Terminators in the meantime*
+
+### Friendly C-1000 (Added in v1.1.0)
+
+- Defeating C-X on Hard difficulty rewards a quest item that lets a friendly C-1000 join your party
+- By default, the friendly C-1000 keeps its original AI—but since adventure enemies rarely include player cats, its shapeshifting is practically useless
+- Take the friendly C-1000 to the Rift and clear its event to upgrade its AI, permanently teaching it to shapeshift into your allied cats
+- *C-1000's kit was built purely to counter player cats, it even loses to C-800 in a head-to-head. So this mod adds an ally-copying upgrade to keep it viable.*
 
 ## Known Issues
 
 - Intro cutscene reuses the rematch cutscene: Full intro animation was out of budget, artist burned out
-- No reward after beating C-X on higher difficulty: haven't thought of what to add yet
+- No rewards for beating C-X above Hard difficulty: haven't thought of what to add yet
 
 ## Feedback & Bug Reporting
 
