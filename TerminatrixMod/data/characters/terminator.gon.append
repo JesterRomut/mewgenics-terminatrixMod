@@ -751,3 +751,49 @@ TerminatrixFamiliarFormDone {
         }
     }
 }
+
+Terminator2Familiar {
+    variant_of Terminator2
+
+    graphics {
+        tooltip "ENEMY_TERMINATOR2FRIENDLY_DESC"
+    }
+
+    properties {
+        faction allies
+        inherit_faction true
+        kill_required false
+    }
+
+    abilities {
+        spells [
+            DoNothing
+            DoNothing
+            DoNothing
+            DoNothing
+            DoNothing
+
+            T2CloneFriendly
+            T2UnClone
+            T2GoopRun
+        ]
+    }
+
+    passives {
+        FormChanger {
+            Default {
+                ai {
+                    brain PatternBrain
+                    end_turn_on_formswitch true
+
+                    pattern {
+                        do_all [*T2CloneFriendly *attack move]
+                    }
+
+                    decision_weights terminator
+                    move_weights stay_near_allies
+                }
+            }
+        }
+    }
+}

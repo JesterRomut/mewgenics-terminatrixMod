@@ -86,3 +86,11 @@ EABILITY_TX_SHIFTMORANA_DESC,Reconfigures into the Morana chassis.,,,,,,,,,,重�
 EABILITY_TX_SHIFTMARSHMALLOW_DESC,Reconfigures into the Marshmallow chassis.,,,,,,,,,,重构为棉花糖形态。
 EABILITY_TX_SHIFTALICE_DESC,Reconfigures into the Alice chassis.,,,,,,,,,,重构为爱丽丝形态。
 POPUP_TRY_RESUMMON_TX,Do you wish to resummon the C-X?,,,,,,,,,,要​再次​召唤​C-X​吗？
+ENEMY_TERMINATOR2FRIENDLY_DESC,"Say... that's a nice cat.",,,,,,,,,,话说……这只猫真不错。
+QUEST_BEGIN_C1000COLLAR,You found "Nanomachine Injector 1000"!,,,,,,,,,,你获得了“纳米机械注射器1000”！
+ITEM_C1000COLLAR_NAME,Nanomachine Injector 1000,,,,,,,,,,纳米机械注射器1000
+ITEM_C1000COLLAR_DESC,"A reprogrammed C-1000 arrives to fight alongside you.
+
+...Of course, you can leave it at home.",,,,,,,,,,"被重编程的C-1000会协助战斗。
+
+……当然，你可以把它丢在家里。"

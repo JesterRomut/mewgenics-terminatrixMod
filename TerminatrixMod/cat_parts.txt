@@ -42,3 +42,4 @@ cx_texture = texture terminatrix.parts 1
 
 c800_collar = trinket terminatrix.items 1
 cx_collar = trinket terminatrix.items 2
+c1000_collar = trinket terminatrix.items 3

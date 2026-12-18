@@ -41,7 +41,7 @@ static bool __fastcall Hook_Equipment_IsQuestItem(const void *item)
     if (item && g_gameBase && (uintptr_t)TX_RETURN_ADDRESS() == (g_gameBase + 0x34dd3b))
     {
         const char *id = ReadMsvcStdString((const char *)item + 8);
-        if (id && (strcmp(id, "C800Collar") == 0 || strcmp(id, "CXCollar") == 0))
+        if (id && (strcmp(id, "C800Collar") == 0 || strcmp(id, "CXCollar") == 0 || strcmp(id, "C1000Collar") == 0))
         {
             return false;
         }

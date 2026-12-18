@@ -730,3 +730,34 @@ TX_SkinPeel_Stage6 {
         }
     }
 }
+
+T2CloneFriendly {
+    template targeted_status
+
+    graphics {
+        animation liquidclone
+    }
+
+    target {
+        min_range 1
+        max_range 1
+        restrictions [must_have_ally must_have_player_cat]
+    }
+
+    damage_instance {
+        damage 0
+
+        effects {
+            Conditional_PlayerCat {
+                ApplyToSource {
+                    Cleanse 0
+                    RemoveStatus DodgeChance_Status
+                    RemoveStatus SpeedUp_WithoutInitiative
+                }
+
+                T2CopyCat 1
+                GenericBuff 999999
+            }
+        }
+    }
+}
