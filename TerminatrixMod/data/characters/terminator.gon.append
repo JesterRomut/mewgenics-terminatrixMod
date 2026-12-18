@@ -764,6 +764,20 @@ Terminator2Familiar {
         inherit_faction true
         kill_required false
     }
+}
+
+Terminator2FamiliarUpgraded {
+    variant_of Terminator2
+
+    graphics {
+        tooltip "ENEMY_TERMINATOR2FRIENDLY_DESC"
+    }
+
+    properties {
+        faction allies
+        inherit_faction true
+        kill_required false
+    }
 
     abilities {
         spells [

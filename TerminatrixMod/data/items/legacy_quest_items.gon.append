@@ -43,6 +43,8 @@ C1000Collar {
     frame @c1000_collar
     quest_item true
     legacy_quest true
+    hint_destination dimensionx
+    hint_prerequisite_flag mapflag_DimensionXUnlocked
     rarity quest
     indestructible true
     set Used
@@ -50,6 +52,25 @@ C1000Collar {
     passives {
         SpawnItemLinkedFamiliar {
             object Terminator2Familiar
+            break_on_pop_only true
+        }
+    }
+}
+
+C1000CollarUpgraded {
+    name "ITEM_C1000COLLAR_UPGRADED_NAME"
+    desc "ITEM_C1000COLLAR_UPGRADED_DESC"
+    kind trinket
+    frame @c1000_collar
+    quest_item true
+    legacy_quest true
+    rarity quest
+    indestructible true
+    set Used
+
+    passives {
+        SpawnItemLinkedFamiliar {
+            object Terminator2FamiliarUpgraded
             break_on_pop_only true
         }
     }

@@ -49,3 +49,31 @@ Quest_Orb {
         }
     }
 }
+
+Quest_DimensionXRift {
+    intro {
+        choose_cat_with_item [SignalAmplifier JarOfRadiatedBlood C1000Collar]
+    }
+
+    main {
+        options {
+            upgrade_c1000 {
+                label "QEVENT_THEHEAD_C1000_ANSW"
+                stat quest
+                animation choice_misc
+
+                requirements {
+                    cat_has_item_equipped C1000Collar
+                }
+
+                good {
+                    prompt "QEVENT_THEHEAD_C1000_REW"
+                    complete_item_quest C1000Collar
+                    lose_specific_item C1000Collar
+                    trigger_adventure_unlock quest_begin_c1000collar_upgraded
+                    gain_familiar Terminator2FamiliarUpgraded
+                }
+            }
+        }
+    }
+}

@@ -43,6 +43,15 @@ quest_begin_c1000collar {
     }
 }
 
+quest_begin_c1000collar_upgraded {
+    unlock_quest_item C1000CollarUpgraded
+    popup {
+        prompt QUEST_BEGIN_C1000COLLAR_UPGRADED
+        frame QuestUnlock_KaijuCollar
+        immediate true
+    }
+}
+
 /* 本地补：C-X 家园 boss 的进度解锁（合作者新版还没接，先用这条，等她的正式解锁条件）
    ⚠️ 临时方案：A哥 2026-11-27 明确说"希三和 C-X 谁先"属于他的自作主张，**最终顺序要合作者（Kernschmelze）定**。
    当前取"C-X 排在 Hilter III（term_3）之后"：
