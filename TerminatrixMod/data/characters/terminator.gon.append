@@ -802,15 +802,23 @@ Terminator2FamiliarUpgraded {
         FormChanger {
             Default {
                 ai {
+                    virtual_abilities {
+                        MoveToCloneCat {
+                            ability move
+                            move_for_ability T2CloneFriendly
+                            move_weights stay_near_allies
+                        }
+                    }
+
                     brain PatternBrain
                     end_turn_on_formswitch true
 
                     pattern {
-                        do_all [*T2CloneFriendly *attack move]
+                        do_all [*T2CloneFriendly MoveToCloneCat *T2CloneFriendly *attack move]
                     }
 
                     decision_weights terminator
-                    move_weights stay_near_allies
+                    move_weights stay_close
                 }
             }
         }
