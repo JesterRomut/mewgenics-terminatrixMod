@@ -40,7 +40,7 @@ Terminatrix {
         base_mana_regen 999
         faction enemies
         movement 4
-        banned_elite_buffs [Tough Mad Static]
+        banned_elite_buffs [Tough Mad]
         round_start_bonus_turns 1
         dispersed_bonus_turns 2
         dispersed_bonus_turns_consider_initiative false
@@ -712,6 +712,7 @@ Terminator1Familiar {
         faction allies
         inherit_faction true
         kill_required false
+        banned_elite_buffs [Mad Twin]
     }
 }
 
@@ -726,6 +727,7 @@ TerminatrixFamiliar {
         faction allies
         inherit_faction true
         kill_required false
+        banned_elite_buffs [Tough Mad Twin]
     }
 }
 
@@ -740,6 +742,7 @@ TerminatrixFamiliarFormDone {
         faction allies
         inherit_faction true
         kill_required false
+        banned_elite_buffs [Tough Mad Twin]
     }
 
     passives {
@@ -763,6 +766,7 @@ Terminator2Familiar {
         faction allies
         inherit_faction true
         kill_required false
+        banned_elite_buffs [Mad Twin]
     }
 }
 
@@ -777,6 +781,7 @@ Terminator2FamiliarUpgraded {
         faction allies
         inherit_faction true
         kill_required false
+        banned_elite_buffs [Mad Twin]
     }
 
     abilities {
