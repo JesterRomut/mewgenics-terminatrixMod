@@ -19,8 +19,8 @@ KEYWORD_TX_CANBROKEN_DESC,Cannot use Plasma Cannon.,,,,,,,,,,无法使用等离�
 BOSS_TERMINATRIX_NAME,C-X,,,,,,,,,,C-X
 BOSS_TERMINATRIX_QUOTE_1,I like this cat.,,,,,,,,,,我喜欢这只猫。
 BOSS_TERMINATRIX_QUOTE_2,I like your gun.,,,,,,,,,,我喜欢你的枪。
-CUTSCENE_TERMINATRIX,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
-CUTSCENE_TERMINATRIX_REMATCH,C-X is coming for you!,,,,,,,,,,C-X正为你而来！
+CUTSCENE_TERMINATRIX,The C-X has her eyes on you!,,,,,,,,,,C-X正为你而来！
+CUTSCENE_TERMINATRIX_REMATCH,The C-X has her eyes on you!,,,,,,,,,,C-X正为你而来！
 QUEST_BEGIN_C800COLLAR,You found "Nanomachine Injector"!,,,,,,,,,,你获得了“纳米机械注射器”！
 QUEST_BEGIN_CXCOLLAR,You found "Nanomachine Injector X"!,,,,,,,,,,你获得了“纳米机械注射器X”！
 QUEST_BEGIN_C1000COLLAR,You found "Nanomachine Injector 1K"!,,,,,,,,,,你获得了“纳米机械注射器1K”！
