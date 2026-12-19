@@ -806,7 +806,6 @@ Terminator2FamiliarUpgraded {
                         MoveToCloneCat {
                             ability move
                             move_for_ability T2CloneFriendly
-                            move_weights stay_near_allies
                         }
                     }
 
